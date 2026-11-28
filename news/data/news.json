@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-11-28T21:25+09:00",
+ "updated_at": "2026-11-29T00:49+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -95,14 +95,6 @@
      "source": "official",
      "first_seen": "2026-08-12T00:00+09:00",
      "title_ja": "Cerebras Systems CEO アンドリュー フェルドマン氏、All-In We Make AI を「驚くほど高速」に 2026 年 8 月 12 日 ニュース"
-    },
-    {
-     "date": "2026-06-01",
-     "title": "India’s AI deal with the UAE challenges U.S. cloud dominance June 01, 2026 News",
-     "url": "https://restofworld.org/2026/india-uae-g42-cerebras-ai-sovereignty/",
-     "source": "official",
-     "first_seen": "2026-06-01T00:00+09:00",
-     "title_ja": "インドの UAE との AI 協定が米国のクラウド支配に挑戦 2026 年 6 月 1 日 ニュース"
     }
    ]
   }
