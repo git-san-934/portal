@@ -514,6 +514,40 @@ def margin_report():
     return {"weeks": weeks, "now": now, "rank": rank, "rank_years": 3}
 
 
+# 信用評価損益率(信用で買った人の含み損益の割合、二市場・週ごと)。目安として表示するだけ(売買の合図にはしない)
+# よく言われる目安: −3%より上 = 過熱(天井の目安)、−20%より下 = 投げ売りが出て底の目安
+HYOKA_ZONES = [(-3, "過熱(天井の目安)", "h"), (-10, "ふつう", "m"), (-20, "弱い(含み損が多い)", "w"), (-999, "底の目安(投げ売り)", "b")]
+
+
+def hyoka_zone(v: float) -> str:
+    return next(k for th, _, k in HYOKA_ZONES if v >= th)
+
+
+def hyoka_report():
+    path = DATA / "sentiment.json"
+    if not path.exists():
+        return None
+    try:
+        h = json.loads(path.read_text(encoding="utf-8")).get("hyoka") or {}
+    except ValueError:
+        return None
+    weeks = [[d, v] for d, v in sorted(h.items())]
+    if not weeks:
+        return None
+    now = weeks[-1]
+    past = [v for _, v in weeks[-52 * 3:]]
+    rank = round(sum(v < now[1] for v in past) / len(past), 3) if len(past) >= 52 else None
+    # いまの状態がいつから続いているか
+    z = hyoka_zone(now[1])
+    since = now[0]
+    for d, v in reversed(weeks):
+        if hyoka_zone(v) != z:
+            break
+        since = d
+    return {"weeks": weeks, "now": now, "zone": z, "since": since, "rank": rank, "rank_years": 3,
+            "zones": [[th, name, k] for th, name, k in HYOKA_ZONES]}
+
+
 # 日経平均VI(日本版の恐怖指数)。チャートに出すだけ(売買の合図にはしない)
 def vi_report():
     path = DATA / "sentiment.json"
@@ -649,13 +683,16 @@ def main() -> int:
     margin = margin_report()
     if margin:
         print(f"  margin: {len(margin['weeks'])}週 いま {margin['now']}")
+    hyoka = hyoka_report()
+    if hyoka:
+        print(f"  hyoka: {len(hyoka['weeks'])}週 いま {hyoka['now']} {hyoka['zone']}")
     vi = vi_report()
     if vi:
         print(f"  vi: {len(vi['days'])}日 いま {vi['now']}")
     pcr = pcr_report()
     if pcr:
         print(f"  pcr: 日次 {len(pcr['days'])}日 月次 {len(pcr['months'])}か月 いま {pcr['now']}")
-    out = {"updated": now, "ready": True, "info": info, "current": cur, "trade": trade, "patterns": patterns, "tests": tests, "series": series, "heat": heat, "margin": margin, "vi": vi, "pcr": pcr,
+    out = {"updated": now, "ready": True, "info": info, "current": cur, "trade": trade, "patterns": patterns, "tests": tests, "series": series, "heat": heat, "margin": margin, "vi": vi, "pcr": pcr, "hyoka": hyoka,
            "settings": {"fixed": [FIXED_LOW, FIXED_HIGH], "rel_years": list(REL_YEARS), "rel_sigma": REL_SIGMA,
                         "event_gap_days": EVENT_GAP_DAYS, "basis_change": BASIS_CHANGE,
                         "per_columns": list(PER_COLUMNS), "rel_exclude_above": REL_EXCLUDE_ABOVE}}

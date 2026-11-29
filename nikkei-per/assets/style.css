@@ -125,3 +125,6 @@ a.reload{text-decoration:none}
 :root{--nk:#e0a800}
 @media (prefers-color-scheme:dark){:root{--nk:#ffd23f}}
 .legend i.nk{background:var(--nk);height:3px}
+/* 信用評価損益率の帯と線の色(過熱=オレンジ、弱い=灰、底の目安=赤) */
+:root{--hz-h:rgba(255,160,60,.16);--hz-ht:#d06a00;--hz-m:transparent;--hz-w:rgba(120,110,100,.07);--hz-b:rgba(215,16,46,.08);--hz-bt:#d7102e}
+@media (prefers-color-scheme:dark){:root{--hz-h:rgba(255,160,60,.16);--hz-ht:#ffa94d;--hz-w:rgba(200,190,180,.06);--hz-b:rgba(255,90,110,.12);--hz-bt:#ff5a6e}}
