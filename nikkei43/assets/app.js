@@ -107,7 +107,7 @@
     }
   }
 
-  const state = { dates: [], nav: [], high: [], dd: [], ma: [], dev: [], yr: [], sellSig: [], rebuy: [], settings: loadSettings(), charts: [] };
+  const state = { dates: [], nav: [], high: [], dd: [], ma: [], dev: [], yr: [], sellSig: [], rebuy: [], settings: loadSettings(), charts: [], mcharts: [], margin: null };
 
   // ---------- 計算 ----------
 
@@ -313,12 +313,13 @@
     return [p.days ? Math.max(0, n - p.days) : 0, n - 1];
   }
 
-  function xLabels(s, e) {
-    const span = e - s;
+  // weekly: 週ごとのデータ(信用評価損益率)は日数の目安を5で割って同じ見た目にする
+  function xLabels(s, e, dates = state.dates, weekly = false) {
+    const span = (e - s) * (weekly ? 5 : 1);
     const out = [];
     let prev = null;
     for (let i = s; i <= e; i++) {
-      const [y, m] = state.dates[i].split("-");
+      const [y, m] = dates[i].split("-");
       let key, text;
       if (span <= 130) {
         key = y + m;
@@ -329,7 +330,7 @@
         text = `${y.slice(2)}/${Number(m)}`;
       } else {
         key = y;
-        text = span > 1500 && Number(y) % 2 ? null : y;
+        text = span > 4000 ? (Number(y) % 4 ? null : y) : span > 1500 && Number(y) % 2 ? null : y;
       }
       if (key !== prev) {
         if (prev !== null && text) out.push({ i, text });
@@ -340,11 +341,19 @@
   }
 
   // box にチャートを描き、ホバー位置を他のチャートと合わせるための関数を返す
-  function drawChart(box, { s, e, series, lo, hi, ticks, tickFmt, hlines = [], marks = [], tipFor, dotSeries }) {
+  // dates/weekly/group は信用評価損益率のチャート用(週ごとの別の日付で描き、ホバーはそのチャートどうしで合わせる)
+  // bands は塗りつぶす高さの帯 { from, to, cls, label }
+  function drawChart(box, { s, e, series, lo, hi, ticks, tickFmt, hlines = [], marks = [], tipFor, dotSeries, dates, weekly, group, bands = [] }) {
     box.textContent = "";
+    const charts = () => (group ? group() : state.charts);
     const x = (i) => ((i - s) / Math.max(1, e - s)) * W;
     const y = (v) => H - ((v - lo) / (hi - lo)) * H;
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", "aria-hidden": "true" });
+    bands.forEach((b) => {
+      const top = y(Math.min(hi, b.to));
+      const bot = y(Math.max(lo, b.from));
+      if (bot > top) svg.append(svgEl("rect", { x: 0, width: W, y: top, height: bot - top, class: b.cls }));
+    });
     ticks.forEach((t) => svg.append(svgEl("line", { x1: 0, x2: W, y1: y(t), y2: y(t), class: "grid-line" })));
     hlines.forEach((h) => svg.append(svgEl("line", { x1: 0, x2: W, y1: y(h.v), y2: y(h.v), class: "th-line", style: `stroke:${h.color}` })));
     series.forEach((ser) => {
@@ -367,7 +376,14 @@
       lab.style.top = `${(y(t) / H) * 100}%`;
       box.append(lab);
     });
-    xLabels(s, e).forEach((l) => {
+    bands.forEach((b) => {
+      if (!b.label || b.to < lo || b.from > hi) return;
+      const lab = el("span", "band-label " + b.cls, b.label);
+      if (b.to >= hi) lab.style.top = "0.2rem";
+      else lab.style.bottom = "0.2rem";
+      box.append(lab);
+    });
+    xLabels(s, e, dates, weekly).forEach((l) => {
       const lab = el("span", "x-label", l.text);
       lab.style.left = `${(x(l.i) / W) * 100}%`;
       box.append(lab);
@@ -412,9 +428,9 @@
       const r = box.getBoundingClientRect();
       const px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
       const i = Math.round(s + (px / r.width) * (e - s));
-      state.charts.forEach((c) => c(Math.min(e, Math.max(s, i))));
+      charts().forEach((c) => c(Math.min(e, Math.max(s, i))));
     };
-    const onLeave = () => state.charts.forEach((c) => c(null));
+    const onLeave = () => charts().forEach((c) => c(null));
     box.onpointermove = onMove;
     box.onpointerdown = onMove;
     box.onpointerleave = onLeave;
@@ -510,6 +526,7 @@
       dotSeries: state.dd,
     });
     state.charts = [setNav, setDd, ...DEV_CFG.map((c) => renderDevChart(c, s, e))];
+    renderMarginCharts();
   }
 
   // ---------- 移動平均からの乖離率(売り時の研究用) ----------
@@ -679,6 +696,158 @@
       tr.append(el("td", null, sigInEp.length ? `${sigInEp.length}回(最初 ${state.dates[sigInEp[0]].slice(5).replace("-", "/")})` : "なし"));
       table.append(tr);
     });
+  }
+
+  // ---------- 信用評価損益率(data/margin.json。scripts/fetch_margin.py が JPX の信用残から計算) ----------
+
+  const MARGIN_URL = "data/margin.json";
+  // よく言われる目安: 0%〜−3% は天井圏、−10% 前後で追証が増える、−20% 以下は底のめやす
+  const MARGIN_LINES = [
+    { v: -0.03, label: "−3%", color: "var(--up)" },
+    { v: -0.1, label: "−10% 追証が増える", color: "var(--high)" },
+    { v: -0.2, label: "−20% 底のめやす", color: "var(--down)" },
+    { v: -0.3, label: "−30%", color: "var(--down)" },
+  ];
+  const MARGIN_BANDS = [
+    { from: -0.05, to: 1, cls: "b-hot", label: "過熱・天井圏になりやすい" },
+    { from: -1, to: -0.2, cls: "b-cold", label: "投げ売りが出て底になりやすい" },
+  ];
+
+  // 期間ボタンに合わせた表示範囲。「全期間」は信用評価損益率の全データ(2002年〜)
+  function marginRange() {
+    const m = state.margin;
+    const n = m.dates.length;
+    if (state.settings.period === "all") return [0, n - 1];
+    const [s] = periodRange();
+    const from = state.dates[s];
+    let i = n - 1;
+    while (i > 0 && m.dates[i - 1] >= from) i--;
+    return [Math.max(0, Math.min(i, n - 8)), n - 1];
+  }
+
+  function renderMarginCharts() {
+    const m = state.margin;
+    if (!m) return;
+    const [s, e] = marginRange();
+    const r = m.ratio;
+    let lo = -0.25, hi = 0.0;
+    for (let i = s; i <= e; i++) {
+      lo = Math.min(lo, r[i]);
+      hi = Math.max(hi, r[i]);
+    }
+    const pad = (hi - lo) * 0.06;
+    lo -= pad;
+    hi += pad;
+    const ticks = [];
+    for (let t = Math.ceil(lo / 0.1) * 0.1; t <= hi; t += 0.1) ticks.push(Math.round(t * 100) / 100);
+    const real = (i) => m.dates[i] >= m.nav43_real_start;
+    const tipFor = (i) =>
+      `${dateJa(m.dates[i])}の週\n信用評価損益率 ${pctText(r[i], 2)}` +
+      (m.nav43[i] != null ? `\n4.3ブル ${yen(m.nav43[i])}${real(i) ? "" : "(仮の値)"}` : "");
+    const group = () => state.mcharts;
+    const setR = drawChart($("chart-margin"), {
+      s, e, lo, hi, dates: m.dates, weekly: true, group,
+      bands: MARGIN_BANDS,
+      series: [{ values: r, cls: "l-margin" }],
+      ticks: ticks.filter((t) => !MARGIN_LINES.some((h) => Math.abs(h.v - t) < (hi - lo) * 0.06)),
+      tickFmt: (v) => pctText(v, 0),
+      hlines: MARGIN_LINES.filter((h) => h.v >= lo && h.v <= hi),
+      marks: [{ i: e, v: r[e], color: "var(--accent)" }],
+      tipFor,
+      dotSeries: r,
+    });
+    // 4.3ブルは値の幅が大きいので対数で描く
+    const lg = m.nav43.map((v) => (v == null ? null : Math.log10(v)));
+    let a = Infinity, b = -Infinity;
+    for (let i = s; i <= e; i++) if (lg[i] != null) {
+      a = Math.min(a, lg[i]);
+      b = Math.max(b, lg[i]);
+    }
+    const p2 = (b - a) * 0.08 || 0.05;
+    a -= p2;
+    b += p2;
+    const nt = [];
+    [1, 2, 5].forEach((k) => {
+      for (let d = Math.floor(a) - 1; d <= Math.ceil(b); d++) {
+        const v = Math.log10(k) + d;
+        if (v >= a && v <= b) nt.push(v);
+      }
+    });
+    nt.sort((x, y) => x - y);
+    // 目盛りが多すぎるときは 1・10・100…万円 だけにする
+    const lt = nt.length > 4 ? nt.filter((v) => Math.abs(v - Math.round(v)) < 1e-9) : nt;
+    const cold = r.map((v, i) => (v <= -0.2 && lg[i] != null ? lg[i] : null));
+    const setN = drawChart($("chart-margin-nav"), {
+      s, e, lo: a, hi: b, dates: m.dates, weekly: true, group,
+      series: [{ values: lg, cls: "l-nav" }, { values: cold, cls: "l-cold" }],
+      ticks: lt,
+      tickFmt: (v) => amt(Math.pow(10, v)),
+      tipFor,
+      dotSeries: lg.map((v) => (v == null ? a : v)),
+    });
+    state.mcharts = [setR, setN];
+  }
+
+  function renderMarginNow() {
+    const m = state.margin;
+    const box = $("margin-now");
+    box.textContent = "";
+    if (!m) return;
+    const n = m.ratio.length - 1;
+    const cur = m.ratio[n];
+    const all = m.ratio;
+    const lower = Math.round((all.filter((v) => v < cur).length / all.length) * 100);
+    const cold = Math.round((all.filter((v) => v <= -0.2).length / all.length) * 100);
+    const prev = m.ratio[n - 1];
+    box.append(
+      `最新(${dateJa(m.dates[n])}の週)は `,
+      el("b", pctClass(cur), pctText(cur, 2)),
+      `(前の週 ${pctText(prev, 2)})。${m.dates[0].slice(0, 4)}年からの${all.length.toLocaleString("ja-JP")}週のうち、これより低かった週は ${lower}% です。−20%以下だった週は全体の ${cold}%。`
+    );
+  }
+
+  function renderMarginTable() {
+    const m = state.margin;
+    const table = $("margin-eps");
+    table.textContent = "";
+    if (!m) return;
+    const head = el("tr");
+    ["初めて−20%以下", "いちばん低い週", "続いた週", "3ヶ月後", "1年後", "1年以内の最大の下げ"].forEach((h) => head.append(el("th", null, h)));
+    table.append(head);
+    const fmt = (v) => el("td", pctClass(v), v == null ? "—" : pctText(v, 0));
+    m.episodes.slice().reverse().forEach((ep) => {
+      const tr = el("tr");
+      tr.append(
+        el("td", null, `${ep.first.replaceAll("-", "/")}(${pctText(ep.first_ratio, 1)})${ep.synthetic ? " *" : ""}`),
+        el("td", null, `${ep.bottom.replaceAll("-", "/")}(${pctText(ep.bottom_ratio, 1)})${ep.ongoing ? " 続いている" : ""}`),
+        el("td", null, `${ep.weeks}週`),
+        fmt(ep.m3),
+        fmt(ep.y1)
+      );
+      const low = fmt(ep.low1y);
+      if (ep.low1y_partial) low.textContent += "(途中)";
+      tr.append(low);
+      table.append(tr);
+    });
+    const done = m.episodes.filter((x) => x.y1 != null);
+    const up = done.filter((x) => x.y1 > 0).length;
+    $("margin-eps-note").textContent =
+      `3ヶ月後・1年後・最大の下げは、初めて−20%以下になった週の次の月曜(公表の前ですが目安として)に4.3ブルを買った場合です。* は2017年12月より前で、日経平均×4.3の仮の値。` +
+      `終わった${done.length}回のうち1年後にプラスだったのは${up}回。−20%は「底のめやす」と言われますが、2008年のように−20%を割ってからさらに大きく下げたこともあります。`;
+  }
+
+  async function loadMargin() {
+    try {
+      const res = await fetch(`${MARGIN_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state.margin = await res.json();
+      $("margin").hidden = false;
+      renderMarginNow();
+      renderMarginCharts();
+      renderMarginTable();
+    } catch {
+      $("margin").hidden = true; // 信用評価損益率が読めなくても、ほかの表示は続ける
+    }
   }
 
   // ---------- 自分の積立 ----------
@@ -955,6 +1124,7 @@
       $("main").hidden = false;
       renderAll();
       loadOpt();
+      loadMargin();
     } catch (err) {
       statusEl.textContent = `データを読み込めませんでした(${err.message})。時間をおいてもう一度お試しください。`;
       statusEl.classList.add("error");
