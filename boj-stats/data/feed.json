@@ -1,7 +1,67 @@
 {
- "generated_at": "2026-11-28T04:09+09:00",
- "report_date": "2026-11-28",
+ "generated_at": "2026-11-30T07:01+09:00",
+ "report_date": "2026-11-30",
  "days": [
+  {
+   "date": "2026-11-30",
+   "items": [
+    {
+     "kind": "estat",
+     "id": "estat:00450403",
+     "name": "「歯科医療費の動向」調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450403",
+     "org": "厚生労働省",
+     "status": "新着",
+     "info": "https://www.mhlw.go.jp/bunya/iryouhoken/database/zenpan/cyouzai_doukou.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-11-27",
+      "toukei": "00450403",
+      "name": "「歯科医療費の動向」調査",
+      "org": "厚生労働省",
+      "period": "2026年7月（電算処理分）",
+      "headline": "7月の歯科医療費は前年同月比7.4%増。受診延日数は0.9%増で、1日当たり医療費が6.4%増と伸びの中心",
+      "points": [
+       "制度別では被用者保険が8.7%増、後期高齢者医療制度が8.0%増、国民健康保険が3.2%増",
+       "歯科病院は10.2%増、歯科診療所は7.2%増",
+       "歯科用の金銀パラジウム合金（金12%以上）にかかる医療費は19.3%増"
+      ],
+      "tables": [
+       {
+        "title": "最近の歯科医療費（電算処理分）の動向 令和8年度7月号",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040537435&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-11-30",
+      "charts": [
+       {
+        "title": "7月の歯科医療費の伸び（制度別、前年同月比）",
+        "type": "bar",
+        "unit": "%",
+        "labels": [
+         "被用者保険",
+         "国民健康保険",
+         "後期高齢者医療",
+         "公費"
+        ],
+        "series": [
+         {
+          "name": "前年同月比",
+          "values": [
+           8.7,
+           3.2,
+           8.0,
+           6.1
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "published": "2026-11-27"
+    }
+   ]
+  },
   {
    "date": "2026-11-27",
    "items": [
@@ -790,7 +850,50 @@
      "status": "新着",
      "info": "https://www.mhlw.go.jp/bunya/iryouhoken/database/zenpan/cyouzai_doukou.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-11-27",
+      "toukei": "00450403",
+      "name": "「歯科医療費の動向」調査",
+      "org": "厚生労働省",
+      "period": "2026年7月（電算処理分）",
+      "headline": "7月の歯科医療費は前年同月比7.4%増。受診延日数は0.9%増で、1日当たり医療費が6.4%増と伸びの中心",
+      "points": [
+       "制度別では被用者保険が8.7%増、後期高齢者医療制度が8.0%増、国民健康保険が3.2%増",
+       "歯科病院は10.2%増、歯科診療所は7.2%増",
+       "歯科用の金銀パラジウム合金（金12%以上）にかかる医療費は19.3%増"
+      ],
+      "tables": [
+       {
+        "title": "最近の歯科医療費（電算処理分）の動向 令和8年度7月号",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040537435&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-11-30",
+      "charts": [
+       {
+        "title": "7月の歯科医療費の伸び（制度別、前年同月比）",
+        "type": "bar",
+        "unit": "%",
+        "labels": [
+         "被用者保険",
+         "国民健康保険",
+         "後期高齢者医療",
+         "公費"
+        ],
+        "series": [
+         {
+          "name": "前年同月比",
+          "values": [
+           8.7,
+           3.2,
+           8.0,
+           6.1
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "kind": "estat",
@@ -13408,7 +13511,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-11-28T04:09+09:00",
+  "checked_at": "2026-11-30T07:01+09:00",
   "counts": {
    "new": 0,
    "unchanged": 131,
