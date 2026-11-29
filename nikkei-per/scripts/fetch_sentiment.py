@@ -12,6 +12,8 @@ JPX と日経のサイトには最近の分しか置かれていないもの(裁
   先物の投資部門別 : JPX「投資部門別取引状況」 https://www.jpx.co.jp/markets/statistics-derivatives/sector/index.html
                  (週次の CSV。商品・投資部門ごとの売り・買いの数量と金額。置かれているのは直近の約5週)
   日経平均VI   : 日経平均プロフィルの日次 CSV(2023年〜)と月次 CSV(2016年〜、月末の終値)
+  信用評価損益率 : トレーダーズ・ウェブ「信用残の推移」 https://www.traders.co.jp/margin_derivatives/margin_transition
+                 (二市場の買い方の評価損益率、週ごと・申込日。ページ番号 /2, /3 ... で過去の分)
   VIX(米国)  : CBOE の日次 CSV(1990年〜)。取れないときは FRED の VIXCLS
   日経225オプションのプット・コール(プットコールレシオ用):
     日次 : JPX「月間統計資料」の指数オプション取引状況(日別) SIOP_D_YYYYMM.xlsx(2024年1月〜、前月分まで)
@@ -34,6 +36,7 @@ import re
 import sys
 import time
 import urllib.request
+from html.parser import HTMLParser
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -51,11 +54,12 @@ VIX_FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS"
 MSTAT_YEARS = JPX + "/automation/markets/statistics-derivatives/monthly-statistics/json/monthly_statistics_report_yearlist.json"
 OI_PAGE = JPX + "/markets/derivatives/trading-volume/index.html"
 SOUKATSU_M = JPX + "/automation/markets/statistics-derivatives/trading-volume/files/soukatsu_M.xlsx"
+HYOKA_PAGE = "https://www.traders.co.jp/margin_derivatives/margin_transition"
 OUT = Path(__file__).resolve().parent.parent / "data" / "sentiment.json"
 JST = timezone(timedelta(hours=9))
 
 
-KEYS = ("margin", "arbitrage", "futures", "vi", "vi_m", "pcr", "pcr_m", "vix")
+KEYS = ("margin", "arbitrage", "futures", "vi", "vi_m", "pcr", "pcr_m", "vix", "hyoka")
 
 
 def get(url: str, binary=False):
@@ -230,6 +234,87 @@ def futures() -> tuple[dict, list]:
     return out, header
 
 
+class _Tables(HTMLParser):
+    """HTML の表を [表][行][セルの文字] にする(th も td も同じに扱う)。"""
+
+    def __init__(self):
+        super().__init__()
+        self.tables, self.row, self.cell = [], None, None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.tables.append([])
+        elif tag == "tr" and self.tables:
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.cell = []
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None and self.row is not None:
+            self.row.append(re.sub(r"\s+", "", "".join(self.cell)))
+            self.cell = None
+        elif tag == "tr" and self.row is not None and self.tables:
+            if self.row:
+                self.tables[-1].append(self.row)
+            self.row = None
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+
+def _hyoka_rows(html: str, check=False) -> dict:
+    """1ページ分の {申込日: 評価損益率(%)}。見出しに「評価損益」がある列を使う。"""
+    t = _Tables()
+    t.feed(html)
+    out = {}
+    for tb in t.tables:
+        col = None
+        for row in tb:
+            if col is None:
+                for j, c in enumerate(row):
+                    if "評価損益" in c:
+                        col = j
+                        hdr = row
+                if col is not None and check:
+                    print(f"  信用評価損益率: 見出し {hdr}")
+                    for r in tb[:6]:
+                        print(f"    行 {r}")
+                continue
+            d = next((to_date(c) for c in row if to_date(c)), None)
+            # 見出しの列数と行の列数がずれる(日付の列が th など)ときは右から数える
+            k = col if len(row) == len(hdr) else len(row) - (len(hdr) - col)
+            v = num(row[k].replace("%", "").replace("％", "").replace("▲", "-").replace("−", "-")) if 0 <= k < len(row) else None
+            if d and v is not None and -60 < v < 40:
+                out[d] = v
+    if check and not out:
+        # 表が見つからないとき(JavaScript で読み込むページなど)の手がかり
+        i = html.find("評価損益")
+        print(f"  信用評価損益率: 表が読めません。表の数 {len(t.tables)}、長さ {len(html)}、「評価損益」の位置 {i}")
+        print("  " + re.sub(r"\s+", " ", html[max(0, i - 1500): i + 2500])[:4000])
+        print("  script: " + " ".join(sorted(set(re.findall(r'src="([^"]+)"', html)))[:30]))
+    return out
+
+
+def hyoka(old: dict, check=False) -> dict:
+    """信用評価損益率(二市場・買い方、週ごと)。初回(50週未満)は過去のページを全部、ふだんは最初の2ページだけ取る。"""
+    full = len(old) < 50 or check
+    out = {}
+    for p in range(1, 400):
+        html = get(HYOKA_PAGE if p == 1 else f"{HYOKA_PAGE}/{p}")
+        got = _hyoka_rows(html, check and p == 1)
+        new = {d: v for d, v in got.items() if d not in out}
+        if not new:
+            break
+        out.update(new)
+        if check and p == 1:
+            print(f"  信用評価損益率: 1ページ目 {len(got)}件 例 {sorted(got.items())[-3:]}")
+        if not full and p >= 2:
+            break
+        time.sleep(1)
+    return out
+
+
 def vi() -> dict:
     out = {}
     for ln in get(VI_CSV).strip().splitlines()[1:]:
@@ -382,7 +467,8 @@ def main() -> int:
     data = {k: old.get(k, {}) for k in KEYS}
     ok = 0
     for key, fn in (("margin", margin), ("arbitrage", arbitrage), ("futures", futures), ("vi", vi), ("vi_m", vi_monthly), ("vix", vix),
-                    ("pcr", lambda: pcr_daily(data["pcr"])), ("pcr_m", pcr_monthly)):
+                    ("pcr", lambda: pcr_daily(data["pcr"])), ("pcr_m", pcr_monthly),
+                    ("hyoka", lambda: hyoka(data["hyoka"], args.check))):
         try:
             got = fn()
             if key == "futures":
@@ -411,6 +497,7 @@ def main() -> int:
             "pcr_m": "月: 日経225オプション [プット取引高, コール取引高]",
             "vi_m": "月: 日経平均VI 月末の終値",
             "vix": "日(米国の日付): VIX 終値",
+            "hyoka": "週(申込日): 信用評価損益率(%、二市場の買い方。トレーダーズ・ウェブ)",
         },
     }
     for k in KEYS:
