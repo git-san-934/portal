@@ -92,11 +92,12 @@
       for (let i = 0; i <= n; i++) { const zi = i < n ? o.zones[i] : "end"; if (zi !== z) { flush(i); s = i; z = zi; } }
     }
     // 値の範囲ごとの横の帯(信用評価損益率の「過熱」「底の目安」など)。名前は帯の左上に書く
+    const bandLabels = [];
     for (const b of o.hbands || []) {
       const yTop = Y(Math.min(b.hi, hi)), yBot = Y(Math.max(b.lo, lo));
       if (yBot - yTop < 1) continue;
       el("rect", { x: m.l, y: yTop, width: iw, height: yBot - yTop, fill: css(b.c) }, svg);
-      if (b.label && yBot - yTop >= 14) el("text", { x: m.l + 6, y: b.top ? yTop + 13 : yBot - 5, style: `fill:${css(b.tc || "--sub")};font-weight:600;font-size:11px` }, svg).textContent = b.label;
+      if (b.label && yBot - yTop >= 14) bandLabels.push([b, b.top ? yTop + 13 : yBot - 5]);
     }
     // 目盛り
     const st = niceStep((hi - lo) / 4);
@@ -154,6 +155,8 @@
       s.v.forEach((v, i) => { if (v == null) { pen = false; return; } p += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Ys(v).toFixed(1); pen = true; });
       el("path", { d: p, fill: "none", stroke: css(s.c), "stroke-width": s.w || 2, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash || "", opacity: s.op || 1 }, svg);
     }
+    // 帯の名前は線の上に、縁取りをつけて書く(線と重なっても読めるように)
+    for (const [b, y] of bandLabels) el("text", { x: m.l + 6, y, stroke: css("--card"), "stroke-width": 3, "paint-order": "stroke", style: `fill:${css(b.tc || "--sub")};font-weight:600;font-size:11px` }, svg).textContent = b.label;
     // 線の名前(右端)
     for (const s of o.series) {
       if (!s.end) continue;
@@ -264,7 +267,8 @@
     if (!H || !H.now) return "";
     const [d, x] = H.now, z = H.zones.find((q) => q[2] === H.zone);
     const msg = { h: "信用で買った人の多くが儲かっている状態。買いが行き過ぎ、天井が近いことが多い", m: "ふつうの範囲", w: "信用で買った人の含み損が多い状態。下げが続いている", b: "含み損に耐えられない人の投げ売りが出る水準。底になりやすい" }[H.zone];
-    return `<div class="stat"><div class="k">信用評価損益率</div><div class="v" style="color:var(${HZ[H.zone].tc})">${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(2)}%・${z ? z[1] : ""}</div><div class="s">${msg}・${fmtD(d)}の週${H.since !== d ? `(${fmtD(H.since)}の週からこの状態)` : ""}${H.rank == null ? "" : `・過去${H.rank_years}年で高い方から${Math.max(1, Math.round((1 - H.rank) * 100))}%`}</div></div>`;
+    const r = H.rank, rk = r == null ? "" : r >= 0.5 ? `・過去${H.rank_years}年で高い方から${Math.max(1, Math.round((1 - r) * 100))}%` : `・過去${H.rank_years}年で低い方から${Math.max(1, Math.round(r * 100))}%`;
+    return `<div class="stat"><div class="k">信用評価損益率</div><div class="v" style="color:var(${HZ[H.zone].tc})">${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(2)}%</div><div class="s"><b style="color:var(${HZ[H.zone].tc})">${z ? z[1] : ""}</b>・${msg}・${fmtD(d)}の週${H.since !== d ? `(${fmtD(H.since)}の週からこの状態)` : ""}${rk}</div></div>`;
   }
 
   function viStat() {
@@ -456,7 +460,7 @@
       (zones ? ` ①の薄い色の期間は「過熱のサイン」の点灯中です。信用取引の買い残(金額)が1年前からどれだけ増えたかが、過去${H.rule.years}年の中で上位${Math.round(H.rule.top * 100)}%に入った週(公表を待つため申込日の${H.rule.lag_days}日後から)に点灯します。` : "") +
       (P ? ` ④のプットコールレシオは、日経225オプションのプットの取引高をコールの取引高で割ったものです(JPX の統計)。高いほど下落に備える取引が多く、悲観が強いことを表します(日経225オプションはいつも1倍を超えがちです)。日ごとの値は${P.days.length ? fmtD(P.days[0][0]) : "—"}から、月ごとの値は${P.months.length ? P.months[0][0].replace("-", "/") : "—"}からです。前月までは月間統計資料の確定値、今月は毎日ためた概算値です。売買の合図ではなく目安です。` : "") +
       (M ? ` ⑤⑥の信用残は、信用取引の買い残・売り残の合計です(JPX の「信用取引現在高」、週ごと、申込日の数営業日後に公表)。買い残が多いほど、あとで売られる株が多いことを表します。信用倍率は買い残の株数を売り残の株数で割ったもので、高いほど買いに偏っています。売買の合図ではなく目安です。` : "") +
-      (Hy ? ` ⑦の信用評価損益率は、信用取引で株を買った人の含み損益が、買った金額の何%かを表します(二市場、週ごと。トレーダーズ・ウェブの公表値、${fmtD(Hy.weeks[0][0])}から)。ふだんはマイナス(含み損)で、−3%より上は買った人の多くが儲かっていて買いが行き過ぎた状態(天井の目安)、−20%より下は含み損に耐えきれない投げ売りが出る状態(底の目安)とよく言われます。線の色は、オレンジ=過熱、黒=ふつう、灰=弱い(−10〜−20%)、赤=底の目安です。売買の合図ではなく目安です。` : "") +
+      (Hy ? ` ⑦の信用評価損益率は、信用取引で株を買った人の含み損益が、買った金額の何%かを表します(二市場、週ごと。トレーダーズ・ウェブの公表値、${fmtD(Hy.weeks[0][0])}から)。ふだんはマイナス(含み損)で、−3%より上は買った人の多くが儲かっていて買いが行き過ぎた状態(天井の目安)、−20%より下は含み損に耐えきれない投げ売りが出る状態(底の目安)とよく言われます。線の色は、オレンジ=過熱、黒=ふつう、灰=弱い(−10〜−20%)、赤=底の目安です。ただし2001〜2026年で確かめると、−3%より上だった週の1年後の日経平均は平均+15%(全部の週の平均は+10%)で、天井の目安としてはあまり当たっていません。−20%より下だった週の半年後は平均+7.6%(全部の週は+4.7%)でした。売買の合図ではなく目安です。` : "") +
       (V ? ` ⑧の日経平均VIは、日経225オプションから計算される「日本版の恐怖指数」で、市場が今後1か月に見込む値動きの大きさを表します(日経の公表値。日ごとの値は${fmtD(V.days[0][0])}から、それより前は月末の値を点線で表示)。20前後が落ち着いた状態、30を超えると不安が強いとされます。80より上は上端に表示しています。売買の合図ではなく目安です。` : "");
   }
 
