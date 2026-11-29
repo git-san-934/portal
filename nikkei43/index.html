@@ -6,7 +6,7 @@
   <title>日経4.3ブル 暴落買いナビ</title>
   <meta name="description" content="SBI日本株4.3ブルの基準価額を毎日分析し、暴落した日に追加でいくら買うか、上がりすぎた日にどれだけ売るかの目安を出すページ" />
   <meta name="theme-color" content="#f7f5f0" />
-  <link rel="stylesheet" href="assets/style.css?v=20261128d" />
+  <link rel="stylesheet" href="assets/style.css?v=20261129a" />
 </head>
 <body>
   <div class="wrap">
@@ -55,6 +55,28 @@
         <div class="table-wrap">
           <table class="bt" id="dev25-peaks"></table>
         </div>
+      </section>
+
+      <!-- 信用評価損益率 -->
+      <section class="card" id="margin" hidden>
+        <h2>信用評価損益率(信用で買っている人の含み損益)</h2>
+        <p class="sub">信用取引で株を買っている人全体が、今いくら得(損)をしているかの割合です。損が大きいほど、追証や期限で売らされる人が増えて「投げ売り」が出やすく、相場の底になりやすいと言われます。毎週金曜時点の値が翌週の火〜水曜に出ます。上の期間ボタンで「全期間」にすると2002年から見られます。</p>
+        <p class="dev-now" id="margin-now"></p>
+        <div class="legend">
+          <span><i class="ln margin"></i>信用評価損益率</span>
+          <span><i class="sw hot"></i>−5%より上(過熱ぎみ)</span>
+          <span><i class="sw cold"></i>−20%以下(底のめやす)</span>
+        </div>
+        <div class="chart-box mid" id="chart-margin"></div>
+        <h3 class="chart-title">同じ週の4.3ブル(対数目盛。青い部分は信用評価損益率が−20%以下の週)</h3>
+        <div class="chart-box" id="chart-margin-nav"></div>
+        <p class="chart-note">0%に近いほど買い方がもうかっていて、新しく買う人が少なくなりやすい(天井圏)。−10%前後で追証が増え、−20%を下回ると投げ売りが一巡して底になりやすい、というのがよく言われる目安です。2017年12月より前の4.3ブルは日経平均×4.3の仮の値。</p>
+        <h3 class="chart-title">−20%以下になった時期と、そのあとの4.3ブル</h3>
+        <div class="table-wrap">
+          <table class="bt" id="margin-eps"></table>
+        </div>
+        <p class="chart-note" id="margin-eps-note"></p>
+        <p class="chart-note">データ: 日本取引所グループ「信用取引残高等」(二市場の信用買残の約定代金と、融資残高の時価)から計算。新聞などで公表される値とほぼ同じです(2026/11/20 は −22.88% で一致)。</p>
       </section>
 
       <!-- 自分の積立 -->
@@ -163,6 +185,6 @@
     </footer>
   </div>
 
-  <script src="assets/app.js?v=20261128d"></script>
+  <script src="assets/app.js?v=20261129a"></script>
 </body>
 </html>

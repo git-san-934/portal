@@ -301,3 +301,20 @@ footer a { color: var(--accent); }
 .bt tr.cur td:first-child { font-weight: 700; }
 .opt-sub { font-size: 0.8rem; margin: 0.8rem 0 0.2rem; color: var(--text-sub); }
 #opt .bt td.lt { text-align: left; min-width: 12rem; }
+
+/* 信用評価損益率 */
+.l-margin { fill: none; stroke: #7a3fa0; stroke-width: 1.8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.l-cold { fill: none; stroke: var(--down); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.b-hot { fill: color-mix(in srgb, var(--up) 12%, transparent); }
+.b-cold { fill: color-mix(in srgb, var(--down) 14%, transparent); }
+.band-label { position: absolute; right: 0.2rem; font-size: 0.62rem; line-height: 1.2; pointer-events: none; max-width: 70%; text-align: right; }
+.band-label.b-hot { color: var(--up); }
+.band-label.b-cold { color: var(--down); }
+.legend .ln.margin { border-top: 2px solid #7a3fa0; }
+.legend .sw { width: 0.9rem; height: 0.6rem; border-radius: 2px; }
+.legend .sw.hot { background: color-mix(in srgb, var(--up) 22%, transparent); }
+.legend .sw.cold { background: color-mix(in srgb, var(--down) 24%, transparent); }
+@media (prefers-color-scheme: dark) {
+  .l-margin { stroke: #c79bf0; }
+  .legend .ln.margin { border-top-color: #c79bf0; }
+}
