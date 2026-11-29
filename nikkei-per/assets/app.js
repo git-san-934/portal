@@ -91,6 +91,13 @@
       };
       for (let i = 0; i <= n; i++) { const zi = i < n ? o.zones[i] : "end"; if (zi !== z) { flush(i); s = i; z = zi; } }
     }
+    // 値の範囲ごとの横の帯(信用評価損益率の「過熱」「底の目安」など)。名前は帯の左上に書く
+    for (const b of o.hbands || []) {
+      const yTop = Y(Math.min(b.hi, hi)), yBot = Y(Math.max(b.lo, lo));
+      if (yBot - yTop < 1) continue;
+      el("rect", { x: m.l, y: yTop, width: iw, height: yBot - yTop, fill: css(b.c) }, svg);
+      if (b.label && yBot - yTop >= 14) el("text", { x: m.l + 6, y: b.top ? yTop + 13 : yBot - 5, style: `fill:${css(b.tc || "--sub")};font-weight:600;font-size:11px` }, svg).textContent = b.label;
+    }
     // 目盛り
     const st = niceStep((hi - lo) / 4);
     for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) {
@@ -132,6 +139,16 @@
     }
     // 線
     for (const s of all) {
+      if (s.zc) {
+        // 値によって線の色を変える(点と点のあいだは、あとの点の色)
+        let pi = -1;
+        s.v.forEach((v, i) => {
+          if (v == null) { pi = -1; return; }
+          if (pi >= 0) el("line", { x1: X(pi), y1: Y(s.v[pi]), x2: X(i), y2: Y(v), stroke: css(s.zc(v)), "stroke-width": s.w || 2, "stroke-linecap": "round" }, svg);
+          pi = i;
+        });
+        continue;
+      }
       let p = "", pen = false;
       const Ys = YY(s);
       s.v.forEach((v, i) => { if (v == null) { pen = false; return; } p += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Ys(v).toFixed(1); pen = true; });
@@ -240,6 +257,16 @@
     return `<div class="stat"><div class="k">信用残・信用倍率</div><div class="v">${n[3] == null ? "—" : n[3].toFixed(2) + "倍"}</div><div class="s">買い残 ${cho(n[2])}・売り残 ${cho(n[1])}・${fmtD(n[0])}の週${r == null ? "" : `・信用倍率は過去${M.rank_years}年で高い方から${Math.max(1, Math.round((1 - r) * 100))}%`}</div></div>`;
   }
 
+  // 信用評価損益率の状態(analyze.py の HYOKA_ZONES と同じ区切り)
+  const HZ = { h: { c: "--hz-h", tc: "--hz-ht" }, m: { c: "--hz-m", tc: "--line" }, w: { c: "--hz-w", tc: "--muted" }, b: { c: "--hz-b", tc: "--hz-bt" } };
+  function hyokaStat() {
+    const H = state.data.hyoka;
+    if (!H || !H.now) return "";
+    const [d, x] = H.now, z = H.zones.find((q) => q[2] === H.zone);
+    const msg = { h: "信用で買った人の多くが儲かっている状態。買いが行き過ぎ、天井が近いことが多い", m: "ふつうの範囲", w: "信用で買った人の含み損が多い状態。下げが続いている", b: "含み損に耐えられない人の投げ売りが出る水準。底になりやすい" }[H.zone];
+    return `<div class="stat"><div class="k">信用評価損益率</div><div class="v" style="color:var(${HZ[H.zone].tc})">${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(2)}%・${z ? z[1] : ""}</div><div class="s">${msg}・${fmtD(d)}の週${H.since !== d ? `(${fmtD(H.since)}の週からこの状態)` : ""}${H.rank == null ? "" : `・過去${H.rank_years}年で高い方から${Math.max(1, Math.round((1 - H.rank) * 100))}%`}</div></div>`;
+  }
+
   function viStat() {
     const V = state.data.vi;
     if (!V || !V.now) return "";
@@ -272,6 +299,7 @@
       <div class="stat"><div class="k">PBR の買いの線の株価(${R.buy_pbr}倍)</div><div class="v zone-b">${yen(bp)}</div><div class="s">${pbrS}</div></div>
       ${heatStat()}
       ${marginStat()}
+      ${hyokaStat()}
       ${viStat()}
       ${pcrStat()}
       <div class="stat"><div class="k">PER の買いの線(${PER_LO}倍)の株価</div><div class="v zone-b">${yen(now.close * PER_LO / now.per)}</div><div class="s">${perS}</div></div>`;
@@ -379,7 +407,34 @@
         ymin: 0, right: nk, yfmt: (x) => x + "倍", tfmt: (x) => x.toFixed(2) + "倍", tipExtra: wk,
       });
     }
-    // ⑦ 日経平均VI
+    // ⑦ 信用評価損益率(週ごとの値を、次の週まで続けて描く。最後の週から2週より先は描かない)
+    const Hy = d.hyoka;
+    $("hyoka-box").hidden = !Hy;
+    if (Hy) {
+      let w = -1;
+      const at = dd.map((x) => {
+        while (w + 1 < Hy.weeks.length && Hy.weeks[w + 1][0] <= x) w++;
+        return w >= 0 && toT(x) - toT(Hy.weeks[w][0]) <= 14 * DAY ? Hy.weeks[w] : null;
+      });
+      const zk = (v) => Hy.zones.find((q) => v >= q[0])[2];
+      const sgn = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x);
+      lineChart($("ch-hy"), {
+        d: dd, t: tt, h: 240, label: "信用評価損益率",
+        hbands: [
+          { lo: -3, hi: 50, c: "--hz-h", label: "過熱(天井の目安) −3%より上", tc: "--hz-ht", top: true },
+          { lo: -20, hi: -10, c: "--hz-w" },
+          { lo: -80, hi: -20, c: "--hz-b", label: "底の目安(投げ売り) −20%より下", tc: "--hz-bt" },
+        ],
+        extent: [{ v: [0, -25] }],
+        series: [
+          { n: "0%", v: dd.map(() => 0), c: "--sub", w: 1, dash: "3 4", noTip: true },
+          { n: "信用評価損益率", v: at.map((x) => (x ? x[1] : null)), c: "--line", w: 2.25, zc: (v) => HZ[zk(v)].tc },
+        ],
+        right: nk, yfmt: (x) => sgn(x) + "%", tfmt: (x) => sgn(x.toFixed(2)) + "%",
+        tipExtra: (k) => (at[k] ? `${fmtD(at[k][0])}の週 · ${Hy.zones.find((q) => q[2] === zk(at[k][1]))[1]}` : ""),
+      });
+    }
+    // ⑧ 日経平均VI
     const V = d.vi;
     $("vi-box").hidden = !V;
     if (V) {
@@ -401,7 +456,8 @@
       (zones ? ` ①の薄い色の期間は「過熱のサイン」の点灯中です。信用取引の買い残(金額)が1年前からどれだけ増えたかが、過去${H.rule.years}年の中で上位${Math.round(H.rule.top * 100)}%に入った週(公表を待つため申込日の${H.rule.lag_days}日後から)に点灯します。` : "") +
       (P ? ` ④のプットコールレシオは、日経225オプションのプットの取引高をコールの取引高で割ったものです(JPX の統計)。高いほど下落に備える取引が多く、悲観が強いことを表します(日経225オプションはいつも1倍を超えがちです)。日ごとの値は${P.days.length ? fmtD(P.days[0][0]) : "—"}から、月ごとの値は${P.months.length ? P.months[0][0].replace("-", "/") : "—"}からです。前月までは月間統計資料の確定値、今月は毎日ためた概算値です。売買の合図ではなく目安です。` : "") +
       (M ? ` ⑤⑥の信用残は、信用取引の買い残・売り残の合計です(JPX の「信用取引現在高」、週ごと、申込日の数営業日後に公表)。買い残が多いほど、あとで売られる株が多いことを表します。信用倍率は買い残の株数を売り残の株数で割ったもので、高いほど買いに偏っています。売買の合図ではなく目安です。` : "") +
-      (V ? ` ⑦の日経平均VIは、日経225オプションから計算される「日本版の恐怖指数」で、市場が今後1か月に見込む値動きの大きさを表します(日経の公表値。日ごとの値は${fmtD(V.days[0][0])}から、それより前は月末の値を点線で表示)。20前後が落ち着いた状態、30を超えると不安が強いとされます。80より上は上端に表示しています。売買の合図ではなく目安です。` : "");
+      (Hy ? ` ⑦の信用評価損益率は、信用取引で株を買った人の含み損益が、買った金額の何%かを表します(二市場、週ごと。トレーダーズ・ウェブの公表値、${fmtD(Hy.weeks[0][0])}から)。ふだんはマイナス(含み損)で、−3%より上は買った人の多くが儲かっていて買いが行き過ぎた状態(天井の目安)、−20%より下は含み損に耐えきれない投げ売りが出る状態(底の目安)とよく言われます。線の色は、オレンジ=過熱、黒=ふつう、灰=弱い(−10〜−20%)、赤=底の目安です。売買の合図ではなく目安です。` : "") +
+      (V ? ` ⑧の日経平均VIは、日経225オプションから計算される「日本版の恐怖指数」で、市場が今後1か月に見込む値動きの大きさを表します(日経の公表値。日ごとの値は${fmtD(V.days[0][0])}から、それより前は月末の値を点線で表示)。20前後が落ち着いた状態、30を超えると不安が強いとされます。80より上は上端に表示しています。売買の合図ではなく目安です。` : "");
   }
 
   function seg(box, options, key, onChange) {

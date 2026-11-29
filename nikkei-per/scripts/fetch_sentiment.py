@@ -312,6 +312,8 @@ def hyoka(old: dict, check=False) -> dict:
         if not full and p >= 2:
             break
         time.sleep(1)
+    if check:
+        print("  HYOKA_JSON " + json.dumps(dict(sorted(out.items())), separators=(",", ":")))
     return out
 
 
