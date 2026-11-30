@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T10:00+09:00",
+ "generated_at": "2026-11-30T12:26+09:00",
  "report_date": "2026-11-30",
  "days": [
   {
@@ -40,6 +40,38 @@
      "value": "105.5",
      "unit": "（2020年=100）",
      "change": "-3.12%"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/set/kess/release/2026/kess2610.pdf",
+     "name": "決済動向（10月）",
+     "url": "https://www.boj.or.jp/statistics/set/kess/release/2026/kess2610.pdf",
+     "time": "11:00"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/about/nichigin_gp/ngp_release/ngp261130.htm",
+     "name": "学生向けコンテスト「第22回　日銀グランプリ」決勝大会の結果について",
+     "url": "https://www.boj.or.jp/about/nichigin_gp/ngp_release/ngp261130.htm",
+     "time": "11:00"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/about/press/koen_2026/ko261130a.htm",
+     "name": "【挨拶】植田総裁「最近の金融経済情勢と金融政策運営」（名古屋）",
+     "url": "https://www.boj.or.jp/about/press/koen_2026/ko261130a.htm",
+     "time": "10:05"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00600310",
+     "name": "鉄道車両等生産動態統計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00600310",
+     "org": "国土交通省",
+     "status": "新着",
+     "info": "https://www.mlit.go.jp/k-toukei/tetsudousyaryou.html",
+     "stats": [],
+     "analysis": null
     },
     {
      "kind": "estat",
@@ -209,6 +241,17 @@
     },
     {
      "kind": "estat",
+     "id": "estat:00550205",
+     "name": "生産動態統計",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00550205",
+     "org": "経済産業省",
+     "status": "更新",
+     "info": "",
+     "stats": [],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
      "id": "estat:00550030",
      "name": "商業動態統計調査",
      "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00550030",
@@ -297,6 +340,17 @@
        }
       ]
      }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00350474",
+     "name": "国債の償還予定額",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350474",
+     "org": "財務省",
+     "status": "新着",
+     "info": "https://www.mof.go.jp/jgbs/reference/appendix/syoukan/index.html",
+     "stats": [],
+     "analysis": null
     },
     {
      "kind": "estat",
@@ -13804,10 +13858,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-11-30T10:00+09:00",
+  "checked_at": "2026-11-30T12:26+09:00",
   "counts": {
-   "new": 7,
-   "unchanged": 124,
+   "new": 0,
+   "unchanged": 131,
    "error": 0,
    "stale": 0
   },
