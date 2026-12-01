@@ -1,7 +1,271 @@
 {
- "generated_at": "2026-12-01T07:51+09:00",
+ "generated_at": "2026-12-01T09:02+09:00",
  "report_date": "2026-12-01",
  "days": [
+  {
+   "date": "2026-12-01",
+   "items": [
+    {
+     "kind": "release",
+     "id": "ESTAT_LFS_UNEMP_RATE",
+     "name": "完全失業率（季節調整値）",
+     "obs": "2026-10",
+     "value": "2.4",
+     "unit": "%",
+     "change": "+0.000%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_LFS_EMPLOYED",
+     "name": "就業者数（季節調整値）",
+     "obs": "2026-10",
+     "value": "6,879",
+     "unit": "万人",
+     "change": "+0.16%"
+    },
+    {
+     "kind": "signal",
+     "id": "ESTAT_LFS_EMPLOYED",
+     "name": "就業者数（季節調整値）",
+     "obs": "2026-10",
+     "type": "トレンド転換",
+     "dir": "上昇",
+     "detail": "3期移動平均が12期移動平均を上抜け"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00450223",
+     "name": "雇用保険事業統計",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450223",
+     "org": "厚生労働省",
+     "status": "新着",
+     "info": "https://www.mhlw.go.jp/toukei/list/150-1.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-01",
+      "toukei": "00450223",
+      "name": "雇用保険事業統計",
+      "org": "厚生労働省",
+      "period": "2026年10月",
+      "headline": "10月末の雇用保険の被保険者数は4,559万2,492人で、前年同月（4,537万2,992人）を上回りました。",
+      "points": [
+       "基本手当の受給者実人員は467,837人で、9月の490,943人、前年同月の502,869人から減りました。",
+       "受給資格決定件数は116,953件（前年同月123,455件）でした。",
+       "資格喪失者数のうち事業主都合は35,130人（前年同月35,362人）でした。"
+      ],
+      "tables": [
+       {
+        "title": "全国の状況1 主要指標（適用）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040541364&fileKind=0"
+       },
+       {
+        "title": "全国の状況2 主要指標（一般）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040541365&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-01",
+      "about": "雇用保険の適用状況や失業給付などの支給状況を毎月まとめる統計です。",
+      "charts": [
+       {
+        "title": "基本手当の受給者実人員",
+        "type": "line",
+        "unit": "人",
+        "labels": [
+         "1月",
+         "2月",
+         "3月",
+         "4月",
+         "5月",
+         "6月",
+         "7月",
+         "8月",
+         "9月",
+         "10月"
+        ],
+        "series": [
+         {
+          "name": "2026年",
+          "values": [
+           436434,
+           412289,
+           440537,
+           427673,
+           446789,
+           527476,
+           521403,
+           501447,
+           490943,
+           467837
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00450222",
+     "name": "一般職業紹介状況（職業安定業務統計）",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450222",
+     "org": "厚生労働省",
+     "status": "新着",
+     "info": "https://www.mhlw.go.jp/toukei/list/114-1.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-01",
+      "toukei": "00450222",
+      "name": "一般職業紹介状況",
+      "org": "厚生労働省",
+      "period": "2026年10月",
+      "headline": "10月の有効求人倍率（季節調整値）は1.19倍で、9月と同じでした。",
+      "points": [
+       "新規求人倍率（季節調整値）は2.09倍で、9月の2.19倍から低下しました。",
+       "有効求人倍率（季節調整値）は2026年に入り1.17〜1.19倍の範囲で推移しています。2025年の年平均は1.22倍でした。"
+      ],
+      "tables": [
+       {
+        "title": "長期時系列表3 有効求人倍率",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040533420&fileKind=0"
+       },
+       {
+        "title": "長期時系列表1 労働市場関係指標",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040533418&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-01",
+      "about": "ハローワークの求人・求職の状況から求人倍率などを毎月まとめる統計です。",
+      "charts": [
+       {
+        "title": "有効求人倍率（季節調整値）",
+        "type": "line",
+        "unit": "倍",
+        "labels": [
+         "1月",
+         "2月",
+         "3月",
+         "4月",
+         "5月",
+         "6月",
+         "7月",
+         "8月",
+         "9月",
+         "10月"
+        ],
+        "series": [
+         {
+          "name": "2026年",
+          "values": [
+           1.18,
+           1.19,
+           1.18,
+           1.18,
+           1.17,
+           1.18,
+           1.18,
+           1.18,
+           1.19,
+           1.19
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00350600",
+     "name": "法人企業統計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350600",
+     "org": "財務省",
+     "status": "新着",
+     "info": "https://www.mof.go.jp/pri/reference/ssc/index.htm",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-01",
+      "toukei": "00350600",
+      "name": "法人企業統計調査",
+      "org": "財務省",
+      "period": "2026年7〜9月期",
+      "headline": "全産業の売上高営業利益率は6.0%で、4〜6月期の7.4%から低下しましたが、前年同期の5.5%は上回りました。",
+      "points": [
+       "製造業の売上高営業利益率は8.2%（前年同期4.9%）、非製造業は4.9%（同5.7%）でした。",
+       "自己資本比率は44.4%です。",
+       "借入金利子率は1.8%で、前年同期の1.4%から上がっています。一般に、金利上昇は借入の多い企業の利益を圧迫しやすい傾向があります。"
+      ],
+      "tables": [
+       {
+        "title": "統計表2 全産業、規模別資産・負債・純資産及び損益",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040539133&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-01",
+      "about": "金融業・保険業を除く営利法人の売上、利益、設備投資などを四半期ごとにまとめる統計です。",
+      "charts": [
+       {
+        "title": "売上高営業利益率（全産業・製造業・非製造業）",
+        "type": "bar",
+        "unit": "%",
+        "labels": [
+         "全産業",
+         "製造業",
+         "非製造業"
+        ],
+        "series": [
+         {
+          "name": "2026年7〜9月期",
+          "values": [
+           6.0,
+           8.2,
+           4.9
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00200531",
+     "name": "労働力調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200531",
+     "org": "総務省",
+     "status": "新着",
+     "info": "https://www.stat.go.jp/data/roudou/index.htm",
+     "stats": [
+      {
+       "id": "ESTAT_LFS_UNEMP_RATE",
+       "name": "完全失業率（季節調整値）",
+       "obs": "2026-10",
+       "value": "2.4",
+       "unit": "%",
+       "change": "+0.000%pt",
+       "fresh": true,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_LFS_EMPLOYED",
+       "name": "就業者数（季節調整値）",
+       "obs": "2026-10",
+       "value": "6,879",
+       "unit": "万人",
+       "change": "+0.16%",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "トレンド転換",
+         "dir": "上昇",
+         "detail": "3期移動平均が12期移動平均を上抜け"
+        }
+       ]
+      }
+     ],
+     "analysis": null
+    }
+   ]
+  },
   {
    "date": "2026-11-30",
    "items": [
@@ -7854,22 +8118,28 @@
       {
        "id": "ESTAT_LFS_UNEMP_RATE",
        "name": "完全失業率（季節調整値）",
-       "obs": "2026-09",
+       "obs": "2026-10",
        "value": "2.4",
        "unit": "%",
-       "change": "-0.100%pt",
-       "fresh": false,
+       "change": "+0.000%pt",
+       "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_LFS_EMPLOYED",
        "name": "就業者数（季節調整値）",
-       "obs": "2026-09",
-       "value": "6,868",
+       "obs": "2026-10",
+       "value": "6,879",
        "unit": "万人",
-       "change": "+0.50%",
-       "fresh": false,
-       "signals": []
+       "change": "+0.16%",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "トレンド転換",
+         "dir": "上昇",
+         "detail": "3期移動平均が12期移動平均を上抜け"
+        }
+       ]
       }
      ],
      "analysis": null
@@ -12118,8 +12388,8 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-11-30",
-   "date": "2026-11-26",
+   "updated": "2026-12-01",
+   "date": "2026-11-27",
    "value": "1.227",
    "change": "+0.000%pt",
    "implication": "短期金利の上昇は利上げ・引締め方向のシグナル。一般に債券（特に短中期）価格には下押し、円には上昇（円高）圧力、銀行株には利ざや改善期待でプラス、REIT・不動産や高PERのグロース株には逆風とされる。",
@@ -12136,10 +12406,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-11-30",
-   "date": "2026-11-26",
-   "value": "33,277",
-   "change": "-0.13%",
+   "updated": "2026-12-01",
+   "date": "2026-11-27",
+   "value": "32,840",
+   "change": "-1.31%",
    "implication": "出来高の増加は短期金融市場の取引活発化（金利がつく環境への移行、市場機能の回復）を示すことが多い。直接の価格シグナルではなく、金利変化の裏付けとして見る。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -12154,10 +12424,10 @@
    "unit": "円/ドル",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-11-30",
-   "date": "2026-11-26",
-   "value": "159.17",
-   "change": "-0.03%",
+   "updated": "2026-12-01",
+   "date": "2026-11-27",
+   "value": "159.34",
+   "change": "+0.11%",
    "implication": "ドル円の上昇（円安）は一般に輸出関連株や外貨建て資産の円換算額にプラス、輸入物価経由で物価上昇圧力となり、日銀の引締め観測を強めることがある。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -12172,10 +12442,10 @@
    "unit": "ドル/ユーロ",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-11-30",
-   "date": "2026-11-26",
-   "value": "1.0971",
-   "change": "+0.08%",
+   "updated": "2026-12-01",
+   "date": "2026-11-27",
+   "value": "1.097",
+   "change": "-0.01%",
    "implication": "ユーロドルの上昇はドル全面安を示す。ドル円と合わせて見ると、円安/円高がドル要因か円要因かの切り分けに使える。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -12190,8 +12460,8 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-11-30",
-   "date": "2026-11-26",
+   "updated": "2026-12-01",
+   "date": "2026-11-29",
    "value": "1.5",
    "change": "+0.000%pt",
    "implication": "基準貸付利率は政策金利の変更に連動しやすい。上昇なら利上げ局面入り/継続を示し、影響はコールレート上昇時と同方向でより強い。",
@@ -13036,10 +13306,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "消費・雇用・人口",
-   "updated": "2026-10-30",
-   "date": "2026-09",
+   "updated": "2026-12-01",
+   "date": "2026-10",
    "value": "2.4",
-   "change": "-0.100%pt",
+   "change": "+0.000%pt",
    "implication": "完全失業率の上昇は労働需給の緩みを示し、賃金上昇の勢いが弱まる要因。利上げ観測の後退につながりやすく、債券にはプラス、円安方向とされる。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -13054,10 +13324,10 @@
    "unit": "万人",
    "kind": "level",
    "category": "消費・雇用・人口",
-   "updated": "2026-10-30",
-   "date": "2026-09",
-   "value": "6,868",
-   "change": "+0.50%",
+   "updated": "2026-12-01",
+   "date": "2026-10",
+   "value": "6,879",
+   "change": "+0.16%",
    "implication": "就業者数の増加は雇用の底堅さを示し、個人消費や賃金の下支えになる。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -14540,10 +14810,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-01T07:51+09:00",
+  "checked_at": "2026-12-01T09:02+09:00",
   "counts": {
-   "new": 0,
-   "unchanged": 131,
+   "new": 7,
+   "unchanged": 124,
    "error": 0,
    "stale": 0
   },
