@@ -4,46 +4,107 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ホームページの新着チェック</title>
-  <meta name="description" content="持ち株の公式サイト全体を毎日巡回して、新しく増えたページ・PDF を一覧にする" />
+  <meta name="description" content="持ち株の公式サイトで新しく増えたページ・PDF と、ニュース・適時開示・EDINET・SEC の新着をまとめて表示" />
   <meta name="theme-color" content="#f7f5f0" />
-  <link rel="stylesheet" href="assets/style.css?v=20261114a" />
+  <link rel="stylesheet" href="assets/style.css?v=20261201a" />
 </head>
 <body>
   <div class="wrap">
     <p class="back"><a href="../">← アプリ一覧</a></p>
     <header>
       <h1>ホームページの新着チェック</h1>
-      <p class="intro">持ち株の公式サイト全体を毎日 5:04・8:48・11:50・17:34 に巡回して、前回までになかったページや PDF を一覧にしています。サイトマップとサイト内のリンクから URL を集め、robots.txt を守って間をあけて読んでいます。</p>
-      <p class="updated" id="status">読み込み中...</p>
-      <p class="refresh">
-        <a class="refresh-btn" id="refresh" target="_blank" rel="noopener">今すぐ更新</a>
-        <span class="refresh-note">GitHub の画面が開くので「Create」を押してください。サイトの巡回に時間がかかるため、10〜30分でこのページに反映されます(GitHub へのログインが必要です)。</span>
-      </p>
+      <p class="intro">持ち株の公式サイトで新しく増えたページと、各社のニュース・適時開示・EDINET(米国株は SEC)の新着を、2つのタブで見られます。</p>
     </header>
 
-    <nav class="filters" id="filters" aria-label="銘柄で絞り込み"></nav>
+    <nav class="tabs" role="tablist" aria-label="表示の切り替え">
+      <button type="button" role="tab" id="tab-pages" aria-controls="pane-pages" aria-selected="true">ページの新着</button>
+      <button type="button" role="tab" id="tab-news" aria-controls="pane-news" aria-selected="false">ニュース・開示</button>
+    </nav>
 
-    <section class="panel">
-      <h2 class="panel-title">新しく見つかったページ <span class="code" id="count"></span></h2>
-      <div id="days"></div>
-    </section>
-
-    <section class="panel">
-      <h2 class="panel-title">巡回の状況</h2>
-      <div class="table-wrap">
-        <table class="sites">
-          <thead><tr><th>銘柄</th><th>状態</th><th class="num">URL数</th></tr></thead>
-          <tbody id="sites"></tbody>
-        </table>
+    <div id="pane-pages" role="tabpanel" aria-labelledby="tab-pages">
+      <div class="pane-head">
+        <p class="intro">公式サイト全体を毎日 5:04・8:48・11:50・17:34 に巡回して、前回までになかったページや PDF を一覧にしています。サイトマップとサイト内のリンクから URL を集め、robots.txt を守って間をあけて読んでいます。</p>
+        <p class="updated" id="status">読み込み中...</p>
+        <p class="refresh">
+          <a class="refresh-btn" id="refresh" target="_blank" rel="noopener">今すぐ更新</a>
+          <span class="refresh-note">GitHub の画面が開くので「Create」を押してください。サイトの巡回に時間がかかるため、10〜30分でこのページに反映されます(GitHub へのログインが必要です)。</span>
+        </p>
       </div>
-    </section>
 
-    <footer>
-      <p>はじめて巡回した日は、サイトの今の姿を記録するだけで、一覧には載せません。次の日から、増えたページが載ります。一覧は直近90日分です。</p>
-      <p>「更新日」はサイトマップに書かれている最終更新日です(書かれていないサイトもあります)。「NEW」は見つけてから3日以内のものです。</p>
-      <p>銘柄は「持ち株チェック」の銘柄リスト(日本株・米国株)です。公式サイトのURLは「持ち株の新着情報」と共通で、<code>news/data/sources.json</code> で変えられます。登録のない銘柄は、Yahoo Finance の会社情報から公式サイトを自動で探して登録します。</p>
-    </footer>
+      <nav class="filters" id="filters" aria-label="銘柄で絞り込み"></nav>
+
+      <section class="panel">
+        <h2 class="panel-title">新しく見つかったページ <span class="code" id="count"></span></h2>
+        <div id="days"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">巡回の状況</h2>
+        <div class="table-wrap">
+          <table class="sites">
+            <thead><tr><th>銘柄</th><th>状態</th><th class="num">URL数</th></tr></thead>
+            <tbody id="sites"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <p>はじめて巡回した日は、サイトの今の姿を記録するだけで、一覧には載せません。次の日から、増えたページが載ります。一覧は直近90日分です。</p>
+        <p>「更新日」はサイトマップに書かれている最終更新日です(書かれていないサイトもあります)。「NEW」は見つけてから3日以内のものです。</p>
+        <p>銘柄は「持ち株チェック」の銘柄リスト(日本株・米国株)と、<code>site-watch/data/sites.json</code> の <code>watch</code> に書いた持ち株外の銘柄です。公式サイトのURLは <code>news/data/sources.json</code> で変えられます。登録のない銘柄は、Yahoo Finance の会社情報から公式サイトを自動で探して登録します。</p>
+      </footer>
+    </div>
+
+    <div id="pane-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+      <div class="pane-head">
+        <p class="intro">持ち株の公式サイト(ニュース・IR)、東証の適時開示、EDINET の提出書類を集めています。米国株は EDINET の代わりに SEC の提出書類です。毎日 1:00・5:41・6:41・7:41・8:23・12:45・15:45 に更新します。</p>
+        <p class="updated" id="n-status">読み込み中...</p>
+        <p class="refresh">
+          <a class="refresh-btn" id="n-refresh" target="_blank" rel="noopener">今すぐ更新</a>
+          <span class="refresh-note">GitHub の画面が開くので「Create」を押してください。3〜5分でこのページに反映されます(GitHub へのログインが必要です)。</span>
+        </p>
+      </div>
+
+      <nav class="filters" id="n-filters" aria-label="情報源で絞り込み">
+        <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+        <button type="button" data-filter="official" aria-pressed="false">公式サイト</button>
+        <button type="button" data-filter="tdnet" aria-pressed="false">適時開示</button>
+        <button type="button" data-filter="edinet" aria-pressed="false">EDINET</button>
+        <button type="button" data-filter="sec" aria-pressed="false">SEC</button>
+      </nav>
+
+      <section class="panel" id="n-fresh-panel" hidden>
+        <h2 class="panel-title">新着(今日の分)</h2>
+        <ul class="news" id="n-fresh"></ul>
+      </section>
+
+      <nav class="jump" id="n-jump" aria-label="銘柄へ移動"></nav>
+
+      <div id="n-stocks"></div>
+
+      <footer>
+        <p>日付は各社サイト・適時開示・EDINET・SEC に載っている日付です。「新着」は日付が今日(日本時間)のものです。</p>
+        <p>銘柄は「持ち株チェック」の銘柄リストと共通です。公式サイトのURLは <code>news/data/sources.json</code> で変えられます。</p>
+      </footer>
+    </div>
   </div>
-  <script src="assets/app.js?v=20261114a"></script>
+  <script>
+    // タブの切り替え。#news で開くと「ニュース・開示」から表示する(もとの「持ち株の新着情報」からの転送先)
+    (() => {
+      const tabs = { pages: document.getElementById("tab-pages"), news: document.getElementById("tab-news") };
+      const show = (name, push) => {
+        for (const [k, b] of Object.entries(tabs)) {
+          b.setAttribute("aria-selected", String(k === name));
+          document.getElementById(`pane-${k}`).hidden = k !== name;
+        }
+        if (push) history.replaceState(null, "", name === "news" ? "#news" : location.pathname + location.search);
+      };
+      tabs.pages.addEventListener("click", () => show("pages", true));
+      tabs.news.addEventListener("click", () => show("news", true));
+      if (location.hash === "#news" || location.hash.startsWith("#n-s-")) show("news", false);
+    })();
+  </script>
+  <script src="assets/app.js?v=20261201a"></script>
+  <script src="assets/news.js?v=20261201a"></script>
 </body>
 </html>
