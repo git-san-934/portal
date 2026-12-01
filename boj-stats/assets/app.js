@@ -286,17 +286,21 @@
       const t = el("table", "vals");
       t.append(head());
       const done = new Set();
+      const rows = [];
       list.forEach(([id, s]) => {
         if (SG.HIDDEN.has(id) || done.has(id)) return;
         const g = SG.of(id);
         // 組の系列がそろっていれば1行にまとめる(個別の行は出さない)
         if (g && g.ids.every((x) => data.series[x])) {
           g.ids.forEach((x) => done.add(x));
-          t.append(groupRow(g, data.series));
+          rows.push({ tr: groupRow(g, data.series), last: lastUpdated(g.ids.map((x) => [x, data.series[x]])) });
           return;
         }
-        t.append(row(id, s));
+        rows.push({ tr: row(id, s), last: s.updated || "" });
       });
+      // 分類の中も、新しい値が入った日の新しい行から並べる(同じ日なら元の順。組は組内で一番新しい日)
+      rows.sort((x, y) => y.last.localeCompare(x.last));
+      rows.forEach((r) => t.append(r.tr));
       cnt.textContent = `${t.rows.length - 1}系列`;
       sec.append(t);
       const a = el("a", null, c);
