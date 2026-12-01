@@ -1,4 +1,4 @@
-name: 持ち株サイトの新着ページ 更新
+name: ホームページの新着チェック 更新
 
 # 持ち株(日本株)の公式サイト全体を巡回して、前回までになかったページ・PDF を一覧にする。
 on:
@@ -54,7 +54,7 @@ jobs:
             echo "変更なし"
             exit 0
           fi
-          git commit -m "持ち株サイトの新着ページを更新 ($(TZ=Asia/Tokyo date '+%F %H:%M'))"
+          git commit -m "ホームページの新着チェックを更新 ($(TZ=Asia/Tokyo date '+%F %H:%M'))"
           BRANCH="${{ github.head_ref || github.ref_name }}"
           git pull --rebase origin "$BRANCH"
           git push origin HEAD:"$BRANCH"
