@@ -417,6 +417,7 @@ https://www.mirait-one.com/english/info/002027.html
 https://www.mirait-one.com/english/info/002028.html
 https://www.mirait-one.com/english/info/002031.html
 https://www.mirait-one.com/english/info/002033.html
+https://www.mirait-one.com/english/info/002041.html
 https://www.mirait-one.com/english/info/2022/
 https://www.mirait-one.com/english/info/2023/
 https://www.mirait-one.com/english/info/2024/
@@ -424,6 +425,7 @@ https://www.mirait-one.com/english/info/2025/
 https://www.mirait-one.com/english/info/2026/
 https://www.mirait-one.com/english/info/Information/
 https://www.mirait-one.com/english/info/agm/
+https://www.mirait-one.com/english/info/attachment/3c964bdfbfb9f6fa2ba5ff3345aaf795dac685cc.pdf
 https://www.mirait-one.com/english/info/attachment/787be2596f1fd3e2c1e38879c9985b697735a4c1.pdf
 https://www.mirait-one.com/english/info/attachment/b600b522c69d647363d670ae6e5edec8b6324737.pdf
 https://www.mirait-one.com/english/info/index.html
@@ -749,9 +751,12 @@ https://www.mirait-one.com/info/002030.html
 https://www.mirait-one.com/info/002032.html
 https://www.mirait-one.com/info/002034.html
 https://www.mirait-one.com/info/002035.html
+https://www.mirait-one.com/info/002040.html
 https://www.mirait-one.com/info/002042.html
 https://www.mirait-one.com/info/002043.html
 https://www.mirait-one.com/info/002044.html
+https://www.mirait-one.com/info/002045.html
+https://www.mirait-one.com/info/002046.html
 https://www.mirait-one.com/info/2022/
 https://www.mirait-one.com/info/2022/index_2.html
 https://www.mirait-one.com/info/2022/index_3.html
@@ -780,11 +785,14 @@ https://www.mirait-one.com/info/attachment/07d9828a696f87c7e01ebd57c0f68cc607377
 https://www.mirait-one.com/info/attachment/0897acb2108ac019f0313b6c6495ac5591580b09.pdf
 https://www.mirait-one.com/info/attachment/0a7dcb11692e357dd37a4e0221c890f07d220860.pdf
 https://www.mirait-one.com/info/attachment/1027636759008731e44f3d76cff54afae8dd5f5e.pdf
+https://www.mirait-one.com/info/attachment/114a7aa8c7760e9066f626aac946c1a4427f24b4.pdf
 https://www.mirait-one.com/info/attachment/2ec08a1944368df89231cb74f6eb73254c206fb0.pdf
 https://www.mirait-one.com/info/attachment/306ab31562a87d7f824ee5fb1ecfa9075e5d2123.pdf
 https://www.mirait-one.com/info/attachment/310935d1a2b1a732123d4ee1fa84cb23d727c4a2.pdf
 https://www.mirait-one.com/info/attachment/326de3be011e9c81808bf6d6d3368bbe846ee071.pdf
 https://www.mirait-one.com/info/attachment/327cc0f39c925bb6983ac690999766fee5971e12.pdf
+https://www.mirait-one.com/info/attachment/351e1f45bd7cd093d37ae673d45ec2e79b1b9069.pdf
+https://www.mirait-one.com/info/attachment/44d253cef3e620b315dc8c60c858418ecd95f9a3.pdf
 https://www.mirait-one.com/info/attachment/47458e9fbfe73a817e6f6fda279491a611ed9522.pdf
 https://www.mirait-one.com/info/attachment/58c57352d2fc517a2490c86661a6155326fb74a8.pdf
 https://www.mirait-one.com/info/attachment/6a0dec791d0690969224161392fd053fa12772d1.pdf
@@ -1361,6 +1369,7 @@ https://www.mirait-one.com/solution/issue/index_5.html
 https://www.mirait-one.com/solution/issue/water-dx/
 https://www.mirait-one.com/solution/issue/wireless-communications/
 https://www.mirait-one.com/solution/lp/contact-center-solutions/
+https://www.mirait-one.com/solution/lp/robot-solution/
 https://www.mirait-one.com/solution/sl001-local-5g-wireless-area-construction.html
 https://www.mirait-one.com/solution/sl003-local5G-allinone.html
 https://www.mirait-one.com/solution/sl004-removal-of-roadside-utility-poles.html
@@ -1489,7 +1498,9 @@ https://www.mirait-one.com/special/group-business/green-energy/
 https://www.mirait-one.com/special/group-business/index.html
 https://www.mirait-one.com/special/group-business/smarttown-technology/
 https://www2.mirait-one.com/l/932263/2021-09-30/71wz
+https://www2.mirait-one.com/l/932263/2023-04-18/fx5qk
 https://www2.mirait-one.com/l/932263/2023-11-13/gvw5q
+https://www2.mirait-one.com/l/932263/2025-09-03/p9vs3
 https://www2.mirait-one.com/l/932263/2026-06-04/x3tnb
 https://www2.mirait-one.com/l/932263/2026-08-31/xbs3x
 https://www2.mirait-one.com/l/932263/2026-09-07/xc53b

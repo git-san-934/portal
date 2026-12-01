@@ -319,6 +319,7 @@ https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_166356&dl
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_166398
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_166932
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_166932&dlSeriesId=WS_157290
+https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_167194
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_168389
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_168389&dlSeriesId=WS_157288
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_168664
@@ -1800,6 +1801,9 @@ https://www.keyence.co.jp/landing/req/general/lp_recruit-video_01072499.jsp
 https://www.keyence.co.jp/landing/req/general/lp_recruit-video_01075527.jsp
 https://www.keyence.co.jp/landing/req/general/lp_recruit-video_01146266.jsp
 https://www.keyence.co.jp/landing/req/general/lp_sales-internship_01191645.jsp
+https://www.keyence.co.jp/landing/req/general/lp_special-line_01213133.jsp
+https://www.keyence.co.jp/landing/req/general/lp_special-line_02213133.jsp
+https://www.keyence.co.jp/landing/req/general/lp_special-line_03213133.jsp
 https://www.keyence.co.jp/landing/req/general/manufacturing-subsidy-2020.jsp
 https://www.keyence.co.jp/landing/req/general/online-meeting/
 https://www.keyence.co.jp/landing/req/general/procurement/
@@ -8315,6 +8319,7 @@ https://www.keyence.co.jp/products/controls/plc-building/kv-7000/models/kv-nc32e
 https://www.keyence.co.jp/products/controls/plc-building/kv-7000/models/kv-nc32ext/
 https://www.keyence.co.jp/products/controls/plc-building/kv-7000/models/kv-nc4ad/
 https://www.keyence.co.jp/products/controls/plc-building/kv-7000/models/kv-nc4adg/
+https://www.keyence.co.jp/products/controls/plc-building/kv-7000/models/kv-nc4dag/
 https://www.keyence.co.jp/products/controls/plc-building/kv-7000/models/kv-nc4tp/
 https://www.keyence.co.jp/products/controls/plc-building/kv-7000/models/kv-nc8adg/
 https://www.keyence.co.jp/products/controls/plc-building/kv-7000/models/kv-nc8er/
@@ -8587,6 +8592,7 @@ https://www.keyence.co.jp/products/controls/plc-building/kv-8000/models/kv-nc32e
 https://www.keyence.co.jp/products/controls/plc-building/kv-8000/models/kv-nc32ext/
 https://www.keyence.co.jp/products/controls/plc-building/kv-8000/models/kv-nc4ad/
 https://www.keyence.co.jp/products/controls/plc-building/kv-8000/models/kv-nc4adg/
+https://www.keyence.co.jp/products/controls/plc-building/kv-8000/models/kv-nc4dag/
 https://www.keyence.co.jp/products/controls/plc-building/kv-8000/models/kv-nc4tp/
 https://www.keyence.co.jp/products/controls/plc-building/kv-8000/models/kv-nc8adg/
 https://www.keyence.co.jp/products/controls/plc-building/kv-8000/models/kv-nc8er/
@@ -8799,6 +8805,7 @@ https://www.keyence.co.jp/products/controls/plc-building/kv-x/models/kv-nc32exe/
 https://www.keyence.co.jp/products/controls/plc-building/kv-x/models/kv-nc32ext/
 https://www.keyence.co.jp/products/controls/plc-building/kv-x/models/kv-nc4ad/
 https://www.keyence.co.jp/products/controls/plc-building/kv-x/models/kv-nc4adg/
+https://www.keyence.co.jp/products/controls/plc-building/kv-x/models/kv-nc4dag/
 https://www.keyence.co.jp/products/controls/plc-building/kv-x/models/kv-nc4tp/
 https://www.keyence.co.jp/products/controls/plc-building/kv-x/models/kv-nc8adg/
 https://www.keyence.co.jp/products/controls/plc-building/kv-x/models/kv-nc8er/
@@ -9002,6 +9009,7 @@ https://www.keyence.co.jp/products/controls/plc-package/kv_nano/models/kv-nc32ex
 https://www.keyence.co.jp/products/controls/plc-package/kv_nano/models/kv-nc32t/
 https://www.keyence.co.jp/products/controls/plc-package/kv_nano/models/kv-nc4ad/
 https://www.keyence.co.jp/products/controls/plc-package/kv_nano/models/kv-nc4adg/
+https://www.keyence.co.jp/products/controls/plc-package/kv_nano/models/kv-nc4dag/
 https://www.keyence.co.jp/products/controls/plc-package/kv_nano/models/kv-nc4tp/
 https://www.keyence.co.jp/products/controls/plc-package/kv_nano/models/kv-nc8adg/
 https://www.keyence.co.jp/products/controls/plc-package/kv_nano/models/kv-nc8er/
@@ -11691,6 +11699,7 @@ https://www.keyence.co.jp/products/microscope/digital-microscope/vhx-x1/pr/19646
 https://www.keyence.co.jp/products/microscope/digital-microscope/vhx-x1/pr/200115001.jsp
 https://www.keyence.co.jp/products/microscope/digital-microscope/vhx-x1/pr/200115002.jsp
 https://www.keyence.co.jp/products/microscope/digital-microscope/vhx-x1/pr/218109001.jsp
+https://www.keyence.co.jp/products/microscope/digital-microscope/vhx-x1/pr/219385001.jsp
 https://www.keyence.co.jp/products/microscope/digital-microscope/vhx-xf/
 https://www.keyence.co.jp/products/microscope/digital-microscope/vhx-xf/get-pricing/
 https://www.keyence.co.jp/products/microscope/digital-microscope/vhx-xf/models/
@@ -26364,6 +26373,27 @@ https://www.keyence.co.jp/ss/general/fa-glossary/0051.jsp
 https://www.keyence.co.jp/ss/general/fa-glossary/0052.jsp
 https://www.keyence.co.jp/ss/general/fa-glossary/0053.jsp
 https://www.keyence.co.jp/ss/general/fa-glossary/0054.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/
+https://www.keyence.co.jp/ss/general/hardware-design/circuit-design-basics/
+https://www.keyence.co.jp/ss/general/hardware-design/circuit-design-basics/analog-circuit-design-basics.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/circuit-design-basics/circuit-design-overview.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/circuit-design-basics/digital-circuit-design-basics.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/circuit-design-basics/logic-ic-fanout-drive.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/circuit-design-basics/rf-circuit-design-basics.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/development-process/
+https://www.keyence.co.jp/ss/general/hardware-design/development-process/circuit-pcb-design-review.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/development-process/hardware-development-flow.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/development-process/pcb-cad-comparison.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/development-process/prototype-pcb-ordering.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/download/
+https://www.keyence.co.jp/ss/general/hardware-design/practical-circuit-design/
+https://www.keyence.co.jp/ss/general/hardware-design/practical-circuit-design/analog-filter-design.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/practical-circuit-design/bypass-capacitor-placement.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/practical-circuit-design/circuit-simulation-guide.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/practical-circuit-design/clock-circuit-design.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/practical-circuit-design/ldo-regulator-selection.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/practical-circuit-design/op-amp-circuit-design.jsp
+https://www.keyence.co.jp/ss/general/hardware-design/practical-circuit-design/pcb-ground-design.jsp
 https://www.keyence.co.jp/ss/general/hp-renewal/
 https://www.keyence.co.jp/ss/general/iot-casestudy/
 https://www.keyence.co.jp/ss/general/iot-casestudy/download/
@@ -26558,6 +26588,7 @@ https://www.keyence.co.jp/ss/general/manufacture-tips/humanoid-robot.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/industrial-accident.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/industrial-engineering.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/industry.jsp
+https://www.keyence.co.jp/ss/general/manufacture-tips/inspection-capacity.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/instant-noodles.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/inventory-control.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/investigation.jsp
@@ -28222,6 +28253,7 @@ https://www.keyence.co.jp/ss/products/microscope/bz-casestudy/interview-oral-bio
 https://www.keyence.co.jp/ss/products/microscope/bz-casestudy/interview-oral-pathology.jsp
 https://www.keyence.co.jp/ss/products/microscope/bz-casestudy/interview-oral-regenerative-medicine.jsp
 https://www.keyence.co.jp/ss/products/microscope/bz-casestudy/interview-organoid-research.jsp
+https://www.keyence.co.jp/ss/products/microscope/bz-casestudy/interview-quantitative-pathology.jsp
 https://www.keyence.co.jp/ss/products/microscope/bz-casestudy/interview-quantum-science.jsp
 https://www.keyence.co.jp/ss/products/microscope/bz-casestudy/interview-radiation-oncology.jsp
 https://www.keyence.co.jp/ss/products/microscope/bz-casestudy/interview-retinal-diseases.jsp
@@ -28290,6 +28322,7 @@ https://www.keyence.co.jp/ss/products/microscope/knowledge/vhx_deep-contrast.jsp
 https://www.keyence.co.jp/ss/products/microscope/knowledge/vhx_wafer-edges-observation.jsp
 https://www.keyence.co.jp/ss/products/microscope/knowledge/vl-fast-easy.jsp
 https://www.keyence.co.jp/ss/products/microscope/knowledge/vl_precision-sheet-metal.jsp
+https://www.keyence.co.jp/ss/products/microscope/knowledge/vl_reverse-engineering.jsp
 https://www.keyence.co.jp/ss/products/microscope/measurement-solutions/
 https://www.keyence.co.jp/ss/products/microscope/measurement-solutions/additive-manufacturing.jsp
 https://www.keyence.co.jp/ss/products/microscope/measurement-solutions/automotive-parts.jsp
