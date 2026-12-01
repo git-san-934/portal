@@ -12,7 +12,7 @@
 英語のタイトル(米国株のニュースなど)は日本語に訳して title_ja に入れる(原文は title に残す)。
 DEEPL_API_KEY(環境変数)があれば DeepL、無ければ(または失敗したら)無料の窓口(Google 翻訳 → MyMemory)を順に試す。訳は data/translate_cache.json に貯めて、同じタイトルは訳し直さない。
 
-銘柄は持ち株チェックと共通(holdings/data/holdings.json)。
+銘柄は持ち株チェックと共通(holdings/data/holdings.json)。ほかに site-watch/data/sites.json の watch に書いた持ち株外の銘柄も見る。
 結果は data/news.json。前回の news.json を読んで、はじめて見つけた時刻(first_seen)を引き継ぐ。
 GitHub Actions(.github/workflows/update-news.yml)から 1日4回(1:00 / 8:30 / 12:45 / 15:45 JST)実行する。
 """
@@ -39,6 +39,7 @@ OUT_PATH = DATA_DIR / "news.json"
 SOURCES_PATH = DATA_DIR / "sources.json"
 EDINET_CACHE_PATH = DATA_DIR / "edinet_cache.json"
 HOLDINGS_PATH = ROOT.parent / "holdings" / "data" / "holdings.json"
+WATCH_PATH = ROOT.parent / "site-watch" / "data" / "sites.json"  # watch: 持ち株外でも見る銘柄(ホームページの新着チェックと共通)
 
 EDINET_API = "https://api.edinet-fsa.go.jp/api/v2"
 EDINET_CODELIST = "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip"
@@ -803,6 +804,13 @@ def translate_titles(out_stocks):
 
 def main():
     stocks = json.loads(HOLDINGS_PATH.read_text(encoding="utf-8"))["stocks"]
+    # 持ち株リストに無くても見る銘柄(site-watch/data/sites.json の watch)。名前に「持ち株外」と付けて区別する
+    try:
+        watch = json.loads(WATCH_PATH.read_text(encoding="utf-8")).get("watch", [])
+    except (OSError, ValueError):
+        watch = []
+    held = {s["code"] for s in stocks}
+    stocks = stocks + [{"code": w["code"], "name": f"{w['name']}(持ち株外)", **({"currency": w["currency"]} if w.get("currency") else {})} for w in watch if w["code"] not in held]
     sources = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
     try:
         prev = json.loads(OUT_PATH.read_text(encoding="utf-8"))
