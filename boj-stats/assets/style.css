@@ -127,6 +127,14 @@ code { font-size: 0.75rem; }
   display: flex; gap: 0.5rem; align-items: center;
   background: var(--bg); border-left: 4px solid var(--accent); border-radius: 0.3rem;
 }
+/* 日付の帯を押すと開閉する(分類の表と同じ ▸/▾) */
+summary.day-title { cursor: pointer; list-style: none; }
+summary.day-title::-webkit-details-marker { display: none; }
+summary.day-title::before { content: "▸"; color: var(--text-sub); font-size: 0.85rem; width: 0.8rem; }
+details.day[open] > summary.day-title::before { content: "▾"; }
+details.day:not([open]) { padding-bottom: 0.3rem; }
+details.day + details.day { padding-top: 0.5rem; }
+details.day:not([open]) > summary.day-title { margin-bottom: 0; }
 .day-title .count { font-size: 0.75rem; font-weight: 400; color: var(--text-sub); }
 .news .item a.title { font-weight: 600; }
 .sub { display: block; font-size: 0.82rem; color: var(--text-sub); }
