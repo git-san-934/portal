@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-01T18:33+09:00",
+ "updated_at": "2026-12-01T18:43+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -95,6 +95,1318 @@
      "source": "official",
      "first_seen": "2026-08-12T00:00+09:00",
      "title_ja": "Cerebras Systems CEO アンドリュー フェルドマン氏、All-In We Make AI を「驚くほど高速」に 2026 年 8 月 12 日 ニュース"
+    }
+   ]
+  },
+  {
+   "code": "4732",
+   "name": "USS(持ち株外)",
+   "market": "JP",
+   "home": "https://www.ussnet.co.jp/",
+   "official_status": "取得できませんでした",
+   "official_pages": [
+    "https://www.ussnet.co.jp/ir/news/"
+   ],
+   "items": [
+    {
+     "date": "2026-11-20",
+     "time": "12:24",
+     "title": "大量保有報告書(特例対象株券等)(提出: Fidelity Management & Research Company LLC)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZIQY",
+     "source": "edinet",
+     "first_seen": "2026-11-20T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "time": "11:22",
+     "title": "確認書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZG0I",
+     "source": "edinet",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "time": "11:21",
+     "title": "半期報告書-第47期(2026/04/01-2026/09/30)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZG0C",
+     "source": "edinet",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-10",
+     "time": "15:40",
+     "title": "2027年3月期 第2四半期(中間期)決算短信〔日本基準〕(連結)",
+     "url": "https://www.release.tdnet.info/inbs/140120261110571414.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-10T00:00+09:00"
+    },
+    {
+     "date": "2026-11-10",
+     "time": "15:40",
+     "title": "連結業績予想および配当予想の修正に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261110571488.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-10T00:00+09:00"
+    }
+   ]
+  },
+  {
+   "code": "5232",
+   "name": "住友大阪セメント(持ち株外)",
+   "market": "JP",
+   "home": "https://www.soc.co.jp/",
+   "official_status": "取得できませんでした",
+   "official_pages": [
+    "https://www.soc.co.jp/news/"
+   ],
+   "items": [
+    {
+     "date": "2026-12-01",
+     "time": "14:30",
+     "title": "自己株式の取得状況に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261130588816.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-12-01T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "time": "13:01",
+     "title": "確認書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZDMM",
+     "source": "edinet",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "time": "13:00",
+     "title": "半期報告書-第164期(2026/04/01-2027/03/31)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZDK3",
+     "source": "edinet",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-11",
+     "time": "14:30",
+     "title": "2027年3月期第2四半期(中間期)決算短信〔日本基準〕(連結)",
+     "url": "https://www.release.tdnet.info/inbs/140120261110571375.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-11T00:00+09:00"
+    },
+    {
+     "date": "2026-11-11",
+     "time": "14:30",
+     "title": "2026年度(2027年3月期) 第2四半期(中間期)決算説明資料",
+     "url": "https://www.release.tdnet.info/inbs/140120261110571413.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-11T00:00+09:00"
+    },
+    {
+     "date": "2026-11-11",
+     "time": "14:30",
+     "title": "2027年3月期第2四半期(中間期)業績予想と実績との差異及び通期業績予想の修正に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261110571443.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-11T00:00+09:00"
+    },
+    {
+     "date": "2026-11-11",
+     "time": "14:30",
+     "title": "自己株式取得に係る事項の決定に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261110571532.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-11T00:00+09:00"
+    },
+    {
+     "date": "2026-11-04",
+     "time": "10:00",
+     "title": "変更報告書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZAB9",
+     "source": "edinet",
+     "first_seen": "2026-11-04T00:00+09:00"
+    }
+   ]
+  },
+  {
+   "code": "6861",
+   "name": "キーエンス(持ち株外)",
+   "market": "JP",
+   "home": "https://www.keyence.co.jp/",
+   "official_status": "ok",
+   "official_pages": [
+    "https://www.keyence.co.jp/",
+    "https://www.keyence.co.jp/investor/news.jsp",
+    "https://www.keyence.co.jp/investor/"
+   ],
+   "items": [
+    {
+     "date": "2026-11-27",
+     "title": "お知らせ 組み込み機器テスト支援システムの活用方法を紹介する「活用ガイド・お役立ちコラム」を公開。 異常系テスト・長時間試験・波形判定など、組み込み開発のテストを自動化する方法を紹介しています。",
+     "url": "https://www.keyence.co.jp/products/development-support/blog/",
+     "source": "official",
+     "first_seen": "2026-11-27T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "title": "新商品 ラインに設置したまま自動でヘッド洗浄!産業用インクジェットプリンタ 「MK-R1000シリーズ」登場。 万一のトラブルも迷わず簡単。ヘッドコア交換でスピード復旧。",
+     "url": "https://www.keyence.co.jp/products/marker/inkjet-printers/mk-r1000/pr/210288001.jsp",
+     "source": "official",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-02",
+     "time": "15:31",
+     "title": "確認書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZAMJ",
+     "source": "edinet",
+     "first_seen": "2026-11-02T00:00+09:00"
+    },
+    {
+     "date": "2026-11-02",
+     "time": "15:30",
+     "title": "半期報告書-第58期(2026/03/21-2027/03/20)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZAMI",
+     "source": "edinet",
+     "first_seen": "2026-11-02T00:00+09:00"
+    },
+    {
+     "date": "2026-11-02",
+     "title": "新商品 デバッグも、ラダー作成も、プログラム要約も。PLC専用AIエージェント「KV Intelligence」登場。 自然文で訊くだけで、PLCにまつわるお困りごと解決を支援します。",
+     "url": "https://www.keyence.co.jp/news-events/20261102-kv-intelligence.jsp",
+     "source": "official",
+     "first_seen": "2026-11-02T00:00+09:00"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "2026年度第2四半期決算説明会資料",
+     "url": "https://www.keyence.co.jp/pdf/FinancialResults_202610_ja.pdf",
+     "source": "official",
+     "first_seen": "2026-10-30T00:00+09:00"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "Second Quarter of FY2026 Financial Results Materials",
+     "url": "https://www.keyence.co.jp/pdf/FinancialResults_202610_en.pdf",
+     "source": "official",
+     "first_seen": "2026-10-30T00:00+09:00",
+     "title_ja": "2026年度第2四半期決算資料"
+    },
+    {
+     "date": "2026-10-29",
+     "title": "株式分割及び定款の一部変更に関するお知らせ",
+     "url": "https://www.keyence.co.jp/pdf/PressRelease_20261029_02.pdf",
+     "source": "official",
+     "first_seen": "2026-10-29T00:00+09:00"
+    },
+    {
+     "date": "2026-10-29",
+     "title": "剰余金の配当(中間配当)及び期末配当予想の修正に関するお知らせ",
+     "url": "https://www.keyence.co.jp/pdf/PressRelease_20261029_01.pdf",
+     "source": "official",
+     "first_seen": "2026-10-29T00:00+09:00"
+    },
+    {
+     "date": "2026-10-29",
+     "title": "2027年3月期第2四半期(中間期)決算短信〔日本基準〕(連結)",
+     "url": "https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf",
+     "source": "official",
+     "first_seen": "2026-10-29T00:00+09:00"
+    },
+    {
+     "date": "2026-10-29",
+     "title": "Summary of Consolidated Financial Results for the 2nd Quarter of FY2026 Ended",
+     "url": "https://www.keyence.co.jp/pdf/ConsolidatedFinancialResultsForThe2ndQuarterEndedSeptember_20_2026(JP_GAAP).pdf",
+     "source": "official",
+     "first_seen": "2026-10-29T00:00+09:00",
+     "title_ja": "2026年3月期 第2四半期 連結決算概要を発表いたしました"
+    },
+    {
+     "date": "2026-10-23",
+     "title": "お知らせ データロガーの活用方法を紹介する「活用ガイド・お役立ちコラム」に新しい記事を追加。 溶接・プレス・射出成形・真空炉など、現場ごとの温度・圧力・電流の記録方法を紹介しています。",
+     "url": "https://www.keyence.co.jp/products/recorder/blog/",
+     "source": "official",
+     "first_seen": "2026-10-23T00:00+09:00"
+    },
+    {
+     "date": "2026-10-23",
+     "title": "TraceParts S.A.S.社の株式の取得(子会社化)に関するお知らせ",
+     "url": "https://www.keyence.co.jp/pdf/PressRelease_20261023.pdf",
+     "source": "official",
+     "first_seen": "2026-10-23T00:00+09:00"
+    },
+    {
+     "date": "2026-10-21",
+     "time": "16:07",
+     "title": "変更報告書(特例対象株券等)(提出: ブラックロック・ジャパン株式会社)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z8ZW",
+     "source": "edinet",
+     "first_seen": "2026-10-21T00:00+09:00"
+    },
+    {
+     "date": "2026-10-09",
+     "title": "お知らせ 組み込み開発を基礎から解説するサイト『組み込みソフトの世界』に新しい記事を追加。 組み込みソフトウェア開発の基礎知識からテスト工程、マイコン制御、通信技術までをわかりやすく解説しています。",
+     "url": "https://www.keyence.co.jp/ss/general/embedded-software/",
+     "source": "official",
+     "first_seen": "2026-10-09T00:00+09:00"
+    },
+    {
+     "date": "2026-09-20",
+     "title": "半期報告書第58期中間期 (2026年3月21日-2026年9月20日)",
+     "url": "https://www.keyence.co.jp/pdf/HalfReport_202610_ja.pdf",
+     "source": "official",
+     "first_seen": "2026-09-20T00:00+09:00"
+    },
+    {
+     "date": "2026-09-01",
+     "title": "「Sustainability Information 2026」をサステナビリティサイトに掲載しました",
+     "url": "https://www.keyence.co.jp/sustainability/",
+     "source": "official",
+     "first_seen": "2026-09-01T00:00+09:00"
+    },
+    {
+     "date": "2026-07-29",
+     "title": "2026年度第1四半期決算説明会資料",
+     "url": "https://www.keyence.co.jp/pdf/FinancialResults_202607_ja.pdf",
+     "source": "official",
+     "first_seen": "2026-07-29T00:00+09:00"
+    },
+    {
+     "date": "2026-07-29",
+     "title": "First Quarter of FY2026 Financial Results Materials",
+     "url": "https://www.keyence.co.jp/pdf/FinancialResults_202607_en.pdf",
+     "source": "official",
+     "first_seen": "2026-07-29T00:00+09:00",
+     "title_ja": "2026年度第1四半期決算資料"
+    }
+   ]
+  },
+  {
+   "code": "6961",
+   "name": "エンプラス(持ち株外)",
+   "market": "JP",
+   "home": "https://www.enplas.co.jp/",
+   "official_status": "ok",
+   "official_pages": [
+    "https://www.enplas.co.jp/news/",
+    "https://www.enplas.co.jp/category/news/feed/",
+    "https://www.enplas.co.jp/ir/news/"
+   ],
+   "items": [
+    {
+     "date": "2026-11-25",
+     "title": "次世代ワイヤレス技術講座における当社レンズアンテナを用いた計測事例紹介のお知らせ",
+     "url": "https://www.enplas.co.jp/news/business-news/9856/",
+     "source": "official",
+     "first_seen": "2026-11-25T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "time": "12:14",
+     "title": "確認書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZG44",
+     "source": "edinet",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-11",
+     "time": "17:02",
+     "title": "半期報告書-第66期(2026/04/01-2027/03/31)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZFEQ",
+     "source": "edinet",
+     "first_seen": "2026-11-11T00:00+09:00"
+    },
+    {
+     "date": "2026-11-04",
+     "title": "MEMA OE 2026 Annual Conference & Expo 出展のご案内",
+     "url": "https://www.enplas.co.jp/news/business-news/9844/",
+     "source": "official",
+     "first_seen": "2026-11-04T00:00+09:00"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "機構改革及び人事異動に関するお知らせ",
+     "url": "https://www.enplas.co.jp/jp/wp-content/uploads/2026/10/20261030_D_j.pdf",
+     "source": "official",
+     "first_seen": "2026-10-30T00:00+09:00"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "剰余金の配当(中間配当)に関するお知らせ",
+     "url": "https://www.enplas.co.jp/jp/wp-content/uploads/2026/10/20261030_Dividend_j.pdf",
+     "source": "official",
+     "first_seen": "2026-10-30T00:00+09:00"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "2027年3月期 第2四半期(中間期)連結業績予想と実績の差異および 通期連結業績予想の修正ならびに配当予想の修正に関するお知らせ",
+     "url": "https://www.enplas.co.jp/jp/wp-content/uploads/2026/10/20261030_Revison_j.pdf",
+     "source": "official",
+     "first_seen": "2026-10-30T00:00+09:00"
+    },
+    {
+     "date": "2026-10-27",
+     "title": "MWE 2026での当社レンズアンテナを用いたデモ展示のお知らせ",
+     "url": "https://www.enplas.co.jp/news/business-news/9822/",
+     "source": "official",
+     "first_seen": "2026-10-27T00:00+09:00"
+    },
+    {
+     "date": "2026-10-27",
+     "title": "APMC 2026での当社レンズアンテナを用いたデモ展示のお知らせ",
+     "url": "https://www.enplas.co.jp/news/business-news/9820/",
+     "source": "official",
+     "first_seen": "2026-10-27T00:00+09:00"
+    },
+    {
+     "date": "2026-10-27",
+     "title": "EARW 2026での当社レンズアンテナを用いたデモ展示のお知らせ",
+     "url": "https://www.enplas.co.jp/news/business-news/9818/",
+     "source": "official",
+     "first_seen": "2026-10-27T00:00+09:00"
+    },
+    {
+     "date": "2026-09-24",
+     "time": "10:25",
+     "title": "変更報告書(特例対象株券等)(提出: 三井住友トラスト・アセットマネジメント株式会社)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z2OA",
+     "source": "edinet",
+     "first_seen": "2026-09-24T00:00+09:00"
+    }
+   ]
+  },
+  {
+   "code": "6134",
+   "name": "FUJI(持ち株外)",
+   "market": "JP",
+   "home": "https://www.fuji.co.jp/",
+   "official_status": "ok",
+   "official_pages": [
+    "https://www.fuji.co.jp/"
+   ],
+   "items": [
+    {
+     "date": "2026-11-19",
+     "title": "お知らせ IR 名証 IR エキスポ2026 出展のお知らせ",
+     "url": "https://www.fuji.co.jp/news/_ir_2026.html",
+     "source": "official",
+     "first_seen": "2026-11-19T00:00+09:00"
+    },
+    {
+     "date": "2026-11-13",
+     "title": "お知らせ IR 2027年3月期 第2四半期(中間期)決算説明会 書き起こし 新規ウィンドウを開きます",
+     "url": "https://finance.logmi.jp/articles/385985",
+     "source": "official",
+     "first_seen": "2026-11-13T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "title": "お知らせ 製品・事業 製品サイト再開のお知らせ(電子部品実装ロボット / 移乗サポートロボット)",
+     "url": "https://www.fuji.co.jp/news/20261112.html",
+     "source": "official",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "14:53",
+     "title": "変更報告書(特例対象株券等)(提出: 野村證券株式会社)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZCYA",
+     "source": "edinet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "title": "リリース 製品・事業 ヒマラヤスポーツ&ゴルフ アピタ稲沢店で 『Quist』を活用した店舗受取サービスを開始 [PDF:716.0KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/Quist_himaraya_store_pickup.pdf",
+     "source": "official",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "time": "16:00",
+     "title": "自己株式立会外買付取引(ToSTNeT-3)による取得結果および取得終了ならびに自己株式の消却に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261106564916.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "time": "16:00",
+     "title": "コミットメント型自己株式取得(FCSR)による自己株式取得のための第三者割当による第1回新株予約権の発行中止に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261106567522.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "time": "11:28",
+     "title": "確認書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZCDI",
+     "source": "edinet",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "time": "11:27",
+     "title": "半期報告書-第81期(2026/04/01-2027/03/31)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZCDH",
+     "source": "edinet",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "title": "お知らせ IR コミットメント型自己株式取得(FCSR)による自己株式取得のための第三者割当による第1回新株予約権の発行中止に関するお知らせ [PDF:104.4KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/20261106_Notice_on_the_Cancellation_of_the_1st_Issuance_of_Stock_Acquisition_Right_J.pdf",
+     "source": "official",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "title": "お知らせ IR 自己株式立会外買付取引(ToSTNeT-3)による取得結果および取得終了ならびに自己株式の消却に関するお知らせ [PDF:128.7KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/20261106_Notice_of_the_Result_and_Completion_of_the_Acquisition_of_Treasury_Shares_J.pdf",
+     "source": "official",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-05",
+     "time": "16:45",
+     "title": "自己株式立会外買付取引(ToSTNeT-3)による自己株式の買付けに関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261105565533.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-05T00:00+09:00"
+    },
+    {
+     "date": "2026-11-05",
+     "time": "15:30",
+     "title": "2027年3月期 第2四半期(中間期)決算短信〔日本基準〕(連結)",
+     "url": "https://www.release.tdnet.info/inbs/140120261105564997.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-05T00:00+09:00"
+    },
+    {
+     "date": "2026-11-05",
+     "time": "15:30",
+     "title": "2027年3月期第2四半期(中間期) 決算説明資料",
+     "url": "https://www.release.tdnet.info/inbs/140120261105565177.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-05T00:00+09:00"
+    },
+    {
+     "date": "2026-11-05",
+     "time": "15:30",
+     "title": "自己株式の取得および自己株式立会外買付取引(ToSTNeT-3)による自己株式の買付けならびに自己株式消却に係る事項の決定に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261105565247.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-05T00:00+09:00"
+    },
+    {
+     "date": "2026-11-05",
+     "title": "お知らせ IR 2027年3月期 第2四半期(中間期)決算説明資料",
+     "url": "https://www.fuji.co.jp/ir/library/pdf/20261105_Financial_Results_Explanatory_Materials_J.pdf",
+     "source": "official",
+     "first_seen": "2026-11-05T00:00+09:00"
+    },
+    {
+     "date": "2026-11-05",
+     "title": "お知らせ IR 自己株式立会外買付取引(ToSTNeT-3)による自己株式の買付けに関するお知らせ [PDF:136.9KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/20261105_Notice_Regarding_the_Acquisition_of_Treasury_Shares_through_the_Off-Auction_Treasury_Share_Repurchase_Trading_System_%28ToSTNeT-3%29_J.pdf",
+     "source": "official",
+     "first_seen": "2026-11-05T00:00+09:00"
+    },
+    {
+     "date": "2026-11-05",
+     "title": "お知らせ IR 自己株式の取得および自己株式立会外買付取引(ToSTNeT-3)による自己株式の買付けならびに自己株式消却に係る事項の決定に関するお知らせ [PDF:293.8KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/20261105_Notice_Regarding_Acquisition_and_Cancellation_of_Treasury_Shares_J.pdf",
+     "source": "official",
+     "first_seen": "2026-11-05T00:00+09:00"
+    },
+    {
+     "date": "2026-10-22",
+     "title": "お知らせ 企業情報 製品・事業 製品サイト緊急メンテナンスのお知らせ(電子部品実装ロボット / 移乗サポートロボット)",
+     "url": "https://www.fuji.co.jp/news/fuji_smt_site.html",
+     "source": "official",
+     "first_seen": "2026-10-22T00:00+09:00"
+    },
+    {
+     "date": "2026-10-20",
+     "title": "リリース 製品・事業 ニトリ環八用賀店で『Quist』を活用した実証実験を開始 ~スマートロッカーシステムを活用し、店舗受取りサービスの利便性向上と業務効率化を検証~ [PDF:658.5KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/20261020_Quist_nitori_store_pickup.pdf",
+     "source": "official",
+     "first_seen": "2026-10-20T00:00+09:00"
+    },
+    {
+     "date": "2026-10-08",
+     "title": "メディア掲載 企業情報 IR 「日経ヴェリタス」記事掲載のお知らせ",
+     "url": "https://www.fuji.co.jp/news/post_136.html",
+     "source": "official",
+     "first_seen": "2026-10-08T00:00+09:00"
+    },
+    {
+     "date": "2026-10-05",
+     "time": "11:23",
+     "title": "変更報告書(特例対象株券等)(提出: 株式会社三菱UFJフィナンシャル・グループ)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CV",
+     "source": "edinet",
+     "first_seen": "2026-10-05T00:00+09:00"
+    },
+    {
+     "date": "2026-10-05",
+     "title": "リリース 製品・事業 FUJI、Broadcom「Tomahawk® 6 – Davisson」の実装に業界で初めて成功 [PDF:661.9KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/fuji_placement_of_tomahawk6_J.pdf",
+     "source": "official",
+     "first_seen": "2026-10-05T00:00+09:00"
+    },
+    {
+     "date": "2026-09-14",
+     "title": "メディア掲載 企業情報 IR 「週刊東洋経済」記事掲載のお知らせ",
+     "url": "https://www.fuji.co.jp/news/post_135.html",
+     "source": "official",
+     "first_seen": "2026-09-14T00:00+09:00"
+    },
+    {
+     "date": "2026-09-03",
+     "title": "メディア掲載 企業情報 IR 「東洋経済オンライン」記事掲載のお知らせ",
+     "url": "https://www.fuji.co.jp/news/post_134.html",
+     "source": "official",
+     "first_seen": "2026-09-03T00:00+09:00"
+    },
+    {
+     "date": "2026-08-19",
+     "title": "お知らせ サステナビリティ IR 2026年度「FTSE JPX Blossom Japan Index」構成銘柄に初選定および「FTSE JPX Blossom Japan Sector Relative Index」に再選定 [PDF:888.1KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/Newly_Selected_for_FTSE_JPX_Blossom_Japan_Index_and_Reselected_for_FTSE_JPX_Blossom_Japan_Sector_Relative_Index_FY2026.pdf.pdf",
+     "source": "official",
+     "first_seen": "2026-08-19T00:00+09:00"
+    },
+    {
+     "date": "2026-08-07",
+     "title": "お知らせ 企業情報 サステナビリティ 令和8年熊本地震への災害支援について [PDF:356.5KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/20260807_donation_kumamoto.pdf",
+     "source": "official",
+     "first_seen": "2026-08-07T00:00+09:00"
+    },
+    {
+     "date": "2026-07-30",
+     "title": "リリース 製品・事業 AIサーバー関連機器向けの大型重量部品実装技術を確立 [PDF:658.5KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/fuji_SMTPlacementOfLargeHeavyComponents_J.pdf",
+     "source": "official",
+     "first_seen": "2026-07-30T00:00+09:00"
+    },
+    {
+     "date": "2026-07-17",
+     "title": "メディア掲載 企業情報 製品・事業 【TV放送】 NHK名古屋 『まるっと!』 にて当社が紹介されます(7月23日放送) [PDF:377.2KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/20260717_nhk_marutto_notice.pdf",
+     "source": "official",
+     "first_seen": "2026-07-17T00:00+09:00"
+    },
+    {
+     "date": "2026-06-17",
+     "title": "お知らせ サステナビリティ IR 「SOMPOサステナビリティ・インデックス」 構成銘柄に初選定 [PDF:533.5KB] PDFファイルが新規ウィンドウで開きます",
+     "url": "https://www.fuji.co.jp/news/assets/pdf/2026_SOMPO_Sustainability_Index_J.pdf",
+     "source": "official",
+     "first_seen": "2026-06-17T00:00+09:00"
+    }
+   ]
+  },
+  {
+   "code": "285A",
+   "name": "キオクシアHD(持ち株外)",
+   "market": "JP",
+   "home": "https://www.kioxia-holdings.com/ja-jp/",
+   "official_status": "ok",
+   "official_pages": [
+    "https://www.kioxia-holdings.com/ja-jp/news.html",
+    "https://www.kioxia-holdings.com/ja-jp/ir/news.html"
+   ],
+   "items": [
+    {
+     "date": "2026-11-30",
+     "title": "当社技術者が2026年度「JWEF女性技術者に贈る奨励賞」を受賞",
+     "url": "https://www.kioxia.com/ja-jp/about/news/2026/20261130-1.html",
+     "source": "official",
+     "first_seen": "2026-11-30T00:00+09:00"
+    },
+    {
+     "date": "2026-11-26",
+     "title": "GPUとのダイレクトアクセスによってAIシステムの実効メモリ容量を拡張可能なSuper High IOPS SSD「KIOXIA GP2シリーズ」の開発について",
+     "url": "https://www.kioxia.com/ja-jp/business/news/2026/20261126-2.html",
+     "source": "official",
+     "first_seen": "2026-11-26T00:00+09:00"
+    },
+    {
+     "date": "2026-11-26",
+     "title": "キオクシアとNVIDIAのコラボレーションで、SSDを活用したHBMの実効容量拡張に向けたAI向け実証を開始",
+     "url": "https://www.kioxia.com/ja-jp/business/news/2026/20261126-1.html",
+     "source": "official",
+     "first_seen": "2026-11-26T00:00+09:00"
+    },
+    {
+     "date": "2026-11-25",
+     "time": "15:21",
+     "title": "臨時報告書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZJWK",
+     "source": "edinet",
+     "first_seen": "2026-11-25T00:00+09:00"
+    },
+    {
+     "date": "2026-11-25",
+     "title": "連結子会社からの配当金受領に関するお知らせ",
+     "url": "https://ssl4.eir-parts.net/doc/285A/tdnet/2922019/00.pdf",
+     "source": "official",
+     "first_seen": "2026-11-25T00:00+09:00"
+    },
+    {
+     "date": "2026-11-25",
+     "title": "執行役員人事について",
+     "url": "https://www.kioxia-holdings.com/ja-jp/news/2026/20261125-1.html",
+     "source": "official",
+     "first_seen": "2026-11-25T00:00+09:00"
+    },
+    {
+     "date": "2026-11-25",
+     "title": "AI向け次世代低遅延・高性能フラッシュメモリ「XL-FLASHTM第3世代」の参考展示について",
+     "url": "https://www.kioxia.com/ja-jp/business/news/2026/20261125-1.html",
+     "source": "official",
+     "first_seen": "2026-11-25T00:00+09:00"
+    },
+    {
+     "date": "2026-11-20",
+     "title": "「学研 まんがでよくわかるシリーズ」の「フラッシュメモリのひみつ【増補改訂版】」の寄贈について",
+     "url": "https://www.kioxia.com/ja-jp/about/news/2026/20261120-1.html",
+     "source": "official",
+     "first_seen": "2026-11-20T00:00+09:00"
+    },
+    {
+     "date": "2026-11-19",
+     "title": "「サステナビリティ」を更新しました。",
+     "url": "https://www.kioxia-holdings.com/ja-jp/sustainability.html",
+     "source": "official",
+     "first_seen": "2026-11-19T00:00+09:00"
+    },
+    {
+     "date": "2026-11-17",
+     "title": "AEO制度に基づく「特定輸出者」の承認を取得",
+     "url": "https://www.kioxia.com/ja-jp/about/news/2026/20261117-1.html",
+     "source": "official",
+     "first_seen": "2026-11-17T00:00+09:00"
+    },
+    {
+     "date": "2026-11-10",
+     "time": "13:07",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZE0S",
+     "source": "edinet",
+     "first_seen": "2026-11-10T00:00+09:00"
+    },
+    {
+     "date": "2026-11-10",
+     "title": "異業種交流展示会「メッセナゴヤ2026」への出展について",
+     "url": "https://www.kioxia.com/ja-jp/about/news/2026/20261110-1.html",
+     "source": "official",
+     "first_seen": "2026-11-10T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "time": "13:33",
+     "title": "確認書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZCHQ",
+     "source": "edinet",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "time": "11:22",
+     "title": "半期報告書-第9期(2026/04/01-2027/03/31)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZCHE",
+     "source": "edinet",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "title": "2027年3月期 半期報告書",
+     "url": "https://ssl4.eir-parts.net/doc/285A/yuho_pdf/S100ZCHE/00.pdf",
+     "source": "official",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "title": "「KIOXIA Forum 2026」の開催について",
+     "url": "https://www.kioxia.com/ja-jp/about/news/2026/20261106-1.html",
+     "source": "official",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-05",
+     "title": "「統合報告書2026」を公開しました。",
+     "url": "https://www.kioxia-holdings.com/ja-jp/ir/library/integrated-report.html",
+     "source": "official",
+     "first_seen": "2026-11-05T00:00+09:00"
+    },
+    {
+     "date": "2026-11-04",
+     "time": "16:00",
+     "title": "変更報告書(提出: 株式会社 東芝)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZBL8",
+     "source": "edinet",
+     "first_seen": "2026-11-04T00:00+09:00"
+    },
+    {
+     "date": "2026-11-02",
+     "title": "2027年度 キオクシア奨励研究の募集について",
+     "url": "https://www.kioxia.com/ja-jp/about/news/2026/20261102-1.html",
+     "source": "official",
+     "first_seen": "2026-11-02T00:00+09:00"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "株主還元方針及び剰余金の配当(中間配当・初配)に関するお知らせ",
+     "url": "https://ssl4.eir-parts.net/doc/285A/tdnet/2902681/00.pdf",
+     "source": "official",
+     "first_seen": "2026-10-30T00:00+09:00"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "連結子会社間の合併に関するお知らせ",
+     "url": "https://ssl4.eir-parts.net/doc/285A/tdnet/2902679/00.pdf",
+     "source": "official",
+     "first_seen": "2026-10-30T00:00+09:00"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "2027年3月期 第2四半期(中間期)決算短信〔IFRS〕(連結)",
+     "url": "https://ssl4.eir-parts.net/doc/285A/tdnet/2902676/00.pdf",
+     "source": "official",
+     "first_seen": "2026-10-30T00:00+09:00"
+    },
+    {
+     "date": "2026-10-13",
+     "time": "15:08",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z7KS",
+     "source": "edinet",
+     "first_seen": "2026-10-13T00:00+09:00"
+    },
+    {
+     "date": "2026-10-08",
+     "time": "16:00",
+     "title": "変更報告書(提出: 株式会社 東芝)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z6ZB",
+     "source": "edinet",
+     "first_seen": "2026-10-08T00:00+09:00"
+    },
+    {
+     "date": "2026-09-14",
+     "time": "16:01",
+     "title": "変更報告書(提出: 株式会社 東芝)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z25L",
+     "source": "edinet",
+     "first_seen": "2026-09-14T00:00+09:00"
+    },
+    {
+     "date": "2026-09-11",
+     "time": "17:03",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z1UD",
+     "source": "edinet",
+     "first_seen": "2026-09-11T00:00+09:00"
+    }
+   ]
+  },
+  {
+   "code": "4092",
+   "name": "日本化学(持ち株外)",
+   "market": "JP",
+   "home": "https://www.nippon-chem.co.jp/",
+   "official_status": "ok",
+   "official_pages": [
+    "https://www.nippon-chem.co.jp/news/feed/"
+   ],
+   "items": [
+    {
+     "date": "2026-11-16",
+     "title": "メールシステム障害 復旧のお知らせ",
+     "url": "https://www.nippon-chem.co.jp/news/14572",
+     "source": "official",
+     "first_seen": "2026-11-16T00:00+09:00"
+    },
+    {
+     "date": "2026-11-13",
+     "time": "09:44",
+     "title": "確認書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZG8Q",
+     "source": "edinet",
+     "first_seen": "2026-11-13T00:00+09:00"
+    },
+    {
+     "date": "2026-11-13",
+     "time": "09:42",
+     "title": "半期報告書-第169期(2026/04/01-2027/03/31)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZG8L",
+     "source": "edinet",
+     "first_seen": "2026-11-13T00:00+09:00"
+    },
+    {
+     "date": "2026-11-13",
+     "title": "メールシステム障害に関するお知らせ",
+     "url": "https://www.nippon-chem.co.jp/news/14528",
+     "source": "official",
+     "first_seen": "2026-11-13T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "time": "16:00",
+     "title": "2027年3月期 第2四半期(中間期)決算短信〔日本基準〕(連結)",
+     "url": "https://www.release.tdnet.info/inbs/140120261112575304.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "title": "第169期 半期報告書(自 2026年4月1日 至 2026年9月30日)",
+     "url": "https://www.nippon-chem.co.jp/news/14598",
+     "source": "official",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "title": "中間配当金のお支払いに関するお知らせ",
+     "url": "https://www.nippon-chem.co.jp/news/14374",
+     "source": "official",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "title": "2027年3月期第2四半期 決算補足説明資料",
+     "url": "https://www.nippon-chem.co.jp/news/14476",
+     "source": "official",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "title": "2027年3月期第2四半期 決算短信",
+     "url": "https://www.nippon-chem.co.jp/news/14470",
+     "source": "official",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-10",
+     "time": "10:40",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZDAS",
+     "source": "edinet",
+     "first_seen": "2026-11-10T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "time": "11:50",
+     "title": "変更報告書(特例対象株券等)(提出: 野村證券株式会社)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZBRF",
+     "source": "edinet",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-11-06",
+     "title": "自己株式の取得状況に関するお知らせ",
+     "url": "https://www.nippon-chem.co.jp/news/14178",
+     "source": "official",
+     "first_seen": "2026-11-06T00:00+09:00"
+    },
+    {
+     "date": "2026-10-29",
+     "title": "「統合報告書2026」を掲載しました。",
+     "url": "https://www.nippon-chem.co.jp/news/13981",
+     "source": "official",
+     "first_seen": "2026-10-29T00:00+09:00"
+    },
+    {
+     "date": "2026-10-26",
+     "title": "ケミカルマテリアル Japan2026- 出展",
+     "url": "https://www.nippon-chem.co.jp/news/13815",
+     "source": "official",
+     "first_seen": "2026-10-26T00:00+09:00"
+    },
+    {
+     "date": "2026-10-23",
+     "title": "周南市水泳場ネーミングライツ契約締結のお知らせ",
+     "url": "https://www.nippon-chem.co.jp/news/14081",
+     "source": "official",
+     "first_seen": "2026-10-23T00:00+09:00"
+    },
+    {
+     "date": "2026-10-15",
+     "time": "10:33",
+     "title": "訂正自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z8A5",
+     "source": "edinet",
+     "first_seen": "2026-10-15T00:00+09:00"
+    },
+    {
+     "date": "2026-10-15",
+     "time": "09:59",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z89F",
+     "source": "edinet",
+     "first_seen": "2026-10-15T00:00+09:00"
+    },
+    {
+     "date": "2026-10-06",
+     "time": "11:47",
+     "title": "大量保有報告書(特例対象株券等)(提出: 野村證券株式会社)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z63T",
+     "source": "edinet",
+     "first_seen": "2026-10-06T00:00+09:00"
+    },
+    {
+     "date": "2026-09-10",
+     "time": "11:20",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z0HQ",
+     "source": "edinet",
+     "first_seen": "2026-09-10T00:00+09:00"
+    }
+   ]
+  },
+  {
+   "code": "4078",
+   "name": "堺化学(持ち株外)",
+   "market": "JP",
+   "home": "https://www.sakai-chem.co.jp/",
+   "official_status": "取得できませんでした",
+   "official_pages": [],
+   "items": [
+    {
+     "date": "2026-11-24",
+     "time": "15:00",
+     "title": "自己株式の消却に関するお知らせ(会社法第178条の規定に基づく自己株式の消却)",
+     "url": "https://www.release.tdnet.info/inbs/140120261124584999.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-24T00:00+09:00"
+    },
+    {
+     "date": "2026-11-19",
+     "time": "15:53",
+     "title": "変更報告書(提出: SH Investment, Inc)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZILX",
+     "source": "edinet",
+     "first_seen": "2026-11-19T00:00+09:00"
+    },
+    {
+     "date": "2026-11-19",
+     "time": "15:31",
+     "title": "大量保有報告書(提出: ゼナーアセットマネジメントエルエルピー)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZI17",
+     "source": "edinet",
+     "first_seen": "2026-11-19T00:00+09:00"
+    },
+    {
+     "date": "2026-11-10",
+     "time": "16:47",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZEDP",
+     "source": "edinet",
+     "first_seen": "2026-11-10T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:02",
+     "title": "確認書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZCR4",
+     "source": "edinet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:01",
+     "title": "半期報告書-第132期(2026/04/01-2026/09/30)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZCR0",
+     "source": "edinet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:00",
+     "title": "2027年3月期 第2四半期(中間期)決算短信[日本基準](連結)",
+     "url": "https://www.release.tdnet.info/inbs/140120261022554746.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:00",
+     "title": "2027年3月期 第2四半期決算補足説明資料",
+     "url": "https://www.release.tdnet.info/inbs/140120261104563652.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:00",
+     "title": "連結業績予想の修正に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261104563592.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-02",
+     "time": "16:26",
+     "title": "変更報告書(提出: SH Investment, Inc)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZB19",
+     "source": "edinet",
+     "first_seen": "2026-11-02T00:00+09:00"
+    },
+    {
+     "date": "2026-10-01",
+     "time": "13:52",
+     "title": "訂正自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5L3",
+     "source": "edinet",
+     "first_seen": "2026-10-01T00:00+09:00"
+    },
+    {
+     "date": "2026-10-01",
+     "time": "10:34",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5K9",
+     "source": "edinet",
+     "first_seen": "2026-10-01T00:00+09:00"
+    }
+   ]
+  },
+  {
+   "code": "5802",
+   "name": "住友電工(持ち株外)",
+   "market": "JP",
+   "home": "https://sumitomoelectric.com/jp/",
+   "official_status": "ok",
+   "official_pages": [
+    "https://sumitomoelectric.com/jp/pr-news-articles"
+   ],
+   "items": [
+    {
+     "date": "2026-11-24",
+     "title": "その他 松本会長 Photo Diaryを更新しました",
+     "url": "https://sumitomoelectric.com/jp/pr-news-articles?top=178",
+     "source": "official",
+     "first_seen": "2026-11-24T00:00+09:00"
+    },
+    {
+     "date": "2026-11-24",
+     "title": "松本会長 Photo Diaryを更新しました",
+     "url": "https://sumitomoelectric.com/jp/news/new_photo_diary",
+     "source": "official",
+     "first_seen": "2026-11-24T00:00+09:00"
+    },
+    {
+     "date": "2026-11-10",
+     "title": "11月18日は「電線の日」 ~暮らしや社会を支える電線の役割を知っていただく機会に~",
+     "url": "https://sumitomoelectric.com/jp/press/2026/11/prs133",
+     "source": "official",
+     "first_seen": "2026-11-10T00:00+09:00"
+    },
+    {
+     "date": "2026-11-02",
+     "time": "16:18",
+     "title": "確認書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZAZM",
+     "source": "edinet",
+     "first_seen": "2026-11-02T00:00+09:00"
+    },
+    {
+     "date": "2026-11-02",
+     "time": "16:16",
+     "title": "半期報告書-第157期(2026/04/01-2027/03/31)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZAZ3",
+     "source": "edinet",
+     "first_seen": "2026-11-02T00:00+09:00"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "Fact Book2026年度(2027年3月期)第2版を掲載",
+     "url": "https://sumitomoelectric.com/jp/ir/library",
+     "source": "official",
+     "first_seen": "2026-10-30T00:00+09:00"
+    },
+    {
+     "date": "2026-10-21",
+     "title": "社長ブログを更新しました",
+     "url": "https://sumitomoelectric.com/jp/news/new_blog",
+     "source": "official",
+     "first_seen": "2026-10-21T00:00+09:00"
+    },
+    {
+     "date": "2026-10-02",
+     "title": "横浜製作所に新研究棟 研究6号館「PRISM Lab.」を開設 最先端設備を導入、光通信技術の研究開発体制を強化",
+     "url": "https://sumitomoelectric.com/jp/press/2026/10/prs109",
+     "source": "official",
+     "first_seen": "2026-10-02T00:00+09:00"
+    },
+    {
+     "date": "2026-09-30",
+     "title": "IR 第157期中間報告書(2026年4月1日~2026年9月30日)を掲載 30 November 2026",
+     "url": "https://sumitomoelectric.com/jp/pr-news-articles?top=177",
+     "source": "official",
+     "first_seen": "2026-09-30T00:00+09:00"
+    },
+    {
+     "date": "2026-09-30",
+     "title": "第157期中間報告書(2026年4月1日~2026年9月30日)を掲載",
+     "url": "https://sumitomoelectric.com/jp/ir/meeting",
+     "source": "official",
+     "first_seen": "2026-09-30T00:00+09:00"
+    },
+    {
+     "date": "2026-08-25",
+     "title": "令和8年熊本地震被害に対する支援について",
+     "url": "https://sumitomoelectric.com/jp/press/2026/08/prs096",
+     "source": "official",
+     "first_seen": "2026-08-25T00:00+09:00"
+    },
+    {
+     "date": "2026-06-30",
+     "title": "受賞 IEC活動推進会議より2026年議長賞を受賞~電気絶縁材料測定の標準化とEV充電カプラの国際規格化に貢献~",
+     "url": "https://sumitomoelectric.com/jp/pr-news-articles?top=781",
+     "source": "official",
+     "first_seen": "2026-06-30T00:00+09:00"
+    },
+    {
+     "date": "2026-06-30",
+     "title": "IEC活動推進会議より2026年議長賞を受賞~電気絶縁材料測定の標準化とEV充電カプラの国際規格化に貢献~",
+     "url": "https://sumitomoelectric.com/jp/press/2026/06/prs077",
+     "source": "official",
+     "first_seen": "2026-06-30T00:00+09:00"
+    },
+    {
+     "date": "2026-06-19",
+     "title": "一般社団法人 電気学会より第82回電気学術振興賞 進歩賞を受賞~超高圧電力ケーブルの空間電荷測定・解析システムを共同開発~",
+     "url": "https://sumitomoelectric.com/jp/press/2026/06/prs068",
+     "source": "official",
+     "first_seen": "2026-06-19T00:00+09:00"
+    }
+   ]
+  },
+  {
+   "code": "1417",
+   "name": "ミライト・ワン(持ち株外)",
+   "market": "JP",
+   "home": "https://www.mirait-one.com/",
+   "official_status": "ok",
+   "official_pages": [
+    "https://www.mirait-one.com/info/"
+   ],
+   "items": [
+    {
+     "date": "2026-11-20",
+     "title": "株式会社森とみずのちからとの協定解除のお知らせ",
+     "url": "https://www.mirait-one.com/info/002035.html",
+     "source": "official",
+     "first_seen": "2026-11-20T00:00+09:00"
+    },
+    {
+     "date": "2026-11-12",
+     "title": "IRサイト更新情報(月次受注状況のお知らせ(10月分))",
+     "url": "https://www.mirait-one.com/info/002030.html",
+     "source": "official",
+     "first_seen": "2026-11-12T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:01",
+     "title": "訂正発行登録書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZDAB",
+     "source": "edinet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:00",
+     "title": "自己株式取得に係る事項の決定に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261109568566.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:00",
+     "title": "株式給付信託(BBT)への追加拠出に伴う自己株式の処分に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261109568921.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:00",
+     "title": "2027年3月期 第2四半期(中間期)決算短信[日本基準](連結)",
+     "url": "https://www.release.tdnet.info/inbs/140120261109568586.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:00",
+     "title": "2027年3月期 第2四半期決算補足資料",
+     "url": "https://www.release.tdnet.info/inbs/140120261109568599.pdf",
+     "source": "tdnet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:00",
+     "title": "半期報告書-第17期(2026/04/01-2027/03/31)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZDBG",
+     "source": "edinet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:00",
+     "title": "確認書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZDD5",
+     "source": "edinet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "time": "15:00",
+     "title": "臨時報告書",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZDA2",
+     "source": "edinet",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-09",
+     "title": "IRサイト更新情報(月次受注状況のお知らせ(9月分))",
+     "url": "https://www.mirait-one.com/info/002023.html",
+     "source": "official",
+     "first_seen": "2026-11-09T00:00+09:00"
+    },
+    {
+     "date": "2026-11-05",
+     "time": "12:00",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZBTH",
+     "source": "edinet",
+     "first_seen": "2026-11-05T00:00+09:00"
+    },
+    {
+     "date": "2026-11-02",
+     "time": "16:19",
+     "title": "大量保有報告書(提出: Oasis Management Company Ltd.)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZAY1",
+     "source": "edinet",
+     "first_seen": "2026-11-02T00:00+09:00"
+    },
+    {
+     "date": "2026-10-05",
+     "time": "12:00",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z61F",
+     "source": "edinet",
+     "first_seen": "2026-10-05T00:00+09:00"
+    },
+    {
+     "date": "2026-09-03",
+     "time": "12:00",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z06R",
+     "source": "edinet",
+     "first_seen": "2026-09-03T00:00+09:00"
     }
    ]
   }
