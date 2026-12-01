@@ -4,6 +4,8 @@
   const todayJst = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
   let data = null;
   let filter = "all";
+  // 日付ごとの開閉(日付をタップで開く)。最初は一番新しい日だけ開き、押した開閉は絞り込みを変えても保つ
+  const openDays = new Map();
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => {
@@ -60,9 +62,11 @@
       box.append(el("p", "empty", "この条件の新着はありません"));
       return;
     }
-    const dayBlock = (d) => {
-      const sec = el("div", "day");
-      const h = el("h3", "day-title", fmtDate(d.date));
+    const dayBlock = (d, i) => {
+      const sec = el("details", "day");
+      sec.open = openDays.has(d.date) ? openDays.get(d.date) : i === 0;
+      sec.addEventListener("toggle", () => openDays.set(d.date, sec.open));
+      const h = el("summary", "day-title", fmtDate(d.date));
       if (d.date === todayJst()) h.append(el("span", "badge new", "今日"));
       sec.append(h);
       // 同じ系列の検知は1行にまとめる
@@ -124,7 +128,7 @@
       sec.append(ul);
       return sec;
     };
-    todays.forEach((d) => box.append(dayBlock(d)));
+    todays.forEach((d, i) => box.append(dayBlock(d, i)));
   }
 
   // e-Stat の新着の見出し部分(バッジ・新着/更新・組織)
