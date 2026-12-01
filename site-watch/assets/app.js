@@ -161,7 +161,7 @@
   // (.github/workflows/request-site-watch-update.yml)
   const q = new URLSearchParams({
     title: "サイトの新着ページを更新",
-    body: "持ち株サイトの新着ページの「今すぐ更新」から作成。\n\nこのまま「Create」(または「Submit new issue」)を押すと、10〜30分で新着ページの一覧が更新されます。",
+    body: "ホームページの新着チェックの「今すぐ更新」から作成。\n\nこのまま「Create」(または「Submit new issue」)を押すと、10〜30分で新着ページの一覧が更新されます。",
   });
   $("refresh").href = `https://github.com/git-san-934/portal/issues/new?${q}`;
 
