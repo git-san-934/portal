@@ -266,6 +266,7 @@ https://labs.cerebras.ai/tutorial/main-4-grids/11-grid-of-blocks/
 https://status.cerebras.ai/
 https://status.cerebras.ai/history
 https://status.cerebras.ai/incidents/09117tynqxw2
+https://status.cerebras.ai/incidents/ylx4fjc1by5d
 https://status.cerebras.ai/uptime
 https://trust.cerebras.ai/
 https://www.cerebras.ai/
@@ -666,6 +667,7 @@ https://www.cerebras.ai/press-release/cerebras-and-g42-complete-4-exaflop-ai-sup
 https://www.cerebras.ai/press-release/cerebras-and-g42-unveil-worlds-largest-supercomputer-for-ai-training-with-4-exaflops-to-fuel-a-new-era-of-innovation
 https://www.cerebras.ai/press-release/cerebras-and-lovable
 https://www.cerebras.ai/press-release/cerebras-and-neural-magic-unlock-the-power-of-sparse-llms-for-faster-more-power-efficient-lower-cost-ai-model-training-and-deployment
+https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference
 https://www.cerebras.ai/press-release/cerebras-and-oracle-team-up-to-bring-cerebras-ai-inference-to-oracle-cloud-inf-3389429
 https://www.cerebras.ai/press-release/cerebras-announces-confidential-filing-of-registration-statement-for-proposed-initial-public-offering
 https://www.cerebras.ai/press-release/cerebras-announces-new-board-members-and-chief-financial-officer

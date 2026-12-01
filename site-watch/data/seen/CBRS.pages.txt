@@ -58,6 +58,7 @@ https://labs.cerebras.ai/projects/swe/
 https://status.cerebras.ai/
 https://status.cerebras.ai/history
 https://status.cerebras.ai/incidents/09117tynqxw2
+https://status.cerebras.ai/incidents/ylx4fjc1by5d
 https://status.cerebras.ai/uptime
 https://trust.cerebras.ai/
 https://www.cerebras.ai/
@@ -183,6 +184,7 @@ https://www.cerebras.ai/press-release/amd-and-cerebras-announce-industry-leading
 https://www.cerebras.ai/press-release/awscollaboration
 https://www.cerebras.ai/press-release/bilt-selects-cerebras-to-deliver-faster-ai-experiences-to-more-than-eight-mill-3399287
 https://www.cerebras.ai/press-release/cerebras-and-g42-unveil-worlds-largest-supercomputer-for-ai-training-with-4-exaflops-to-fuel-a-new-era-of-innovation
+https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference
 https://www.cerebras.ai/press-release/cerebras-and-oracle-team-up-to-bring-cerebras-ai-inference-to-oracle-cloud-inf-3389429
 https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine
 https://www.cerebras.ai/press-release/cerebras-enables-notion-to-deliver-real-time-enterprise-search-for-100-million-workspace-users
