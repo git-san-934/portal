@@ -15,7 +15,7 @@ URL の集め方:
 
 銘柄は持ち株チェックと共通(holdings/data/holdings.json)。日本株も米国株なども見る。
 公式サイトの URL は持ち株の新着情報と共通(news/data/sources.json の home と pages)。
-data/sites.json で銘柄ごとに上書きできる(home / starts / exclude / skip)。
+data/sites.json で銘柄ごとに上書きできる(home / starts / exclude / skip)。watch に書いた銘柄は持ち株でなくても巡回する。
 どちらにも無い銘柄(新しく追加した銘柄など)は、Yahoo Finance の会社情報から公式サイトを探して data/auto_sites.json に記録する。
 
 結果:
@@ -425,6 +425,9 @@ def main():
     holdings = load_json(HOLDINGS_PATH, {}).get("stocks", [])
     sources = load_json(SOURCES_PATH, {})
     overrides = load_json(SITES_PATH, {})
+    # 持ち株リストに無くても巡回する銘柄(sites.json の watch)。名前に「持ち株外」と付けて区別する
+    held = {h["code"] for h in holdings}
+    holdings = holdings + [{"code": w["code"], "name": f"{w['name']}(持ち株外)"} for w in overrides.get("watch", []) if w["code"] not in held]
     auto = load_json(AUTO_PATH, {})
     auto_changed = False
     old = load_json(OUT_PATH, {})
