@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-12-01T13:00:36+09:00",
+ "updated_at": "2026-12-01T13:08:21+09:00",
  "keep_days": 90,
  "sites": [
   {
    "code": "CBRS",
    "name": "セレブラス",
    "home": "https://www.cerebras.ai/",
-   "checked_at": "2026-12-01T13:00:36+09:00",
+   "checked_at": "2026-12-01T13:08:21+09:00",
    "baseline_on": "2026-12-01",
-   "last_ok_at": "2026-12-01T13:00:36+09:00",
+   "last_ok_at": "2026-12-01T13:08:21+09:00",
    "known": 741,
    "sitemap_urls": 474,
    "sitemap_files": 1,
