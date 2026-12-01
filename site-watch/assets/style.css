@@ -11,6 +11,10 @@
   --sat: #1a5fb4;
   --sun: #c0392b;
   --day-bg: #f3efe7;
+  --official: #2f7d4f;
+  --edinet: #1a5fb4;
+  --tdnet: #a8661a;
+  --sec: #7a4bb0;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.05);
 }
 @media (prefers-color-scheme: dark) {
@@ -27,6 +31,10 @@
     --sat: #8ab8ff;
     --sun: #ff8a7a;
     --day-bg: #2f2b27;
+    --official: #6cc58f;
+    --edinet: #6fa8ff;
+    --tdnet: #e0a25a;
+    --sec: #c29bf0;
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
   }
 }
@@ -134,3 +142,27 @@ footer { margin-top: 2rem; font-size: 0.78rem; color: var(--text-sub); }
 footer p + p { margin-top: 0.4rem; }
 code { font-size: 0.75rem; }
 .sites .home { display: block; font-size: 0.75rem; }
+
+/* タブ(ページの新着 / ニュース・開示) */
+.tabs { display: flex; gap: 0.3rem; border-bottom: 2px solid var(--border); margin-bottom: 1rem; }
+.tabs button {
+  font: inherit; font-size: 0.95rem; font-weight: 700; padding: 0.45rem 1rem; cursor: pointer;
+  background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px; color: var(--text-sub);
+}
+.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.pane-head { margin-bottom: 1rem; }
+.pane-head .intro { margin-top: 0; }
+
+/* ニュース・開示タブ(もと「持ち株の新着情報」) */
+#pane-news .panel { margin-bottom: 1.6rem; }
+#pane-news .news > .co-start { margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px solid var(--border); border-radius: 0 0 0.4rem 0.4rem; }
+#pane-news .orig { display: block; font-size: 0.72rem; color: var(--text-sub); overflow-wrap: anywhere; }
+#pane-news .src-official { color: var(--official); }
+#pane-news .src-tdnet { color: var(--tdnet); }
+#pane-news .src-edinet { color: var(--edinet); }
+#pane-news .src-sec { color: var(--sec); }
+#pane-news .badge.new { color: #fff; }
+#pane-news .more-li { list-style: none; }
+#pane-news .more summary { margin: 0.2rem 0 0.2rem 0.3rem; }
+#pane-news .more summary::-webkit-details-marker { display: none; }
+#pane-news .more.older summary { margin-left: 1.2rem; }
