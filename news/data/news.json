@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-01T20:10+09:00",
+ "updated_at": "2026-12-01T20:53+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -712,8 +712,7 @@
    "home": "https://www.kioxia-holdings.com/ja-jp/",
    "official_status": "ok",
    "official_pages": [
-    "https://www.kioxia-holdings.com/ja-jp/news.html",
-    "https://www.kioxia-holdings.com/ja-jp/ir/news.html"
+    "https://www.kioxia-holdings.com/ja-jp/news.html"
    ],
    "items": [
     {
@@ -876,11 +875,32 @@
      "first_seen": "2026-10-30T00:00+09:00"
     },
     {
+     "date": "2026-10-30",
+     "title": "子会社の吸収合併について",
+     "url": "https://www.kioxia.com/ja-jp/about/news/2026/20261030-1.html",
+     "source": "official",
+     "first_seen": "2026-10-30T00:00+09:00"
+    },
+    {
+     "date": "2026-10-14",
+     "title": "女子プロゴルファー松原柊亜選手との所属スポンサー契約を締結",
+     "url": "https://www.kioxia.com/ja-jp/about/news/2026/20261014-1.html",
+     "source": "official",
+     "first_seen": "2026-10-14T00:00+09:00"
+    },
+    {
      "date": "2026-10-13",
      "time": "15:08",
      "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
      "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z7KS",
      "source": "edinet",
+     "first_seen": "2026-10-13T00:00+09:00"
+    },
+    {
+     "date": "2026-10-13",
+     "title": "S&Pによる信用格付が「BBB」へ格上げ",
+     "url": "https://www.kioxia-holdings.com/ja-jp/news/2026/20261013-1.html",
+     "source": "official",
      "first_seen": "2026-10-13T00:00+09:00"
     },
     {
