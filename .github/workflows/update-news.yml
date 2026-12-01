@@ -18,11 +18,13 @@ on:
     paths:
       - news/scripts/**
       - news/data/sources.json
+      - site-watch/data/sites.json
       - .github/workflows/update-news.yml
   pull_request:
     paths:
       - news/scripts/**
       - news/data/sources.json
+      - site-watch/data/sites.json
       - .github/workflows/update-news.yml
 
 permissions:
