@@ -8,17 +8,17 @@ on:
     - cron: "45 2 * * 1-5"
     - cron: "0 4,5,6,7,8 * * 1-5"
   workflow_dispatch:
+  # 判定(check.json)の書き込みでは起動しない。判定は株価の取得が終わってから行う順番なので、
+  # 判定のコミットで株価を取り直すと、判定より新しい株価がすぐ載ってずれてしまう
   push:
     branches: [main]
     paths:
       - holdings/scripts/**
-      - holdings/data/check.json
       - holdings/data/holdings.json
       - .github/workflows/update-holdings.yml
   pull_request:
     paths:
       - holdings/scripts/**
-      - holdings/data/check.json
       - holdings/data/holdings.json
       - .github/workflows/update-holdings.yml
 
