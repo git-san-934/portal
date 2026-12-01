@@ -525,8 +525,148 @@
       tipFor,
       dotSeries: state.dd,
     });
-    state.charts = [setNav, setDd, ...DEV_CFG.map((c) => renderDevChart(c, s, e))];
+    state.charts = [setNav, setDd, renderAthChart(s, e), ...DEV_CFG.map((c) => renderDevChart(c, s, e))];
     renderMarginCharts();
+  }
+
+  // ---------- 過去最高値からの乖離率(売り時の研究用) ----------
+
+  // その日までの最高値(high)と、そこからの乖離率(dev, いつも 0 以下)
+  function athSeries() {
+    const nav = state.nav;
+    const c = state.athCache;
+    if (c && c.n === nav.length && c.last === nav[nav.length - 1]) return c;
+    const high = [];
+    const dev = [];
+    let m = -Infinity;
+    nav.forEach((v, i) => {
+      m = Math.max(m, v);
+      high[i] = m;
+      dev[i] = v / m - 1;
+    });
+    return (state.athCache = { n: nav.length, last: nav[nav.length - 1], high, dev });
+  }
+
+  const ATH_LINES = [
+    { v: 0, label: "0% 最高値", color: "var(--up)" },
+    { v: -0.3, label: "−30%", color: "var(--high)" },
+    { v: -0.5, label: "−50% 半分", color: "var(--down)" },
+    { v: -0.7, label: "−70%", color: "var(--down)" },
+  ];
+
+  function renderAthChart(s, e) {
+    const { high, dev } = athSeries();
+    let lo = -0.75;
+    for (let i = s; i <= e; i++) lo = Math.min(lo, dev[i]);
+    lo -= 0.04;
+    const hi = 0.05;
+    const ticks = [];
+    for (let t = 0; t >= lo; t -= 0.1) ticks.push(Math.round(t * 100) / 100);
+    // 最高値を更新した日は小さい点、その上に売りの合図の◆
+    const marks = [];
+    for (let i = s; i <= e; i++) if (dev[i] === 0) marks.push({ i, v: 0, color: "var(--up)", cls: "top" });
+    for (let i = s; i <= e; i++) if (state.sellSig[i]) marks.push({ i, v: dev[i], color: "var(--sell)", cls: "sell" });
+
+    const legend = $("legend-ath");
+    legend.textContent = "";
+    const item = (iEl, text) => {
+      const sp = el("span");
+      sp.append(iEl, text);
+      legend.append(sp);
+    };
+    item(el("i", "ln dev"), "最高値からの乖離率");
+    const top = el("i", "pt");
+    top.style.background = "var(--up)";
+    item(top, "最高値を更新した日");
+    const sq = el("i", "pt sq");
+    sq.style.background = "var(--sell)";
+    item(sq, `「1年前の${SELL_MULT}倍」の合図の日`);
+
+    return drawChart($("chart-ath"), {
+      s, e, lo, hi,
+      series: [
+        { values: dev, cls: "l-none", area: "a-dev-down", base: 0 },
+        { values: dev, cls: "l-dev" },
+      ],
+      ticks: ticks.filter((t) => !ATH_LINES.some((h) => Math.abs(h.v - t) < 0.05)),
+      tickFmt: (v) => pctText(v, 0),
+      hlines: ATH_LINES.filter((h) => h.v >= lo),
+      marks,
+      tipFor: (i) =>
+        `${dateJa(state.dates[i])}\n最高値から ${dev[i] === 0 ? "0%(最高値を更新)" : pctText(dev[i])}\n基準価額 ${yen(state.nav[i])}\nそれまでの最高値 ${yen(high[i])}` +
+        (state.sellSig[i] ? `\n1年前の${SELL_MULT}倍の合図` : ""),
+      dotSeries: dev,
+    });
+  }
+
+  // 今の位置と、過去の日の中での位置
+  function renderAthNow() {
+    const { high, dev } = athSeries();
+    const n = state.nav.length - 1;
+    const cur = dev[n];
+    let hiIdx = n;
+    while (hiIdx > 0 && state.nav[hiIdx] !== high[n]) hiIdx--;
+    const share = (t) => Math.round((dev.filter((v) => v <= t).length / dev.length) * 100);
+    const below = Math.round((dev.filter((v) => v < cur).length / dev.length) * 100);
+    const box = $("ath-now");
+    box.textContent = "";
+    box.append(
+      `今日(${dateJa(state.dates[n])})は最高値(${dateJa(state.dates[hiIdx])}の ${yen(high[n])})から `,
+      el("b", pctClass(cur), cur === 0 ? "0%(最高値を更新)" : pctText(cur)),
+      `。${dateJa(state.dates[0])}以降の${dev.length.toLocaleString("ja-JP")}日のうち、これより深く下げていた日は ${below}% です。` +
+        [-0.3, -0.5, -0.7].map((t, k) => `${pctText(t, 0)}以下${k ? "" : "だった日"}は ${share(t)}%`).join("、") +
+        "。"
+    );
+  }
+
+  // 最高値から下げて、また最高値を取り戻すまでを1回とし、30%以上下げた回の一覧(新しい順)
+  function renderAthDrops() {
+    const { dev } = athSeries();
+    const nav = state.nav;
+    const n = nav.length;
+    const eps = [];
+    let cur = null;
+    let peak = 0;
+    for (let i = 0; i < n; i++) {
+      if (dev[i] === 0) {
+        if (cur) {
+          cur.rec = i;
+          eps.push(cur);
+          cur = null;
+        }
+        peak = i;
+        continue;
+      }
+      if (!cur) cur = { peak, low: i, rec: null };
+      if (nav[i] < nav[cur.low]) cur.low = i;
+    }
+    if (cur) eps.push(cur);
+    const table = $("ath-drops");
+    table.textContent = "";
+    const head = el("tr");
+    ["最高値の日", "最高値", "底の日", "底までの下げ", "底までの日数", "最高値を取り戻した日", "かかった日数", "下げの間の売りの合図"].forEach((h) => head.append(el("th", null, h)));
+    table.append(head);
+    eps
+      .filter((ep) => nav[ep.low] / nav[ep.peak] - 1 <= -0.3)
+      .reverse()
+      .forEach((ep) => {
+        const dd = nav[ep.low] / nav[ep.peak] - 1;
+        const ongoing = ep.rec == null;
+        const sigs = [];
+        for (let i = ep.peak; i <= (ongoing ? n - 1 : ep.rec); i++) if (state.sellSig[i]) sigs.push(i);
+        const tr = el("tr");
+        tr.append(
+          el("td", null, dateJa(state.dates[ep.peak])),
+          el("td", null, yen(nav[ep.peak])),
+          el("td", null, dateJa(state.dates[ep.low]) + (ongoing ? "(今のところ)" : "")),
+          el("td", pctClass(dd), pctText(dd, 0)),
+          el("td", null, `${ep.low - ep.peak}日`),
+          el("td", null, ongoing ? "まだ" : dateJa(state.dates[ep.rec])),
+          el("td", null, ongoing ? `${n - 1 - ep.peak}日〜` : `${ep.rec - ep.peak}日`),
+          el("td", null, sigs.length ? `${sigs.length}回(最初 ${state.dates[sigs[0]].slice(5).replace("-", "/")})` : "なし")
+        );
+        table.append(tr);
+      });
   }
 
   // ---------- 移動平均からの乖離率(売り時の研究用) ----------
@@ -951,6 +1091,8 @@
     renderMine();
     renderBacktest();
     renderSellTable();
+    renderAthNow();
+    renderAthDrops();
     DEV_CFG.forEach((c) => {
       renderDevNow(c);
       renderDevPeaks(c);

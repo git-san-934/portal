@@ -242,6 +242,7 @@ main { display: flex; flex-direction: column; gap: 1rem; }
   box-shadow: 0 0 0 2px var(--card-bg);
   pointer-events: none;
 }
+.mark.top { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; box-shadow: none; }
 .crosshair { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--text-sub); opacity: 0.55; pointer-events: none; }
 .dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--card-bg); pointer-events: none; }
 .tooltip {
