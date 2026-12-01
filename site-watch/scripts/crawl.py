@@ -1,6 +1,6 @@
 """持ち株サイトの新着ページ(site-watch)のデータを作る。
 
-持ち株(日本株)の公式サイト全体を巡回して、ページ・PDF の URL をすべて記録し、
+持ち株の公式サイト全体を巡回して、ページ・PDF の URL をすべて記録し、
 前回までに見たことのない URL を「新しく見つかったページ」として一覧にする。
 
 URL の集め方:
@@ -13,7 +13,7 @@ URL の集め方:
 - robots.txt を守る(禁止されたページは読まない。Crawl-delay があればそれに合わせる)。
 - 同じサイトへのアクセスは REQUEST_DELAY 秒以上あける。
 
-銘柄は持ち株チェックと共通(holdings/data/holdings.json)。日本株(currency が無いか JPY)だけを見る。
+銘柄は持ち株チェックと共通(holdings/data/holdings.json)。日本株も米国株なども見る。
 公式サイトの URL は持ち株の新着情報と共通(news/data/sources.json の home と pages)。
 data/sites.json で銘柄ごとに上書きできる(home / starts / exclude / skip)。
 どちらにも無い銘柄(新しく追加した銘柄など)は、Yahoo Finance の会社情報から公式サイトを探して data/auto_sites.json に記録する。
@@ -403,12 +403,12 @@ def run(site, prev):
     return status, items
 
 
-def find_home(code):
+def find_home(code, currency="JPY"):
     """公式サイトの URL を Yahoo Finance の会社情報(yfinance)から探す。見つからなければ None。"""
     try:
         import yfinance as yf
 
-        url = (yf.Ticker(f"{code}.T").info or {}).get("website") or ""
+        url = (yf.Ticker(f"{code}.T" if currency == "JPY" else code).info or {}).get("website") or ""
     except Exception as e:  # ネットワークや yfinance の不調で全体を止めない
         print(f"{code}: 公式サイトを探せませんでした({type(e).__name__})")
         return None
@@ -432,8 +432,6 @@ def main():
 
     sites, statuses = [], []
     for h in holdings:
-        if h.get("currency", "JPY") != "JPY":
-            continue
         code = h["code"]
         src = sources.get(code, {})
         cfg = {"home": src.get("home"), "starts": [p for p in src.get("pages", []) if p.startswith("http")]}
@@ -444,7 +442,7 @@ def main():
         if not cfg.get("home"):
             # 登録がない銘柄(新しく追加した銘柄など)は、公式サイトを自動で探して記録する
             if code not in auto:
-                home = find_home(code)
+                home = find_home(code, h.get("currency", "JPY"))
                 if home:
                     auto[code] = {"home": home, "found_on": NOW.date().isoformat()}
                     auto_changed = True
