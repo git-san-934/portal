@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T09:02+09:00",
+ "generated_at": "2026-12-01T17:47+09:00",
  "report_date": "2026-12-01",
  "days": [
   {
@@ -31,6 +31,34 @@
      "type": "トレンド転換",
      "dir": "上昇",
      "detail": "3期移動平均が12期移動平均を上抜け"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/paym/bond/bond_list/bond2611.pdf",
+     "name": "債券市場サーベイ（2026年11月調査）",
+     "url": "https://www.boj.or.jp/paym/bond/bond_list/bond2611.pdf",
+     "time": "16:00"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/about/press/kaiken_2026/kk261201a.pdf",
+     "name": "【記者会見】植田総裁（名古屋、11月30日分）",
+     "url": "https://www.boj.or.jp/about/press/kaiken_2026/kk261201a.pdf",
+     "time": "14:10"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/intl_finance/cooperate/coop261201a.pdf",
+     "name": "日・韓国間の二国間通貨スワップ契約の更新",
+     "url": "https://www.boj.or.jp/intl_finance/cooperate/coop261201a.pdf",
+     "time": "14:00"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/boj/fm/juqf/juqf11.xlsx",
+     "name": "日銀当座預金増減要因と金融調節（11月実績）",
+     "url": "https://www.boj.or.jp/statistics/boj/fm/juqf/juqf11.xlsx",
+     "time": "13:00"
     },
     {
      "kind": "estat",
@@ -175,6 +203,36 @@
     },
     {
      "kind": "estat",
+     "id": "estat:00450027",
+     "name": "衛生行政報告例",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450027",
+     "org": "厚生労働省",
+     "status": "新着",
+     "info": "https://www.mhlw.go.jp/toukei/list/36-19.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-01",
+      "toukei": "00450027",
+      "name": "衛生行政報告例",
+      "org": "厚生労働省",
+      "period": "お知らせ（2026年12月1日）",
+      "headline": "公開済みの統計表の一部について、地方自治体から報告された数値の訂正等を令和9年6月頃に行う予定とのお知らせです。",
+      "points": [
+       "対象は、令和4年度の就業調理師数、令和6年度の旅館・ホテル営業の施設数・客室数、令和7年度の精神障害者保健福祉手帳交付台帳登載数、平成25〜令和6年度の人工妊娠中絶件数の表、年次推移の付表などです。",
+       "訂正が終わるまで、これらの表の数値は変わる可能性があります。"
+      ],
+      "tables": [
+       {
+        "title": "衛生行政報告例の訂正等の予定について（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040541416&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-01",
+      "about": "生活衛生、精神保健福祉、母体保護などの行政報告を都道府県等から集めてまとめる統計です。"
+     }
+    },
+    {
+     "kind": "estat",
      "id": "estat:00350600",
      "name": "法人企業統計調査",
      "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350600",
@@ -263,6 +321,68 @@
       }
      ],
      "analysis": null
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00200524",
+     "name": "人口推計",
+     "url": "https://www.e-stat.go.jp/stat-search/database?page=1&toukei=00200524",
+     "org": "総務省",
+     "status": "新着",
+     "info": "https://www.stat.go.jp/data/jinsui/index.htm",
+     "stats": [
+      {
+       "id": "ESTAT_POP_TOTAL",
+       "name": "総人口（各月1日）",
+       "obs": "2026-06",
+       "value": "122,597,610",
+       "unit": "人",
+       "change": "+0.03%",
+       "fresh": false,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_POP_NET_MIGRATION",
+       "name": "人口の社会増減（入国−出国）",
+       "obs": "2026-05",
+       "value": "95,145",
+       "unit": "人",
+       "change": "+57,931人",
+       "fresh": false,
+       "signals": []
+      }
+     ],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00200521",
+     "name": "国勢調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200521",
+     "org": "総務省",
+     "status": "新着",
+     "info": "https://www.stat.go.jp",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-01",
+      "toukei": "00200521",
+      "name": "国勢調査",
+      "org": "総務省",
+      "period": "2025年10月（令和7年国勢調査）",
+      "headline": "令和7年国勢調査の小地域集計（町丁・字や基本単位区ごとの男女別人口と世帯数など）が公表されました。",
+      "points": [
+       "この日に公表された表は100件で、男女別人口・世帯数のほか、世帯の家族類型、住宅の所有の関係などの表があります。",
+       "例として北海道の表では、札幌市中央区の人口は255,523人（男116,520人、女139,003人）、世帯数は150,081世帯です。"
+      ],
+      "tables": [
+       {
+        "title": "第1-2表 男女別人口及び世帯数－町丁・字等（北海道）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040527576&fileKind=1"
+       }
+      ],
+      "analyzed_on": "2026-12-01",
+      "about": "5年ごとに全ての人と世帯を対象に行う調査です。小地域集計は町丁・字などの細かい地域単位の結果です。"
+     }
     }
    ]
   },
@@ -12604,10 +12724,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-11-30",
-   "date": "2026-11-27",
-   "value": "1.761",
-   "change": "+0.014%pt",
+   "updated": "2026-12-01",
+   "date": "2026-11-30",
+   "value": "1.804",
+   "change": "+0.043%pt",
    "implication": "2年債利回りは今後1〜2年の政策金利予想をよく映す。上昇は追加利上げ観測の強まりを示す。",
    "source": [
     "財務省 国債金利情報",
@@ -12622,10 +12742,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-11-30",
-   "date": "2026-11-27",
-   "value": "2.709",
-   "change": "+0.005%pt",
+   "updated": "2026-12-01",
+   "date": "2026-11-30",
+   "value": "2.71",
+   "change": "+0.001%pt",
    "implication": "10年債利回りの上昇は債券価格の下落を意味し、住宅ローン固定金利や企業の借入コストの上昇、REIT・高PER株には逆風、利ざや面で銀行・保険株には追い風とされる。日米金利差が縮めば円高要因にもなりうる。",
    "source": [
     "財務省 国債金利情報",
@@ -12640,10 +12760,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-11-30",
-   "date": "2026-11-27",
-   "value": "3.931",
-   "change": "-0.025%pt",
+   "updated": "2026-12-01",
+   "date": "2026-11-30",
+   "value": "3.944",
+   "change": "+0.013%pt",
    "implication": "超長期金利の上昇は財政や物価への懸念（タームプレミアム）の高まりを映すことが多く、生保・年金の需要動向にも左右される。",
    "source": [
     "財務省 国債金利情報",
@@ -14810,10 +14930,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-01T09:02+09:00",
+  "checked_at": "2026-12-01T17:47+09:00",
   "counts": {
-   "new": 7,
-   "unchanged": 124,
+   "new": 3,
+   "unchanged": 128,
    "error": 0,
    "stale": 0
   },
