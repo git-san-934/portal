@@ -36,6 +36,16 @@
         <h3 class="chart-title">20日高値からの下落率</h3>
         <div class="chart-box" id="chart-dd"></div>
         <p class="chart-note">点線は追加買いの目安ライン(−30%から5ポイントごと)。チャートに触れると、その日の値が出ます。</p>
+        <h3 class="chart-title" id="ath">過去最高値からの乖離率(売り時の研究用)</h3>
+        <p class="dev-now" id="ath-now"></p>
+        <div class="legend" id="legend-ath"></div>
+        <div class="chart-box mid" id="chart-ath"></div>
+        <p class="chart-note">基準価額が、その日までの過去最高値(2017年12月の設定から)より何%下か。0%の日は最高値を更新した日です。点線は目安で、−50% は値段が半分、−70% 以下は2018年以降で数回しかない深い下げです(追加買いの目安は「20日高値」からの下落率で、こことは別です)。◆は「1年前の3倍」の売りの合図が出た日。上の期間ボタンで「全期間」にすると、過去の下げがまとめて見られます。</p>
+        <h3 class="chart-title">最高値から30%以上下げたときと、そのあと</h3>
+        <div class="table-wrap">
+          <table class="bt" id="ath-drops"></table>
+        </div>
+        <p class="chart-note">4.3倍の商品なので、最高値から半分以下になることが何度もあります。最高値を取り戻すまでの日数は営業日で数えています。</p>
         <h3 class="chart-title" id="dev">200日平均からの乖離率(売り時の研究用)</h3>
         <p class="dev-now" id="dev-now"></p>
         <div class="legend" id="legend-dev"></div>
