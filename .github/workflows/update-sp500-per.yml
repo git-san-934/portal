@@ -35,6 +35,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Cboe が取れないときの代わりに Yahoo(yfinance)を使う
+      - run: pip install "yfinance>=0.2.54"
       # PR では取得できるかの確認だけ行い、コミット・デプロイはしない
       - name: 取得と分析(確認のみ)
         if: github.event_name == 'pull_request'
