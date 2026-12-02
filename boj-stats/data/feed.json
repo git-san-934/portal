@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T12:31+09:00",
+ "generated_at": "2026-12-02T16:10+09:00",
  "report_date": "2026-12-02",
  "days": [
   {
@@ -271,6 +271,28 @@
     },
     {
      "kind": "estat",
+     "id": "estat:00500227",
+     "name": "畜産物流通調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00500227",
+     "org": "農林水産省",
+     "status": "新着",
+     "info": "https://www.maff.go.jp/j/tokei/kouhyou/tikusan_ryutu/index.html",
+     "stats": [],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00500100",
+     "name": "農林水産物輸出入統計",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00500100",
+     "org": "農林水産省",
+     "status": "新着",
+     "info": "https://www.maff.go.jp/j/tokei/kouhyou/kokusai/index.html",
+     "stats": [],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
      "id": "estat:00450381",
      "name": "医療経済実態調査（医療機関等調査）",
      "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450381",
@@ -288,6 +310,17 @@
      "org": "厚生労働省",
      "status": "新着",
      "info": "https://www.mhlw.go.jp/toukei/list/74-16.html",
+     "stats": [],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00100405",
+     "name": "消費動向調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00100405",
+     "org": "内閣府",
+     "status": "新着",
+     "info": "https://www.esri.cao.go.jp/jp/stat/shouhi/menu_shouhi.html",
      "stats": [],
      "analysis": null
     }
@@ -350,6 +383,17 @@
      "name": "日銀当座預金増減要因と金融調節（11月実績）",
      "url": "https://www.boj.or.jp/statistics/boj/fm/juqf/juqf11.xlsx",
      "time": "13:00"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00600350",
+     "name": "鉄道輸送統計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00600350",
+     "org": "国土交通省",
+     "status": "新着",
+     "info": "https://www.mlit.go.jp/k-toukei/tetudouyusou.html",
+     "stats": [],
+     "analysis": null
     },
     {
      "kind": "estat",
@@ -15221,10 +15265,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-02T12:31+09:00",
+  "checked_at": "2026-12-02T16:10+09:00",
   "counts": {
-   "new": 26,
-   "unchanged": 105,
+   "new": 0,
+   "unchanged": 131,
    "error": 0,
    "stale": 0
   },
