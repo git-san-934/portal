@@ -2,12 +2,14 @@
 
 取得元(どちらも作業環境からは届かず、GitHub Actions からは取れる):
 - 日次終値: Cboe の遅延データ(https://cdn.cboe.com/api/global/delayed_quotes/charts/historical/_SPX.json、1975年〜)
+  - Cboe が 403 などで取れないときは(2026-11-20 から Actions で 403)、前回の source.json の日次に
+    Yahoo Finance(yfinance の ^GSPC、直近1年)の終値を足して続ける
 - EPS・1株純資産: multpl.com の表(S&P の公表値をまとめたもの)
   - EPS は「月ごとの PER の表」と「月ごとの株価の表」から 株価 ÷ PER で出す(表の EPS は物価調整済みのため使わない)
   - 四半期末(3・6・9・12月)の値だけを使い、multpl の EPS の表に載っている四半期まで(まだ公表されていない四半期は使わない)
 - 1株純資産: https://www.multpl.com/s-p-500-book-value/table/by-quarter(1999年末〜)
 
-標準ライブラリのみ。--check は取れるかの確認だけで、ファイルを書かない。
+yfinance は Cboe が取れないときだけ使う(入っていなければ Cboe だけ)。--check は取れるかの確認だけで、ファイルを書かない。
 """
 import datetime as dt
 import json
@@ -61,6 +63,31 @@ def table(path, by):
     return sorted(out)
 
 
+def daily_yahoo(old_daily):
+    """Cboe が取れないときの代わり: 前回の日次に yfinance の ^GSPC 終値(直近1年)を重ねる"""
+    import yfinance as yf  # noqa: PLC0415
+
+    hist = yf.Ticker("^GSPC").history(period="1y", interval="1d", auto_adjust=False)
+    new = {i.date().isoformat(): round(float(c), 2) for i, c in hist["Close"].dropna().items() if c > 0}
+    if len(new) < 100:
+        raise RuntimeError(f"Yahoo ^GSPC: {len(new)}日しか取れません")
+    from zoneinfo import ZoneInfo  # noqa: PLC0415
+
+    ny = dt.datetime.now(ZoneInfo("America/New_York"))
+    if ny.hour * 60 + ny.minute < 16 * 60 + 30:  # 米国の取引中の値は終値ではないので使わない
+        new.pop(ny.date().isoformat(), None)
+    # 重なる日で前回の値と大きくずれていたら、別の指数を取っている恐れがあるので止める
+    old = dict(old_daily)
+    same = [d for d in new if d in old]
+    if not same:
+        raise RuntimeError("Yahoo ^GSPC: 前回のデータと重なる日がありません")
+    bad = [d for d in same if abs(new[d] / old[d] - 1) > 0.005]
+    if len(bad) > len(same) * 0.05:
+        raise RuntimeError(f"Yahoo ^GSPC: 前回のデータとずれる日が多すぎます({len(bad)}/{len(same)}日)")
+    old.update({d: v for d, v in new.items() if d > max(old)})  # 前回より新しい日だけ足す
+    return sorted([d, v] for d, v in old.items())
+
+
 def plus3(m):
     """四半期末の月 YYYY-MM → 3か月後の月初(使えるようになる日の目安)"""
     y, mm = int(m[:4]), int(m[5:7])
@@ -72,9 +99,20 @@ def main():
     check = "--check" in sys.argv
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
 
-    raw = json.loads(get(CBOE))["data"]
-    daily = [[r["date"], round(float(r["close"]), 2)] for r in raw if float(r["close"]) > 0]
-    daily.sort()
+    old = {}
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as f:
+            old = json.load(f)
+
+    try:
+        raw = json.loads(get(CBOE))["data"]
+        daily = [[r["date"], round(float(r["close"]), 2)] for r in raw if float(r["close"]) > 0]
+        daily.sort()
+    except Exception as e:  # noqa: BLE001
+        if not old.get("daily"):
+            raise
+        print(f"Cboe が取れないので Yahoo で続けます: {e}")
+        daily = daily_yahoo(old["daily"])
 
     pe = {d[:7]: v for d, v in table("s-p-500-pe-ratio", "by-month")}
     price = {d[:7]: v for d, v in table("s-p-500-historical-prices", "by-month")}
@@ -88,10 +126,6 @@ def main():
     if check:
         return
 
-    old = {}
-    if os.path.exists(OUT):
-        with open(OUT, encoding="utf-8") as f:
-            old = json.load(f)
     # 減っていたら取得の失敗とみなして上書きしない
     if old and (len(daily) < len(old["daily"]) * 0.99 or daily[-1][0] < old["daily"][-1][0]
                 or len(eps) < len(old["eps"]) or len(bv) < len(old["bv"])):
