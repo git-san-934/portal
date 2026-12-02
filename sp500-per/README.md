@@ -44,6 +44,7 @@ S&P 500 の PBR は自社株買い・IT企業の比重の増加で上がり続�
 - `data/source.json` — `scripts/fetch.py` が書く。手で編集しない
   - `daily`: 日次終値(Cboe の遅延データ `cdn.cboe.com/api/global/delayed_quotes/charts/historical/_SPX.json`、1975年〜)
     - 2026-11-20 から Actions から Cboe が 403 になり更新が止まっていた。Cboe が取れないときは、前回の `daily` に Yahoo(yfinance の `^GSPC`、直近1年)の終値のうち前回より新しい日を足して続ける(2026-12-02 追加)。重なる日の値が前回と0.5%以上ずれる日が多いときは取り違えとみなして止める
+    - 同じころ multpl も Actions から接続拒否になった。EPS・1株純資産は四半期ごとにしか変わらないので、取れない日は前回の値のまま続ける(新しい四半期の値は multpl が再び取れるまで入らない)
   - `eps`: 四半期末の EPS(12か月合計、as reported)。multpl.com の月ごとの PER と株価の表から 株価 ÷ PER で出す(multpl の EPS の表は物価調整済みのため)。multpl の EPS の表に載っている四半期まで
   - `bv`: 四半期末の1株純資産(multpl.com、1999年末〜)。S&P の公表が遅く、1年以上前の値になることがある
   - 各四半期の3つ目の値は「使えるようになった日」。期末の3か月後か、実際に初めて取れた日の早いほう。後から分かる値で過去の合図を出さないため

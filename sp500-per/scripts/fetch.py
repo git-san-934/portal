@@ -114,11 +114,24 @@ def main():
         print(f"Cboe が取れないので Yahoo で続けます: {e}")
         daily = daily_yahoo(old["daily"])
 
-    pe = {d[:7]: v for d, v in table("s-p-500-pe-ratio", "by-month")}
-    price = {d[:7]: v for d, v in table("s-p-500-historical-prices", "by-month")}
-    eps_last = table("s-p-500-earnings", "by-month")[-1][0][:7]  # 公表済みの最後の四半期
-    eps = [[m, round(price[m] / pe[m], 2)] for m in sorted(pe) if m[5:] in QE and m in price and m <= eps_last and pe[m] > 0]
-    bv = [[d[:7], v] for d, v in table("s-p-500-book-value", "by-quarter")]
+    # EPS・1株純資産は四半期ごとにしか変わらないので、multpl が取れない日は前回の値のまま続ける
+    try:
+        pe = {d[:7]: v for d, v in table("s-p-500-pe-ratio", "by-month")}
+        price = {d[:7]: v for d, v in table("s-p-500-historical-prices", "by-month")}
+        eps_last = table("s-p-500-earnings", "by-month")[-1][0][:7]  # 公表済みの最後の四半期
+        eps = [[m, round(price[m] / pe[m], 2)] for m in sorted(pe) if m[5:] in QE and m in price and m <= eps_last and pe[m] > 0]
+    except Exception as e:  # noqa: BLE001
+        if not old.get("eps"):
+            raise
+        print(f"multpl の EPS が取れないので前回の値を使います: {e}")
+        eps = [r[:2] for r in old["eps"]]
+    try:
+        bv = [[d[:7], v] for d, v in table("s-p-500-book-value", "by-quarter")]
+    except Exception as e:  # noqa: BLE001
+        if not old.get("bv"):
+            raise
+        print(f"multpl の1株純資産が取れないので前回の値を使います: {e}")
+        bv = [r[:2] for r in old["bv"]]
 
     print(f"日次 {len(daily)}日 {daily[0][0]}〜{daily[-1][0]} 終値 {daily[-1][1]}")
     print(f"EPS {len(eps)}四半期 〜{eps[-1][0]} {eps[-1][1]}")
