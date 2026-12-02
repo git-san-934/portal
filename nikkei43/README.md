@@ -79,7 +79,7 @@ https://git-san-934.github.io/portal/nikkei43/
 ## データについて
 
 - `data/nav.json` — 設定来の日次基準価額(円/1万口)。手で編集しない
-  - `.github/workflows/update-nikkei43.yml` が平日 20:30・22:30 と翌朝 7:30(JST)頃に `scripts/fetch_nav.py` を実行し、
+  - `.github/workflows/update-nikkei43.yml` が平日 18:40・20:30・22:30 と翌朝 7:30(JST)頃に `scripts/fetch_nav.py` を実行し、
     新しい日の基準価額を追記してコミットし、GitHub Pages を再デプロイします
   - 取得元は投資信託協会「投信総合検索ライブラリー」の基準価額CSV。取れないときは Yahoo!ファイナンスの時系列ページ
   - 取得した値が既存データと食い違う、1日で60%を超えて動くなど、おかしな値のときは上書きしません
