@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T20:11+09:00",
+ "generated_at": "2026-12-03T20:54+09:00",
  "report_date": "2026-12-03",
  "days": [
   {
@@ -15708,10 +15708,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-03T20:11+09:00",
+  "checked_at": "2026-12-03T20:54+09:00",
   "counts": {
-   "new": 13,
-   "unchanged": 118,
+   "new": 0,
+   "unchanged": 131,
    "error": 0,
    "stale": 0
   },
