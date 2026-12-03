@@ -33,6 +33,7 @@ https://www.keyence.co.jp/investor/calender.jsp
 https://www.keyence.co.jp/investor/capital-allocation-policy.jsp
 https://www.keyence.co.jp/investor/compliance/officers.jsp
 https://www.keyence.co.jp/investor/en/
+https://www.keyence.co.jp/investor/en/news.jsp
 https://www.keyence.co.jp/investor/finance/
 https://www.keyence.co.jp/investor/finance/management-indicator.jsp
 https://www.keyence.co.jp/investor/finance/statements_consolidated.jsp
