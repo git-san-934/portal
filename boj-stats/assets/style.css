@@ -95,6 +95,12 @@ details.cat .panel-title .count { font-size: 0.75rem; font-weight: 400; color: v
 
 .links { font-size: 0.8rem; display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
 .warn { color: var(--text-sub); }
+.pages { margin: 0.6rem 0 0.4rem; }
+.pages .panel { margin-bottom: 0.6rem; }
+details.page > summary .panel-title { display: block; }
+details.page > summary .panel-title::before { display: inline-block; }
+details.page .panel-title .count, details.page .panel-title .title-date { margin-left: 0.4rem; }
+.page-more { margin: 0.5rem 0 0; justify-content: space-between; }
 
 .news { list-style: disc; padding-left: 1.2rem; }
 .item { padding: 0.35rem 0.3rem; border-radius: 0.4rem; }

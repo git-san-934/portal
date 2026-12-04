@@ -259,6 +259,53 @@
     return d ? el("span", "title-date", ` (${fmtDay(d)} 更新)`) : "";
   };
 
+  // 推移のページ(短観・国庫の状況・半導体関連の輸出)も、分類の表と同じ形(閉じた見出し＋最新値・前回比の表)で出す
+  function renderPages(pages) {
+    if (!pages || !pages.length) return;
+    $("pages").replaceChildren(...pages.map((p) => {
+      const sec = el("details", "panel cat page");
+      sec.id = `p-${p.key}`;
+      const sum = el("summary");
+      const h = el("h2", "panel-title", p.title);
+      h.append(el("span", "count", `${p.rows.length}項目`));
+      if (p.updated) h.append(el("span", "title-date", ` (${fmtDay(p.updated)} 更新)`));
+      sum.append(h);
+      sec.append(sum);
+      const t = el("table", "vals");
+      const tr0 = el("tr");
+      ["項目", "最新値・前回比"].forEach((x) => tr0.append(el("th", null, x)));
+      t.append(tr0);
+      p.rows.forEach((r) => {
+        const tr = el("tr");
+        const td = el("td");
+        const a = el("a", null, r.name);
+        a.href = p.href;
+        td.append(a, el("span", "sub", p.obs ? `${p.obs}時点` : ""));
+        const v = el("td", "num");
+        r.lines.forEach((l) => {
+          const line = el("span", "sub");
+          if (r.lines.length === 1 && !l.label) {
+            // 1行だけの項目は分類の表の1系列と同じく、値を大きく、前回比を下に
+            v.append(el("span", null, `${l.value} ${l.unit}`.trim()));
+            line.append(l.change_label ? `${l.change_label} ` : "", el("span", dirCls(l.change), l.change || ""));
+          } else {
+            line.append(`${l.label} ${l.value}${l.unit ? ` ${l.unit}` : ""} `, el("span", dirCls(l.change), l.change || ""));
+          }
+          v.append(line);
+        });
+        tr.append(td, v);
+        t.append(tr);
+      });
+      sec.append(t);
+      const foot = el("p", "links page-more");
+      const more = el("a", null, "推移のページを見る →");
+      more.href = p.href;
+      foot.append(...(p.note ? [el("span", "warn", p.note)] : []), more);
+      sec.append(foot);
+      return sec;
+    }));
+  }
+
   function renderTables() {
     const entries = Object.entries(data.series);
     const head = () => {
@@ -377,17 +424,7 @@
       const t = new Date(d.generated_at);
       $("status").textContent = `最終更新: ${fmtDate(d.report_date)} ${t.toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tokyo" })}`;
       renderFetchStatus(d.fetch_status);
-      if (d.trade_updated) $("trade-updated").textContent = ` (${fmtDay(d.trade_updated)} 更新)`;
-      if (d.kokko_latest || d.kokko_updated)
-        $("kokko-latest").textContent = ` (${[
-          d.kokko_latest && `${+d.kokko_latest.slice(0, 4)}年${+d.kokko_latest.slice(5)}月分まで`,
-          d.kokko_updated && `${fmtDay(d.kokko_updated)} 更新`,
-        ].filter(Boolean).join("・")})`;
-      if (d.tankan_latest || d.tankan_updated)
-        $("tankan-latest").textContent = ` (${[
-          d.tankan_latest && `${+d.tankan_latest.slice(0, 4)}年${+d.tankan_latest.slice(5)}月調査まで`,
-          d.tankan_updated && `${fmtDay(d.tankan_updated)} 更新`,
-        ].filter(Boolean).join("・")})`;
+      renderPages(d.pages);
       $("disclaimer").textContent = d.disclaimer;
       renderFeed();
       renderTables();
