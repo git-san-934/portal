@@ -222,10 +222,11 @@ def main():
     except (OSError, ValueError):
         pass
 
-    kokko_latest = None  # 国庫の状況（kokko.html）の最新月
+    kokko_latest = kokko_updated = None  # 国庫の状況（kokko.html）の最新月と、新しい公表を取り込んだ日
     try:
         with open(os.path.join(ROOT, "data", "kokko.json"), encoding="utf-8") as f:
-            kokko_latest = json.load(f).get("latest")
+            k = json.load(f)
+        kokko_latest, kokko_updated = k.get("latest"), k.get("updated")
     except (OSError, ValueError):
         pass
 
@@ -277,6 +278,7 @@ def main():
         "trade_updated": trade_updated,
         "tankan_latest": tankan_latest,
         "kokko_latest": kokko_latest,
+        "kokko_updated": kokko_updated,
         "disclaimer": analyze.DISCLAIMER,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
