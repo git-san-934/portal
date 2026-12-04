@@ -451,6 +451,7 @@ https://smt.fuji.co.jp/sitemap
 https://smt.fuji.co.jp/sitemap/
 https://smt.fuji.co.jp/solution-report/
 https://smt.fuji.co.jp/solution/
+https://smt.fuji.co.jp/solution/ai_server/
 https://smt.fuji.co.jp/solution/automation
 https://smt.fuji.co.jp/solution/automotive
 https://smt.fuji.co.jp/solution/changeover
