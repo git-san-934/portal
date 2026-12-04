@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T17:47+09:00",
+ "generated_at": "2026-12-04T11:33+00:00",
  "report_date": "2026-12-04",
  "days": [
   {
@@ -13642,6 +13642,7 @@
   "短期金利・為替",
   "国債利回り",
   "日銀の資金供給",
+  "国の財政（国庫）",
   "物価",
   "お金の量・貸出",
   "景況感・家計の資産",
@@ -13861,6 +13862,42 @@
    "date": "2026-11",
    "value": "5,066,020",
    "change": "+0.26%",
+   "implication": "",
+   "source": [
+    "日本銀行 時系列統計データ検索サイト",
+    "https://www.stat-search.boj.or.jp/"
+   ]
+  },
+  "PF01_PFRP580": {
+   "name": "政府預金（月末残高、国庫）",
+   "db": "PF01",
+   "code": "PFRP580",
+   "freq": "M",
+   "unit": "億円",
+   "kind": "level",
+   "category": "国の財政（国庫）",
+   "updated": null,
+   "date": null,
+   "value": null,
+   "change": null,
+   "implication": "",
+   "source": [
+    "日本銀行 時系列統計データ検索サイト",
+    "https://www.stat-search.boj.or.jp/"
+   ]
+  },
+  "PF01_PFRP2T03_at_": {
+   "name": "財政資金対民間収支（受取超過＋）",
+   "db": "PF01",
+   "code": "PFRP2T03@",
+   "freq": "M",
+   "unit": "億円",
+   "kind": "flow",
+   "category": "国の財政（国庫）",
+   "updated": null,
+   "date": null,
+   "value": null,
+   "change": null,
    "implication": "",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -16094,5 +16131,7 @@
  },
  "trade_updated": "2026-11-27",
  "tankan_latest": "2026-09",
+ "kokko_latest": "2026-10",
+ "kokko_updated": "2026-12-04",
  "disclaimer": "※資産クラスとの関係は過去に一般的に観察されてきた傾向の整理で、将来の値動きや個別銘柄の売買を示すものではありません。"
 }
