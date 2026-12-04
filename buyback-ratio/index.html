@@ -58,6 +58,15 @@
     td a { color: var(--accent); text-decoration: none; }
     td a:hover { text-decoration: underline; }
     .up { color: var(--up); } .down { color: var(--down); }
+    .refresh { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+    .reload-btn, .refresh-btn {
+      border: 1px solid var(--accent); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.9rem;
+      cursor: pointer; text-decoration: none; font-family: inherit;
+    }
+    .reload-btn { background: var(--accent); color: var(--accent-text); }
+    .reload-btn:disabled { opacity: 0.6; cursor: wait; }
+    .refresh-btn { background: var(--card-bg); color: var(--accent); }
+    .refresh-note { font-size: 0.8rem; }
     .dl { display: inline-block; margin-top: 0.75rem; color: var(--accent); }
   </style>
 </head>
@@ -68,6 +77,11 @@
       <h1>自社株買い比率</h1>
       <p class="intro">東証の上場企業について、自社株買いの金額が時価総額に占める割合を並べました。企業名を押すと Yahoo!ファイナンスのチャートが開きます。見出しを押すと並び替えられます。</p>
       <p class="note" id="status">読み込み中...</p>
+      <p class="refresh">
+        <button type="button" class="reload-btn" id="reload">最新データを読み込む</button>
+        <a class="refresh-btn" id="refresh" target="_blank" rel="noopener">今すぐ更新</a>
+      </p>
+      <p class="note refresh-note">「最新データを読み込む」はページを開いたまま最新のデータを取り直します。「今すぐ更新」は GitHub の画面が開くので「Create」を押すと、5分ほどで自社株買いの取得枠と株価を取りに行きます（GitHub へのログインが必要です。ふだんは平日の夕方 17:30 に自動更新）。</p>
     </header>
 
     <div class="tabs" role="tablist" id="tabs"></div>
@@ -99,9 +113,12 @@
     const streak = all.filter((r) => r.k.length === 10 && r.k.every((v) => v > 0));
     const steady = streak.filter((r) => r.k.every((v) => v >= 0.001 * r.mc))
       .map((r) => Object.assign({}, r, { minr: Math.min(...r.k) / r.mc, avgr: r.tot / 10 / r.mc }));
+    const years = D.ret_years || ["2026", "2025", "2024", "2023", "2022"];
     const ret = steady.map((r) => {
       const x = D.ret[r.c] || { r: {} };
-      return Object.assign({}, r, { last: x.last, r26: x.r["2026"], r25: x.r["2025"], r24: x.r["2024"], r23: x.r["2023"], r22: x.r["2022"] });
+      const o = Object.assign({}, r, { last: x.last });
+      years.forEach((y) => { o["r" + y] = x.r[y]; });
+      return o;
     });
     const kcols = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map((i) => ({
       key: "k" + i, label: i === 0 ? "直近期" : i + "期前", get: (r) => r.k[r.k.length - 1 - i], fmt: oku,
@@ -140,16 +157,12 @@
           { key: "avgr", label: "10期平均÷時価総額", get: (r) => r.avgr, fmt: (v) => pct(v, 2) },
           { key: "tot", label: "10期合計(億円)", get: (r) => r.tot, fmt: oku },
         ]).concat(kcols) },
-      { id: "ret", name: "年初に買った場合の騰落率", data: ret, sort: "r22",
-        desc: "毎期一定額以上の" + ret.length + "社を、各年1月の最初の週の終値で買い、" + D.ret_end + "の週の終値まで持った場合の騰落率です。株価は東証株価データベース（yfinanceの週足、株式分割と配当で調整済み）なので、配当を再投資した場合に近い数字です。2019〜2021年はデータがないため載せていません。",
+      { id: "ret", name: "年初に買った場合の騰落率", data: ret, sort: "r" + years[Math.min(4, years.length - 1)],
+        desc: "毎期一定額以上の" + ret.length + "社を、各年1月の最初の営業日の終値で買い、" + D.ret_end + "の終値まで持った場合の騰落率です。" +
+          (D.ret_years ? "株価は Yahoo!ファイナンスの終値で、株式分割は調整し、配当は含めていません。" : "株価は東証株価データベースの週足（株式分割と配当で調整済み）なので、配当を再投資した場合に近い数字です。"),
         cols: base.slice(0, 2).concat([
-          { key: "last", label: "現在の株価(調整後)", get: (r) => r.last, fmt: (v) => v == null ? "" : v.toLocaleString("ja-JP") },
-          { key: "r26", label: "2026年1月", get: (r) => r.r26, fmt: sgn },
-          { key: "r25", label: "2025年1月", get: (r) => r.r25, fmt: sgn },
-          { key: "r24", label: "2024年1月", get: (r) => r.r24, fmt: sgn },
-          { key: "r23", label: "2023年1月", get: (r) => r.r23, fmt: sgn },
-          { key: "r22", label: "2022年1月", get: (r) => r.r22, fmt: sgn },
-        ]) },
+          { key: "last", label: "直近の株価", get: (r) => r.last, fmt: (v) => v == null ? "" : v.toLocaleString("ja-JP") },
+        ]).concat(years.map((y) => ({ key: "r" + y, label: y + "年1月", get: (r) => r["r" + y], fmt: sgn }))) },
       { id: "all", name: "全社", data: all, sort: "lr",
         desc: "全" + all.length + "社の直近期の自社株買い実績と時価総額の比率、10期の推移です（単位は億円）。決算期は会社ごとに違い、多くは2026年3月期です。公開買付けやMBO関連の一時的な取得も含みます。表示は上位" + MAX_ROWS + "社までで、絞り込みで探せます。",
         cols: base.concat([
@@ -162,6 +175,9 @@
         ]).concat(kcols) },
     ];
     $("tabs").innerHTML = tabs.map((t) => `<button role="tab" data-id="${t.id}">${t.name}</button>`).join("");
+  }
+
+  function listen() {
     $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) select(b.dataset.id); });
     $("q").addEventListener("input", render);
     $("flag").addEventListener("change", render);
@@ -170,8 +186,6 @@
       if (sortKey === th.dataset.key) sortDir = -sortDir; else { sortKey = th.dataset.key; sortDir = th.classList.contains("left") ? 1 : -1; }
       render();
     });
-    const start = new URLSearchParams(location.search).get("tab");
-    select(tabs.some((t) => t.id === start) ? start : "cap");
   }
 
   function select(id) {
@@ -205,11 +219,29 @@
     $("count").textContent = rows.length + "社" + (rows.length > MAX_ROWS ? "（上位" + MAX_ROWS + "社を表示）" : "");
   }
 
-  fetch("data/buyback.json?v=20261130").then((r) => r.json()).then((d) => {
-    D = d;
-    $("status").textContent = "更新日 " + d.updated + "・時価総額は" + d.price_mc_date + "の株価で計算";
-    build();
-  }).catch(() => { $("status").textContent = "データを読み込めませんでした。"; });
+  function load() {
+    const btn = $("reload");
+    btn.disabled = true;
+    $("status").textContent = "読み込み中...";
+    return fetch("data/buyback.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
+      D = d;
+      $("status").textContent = "更新 " + d.updated + "・時価総額は" + d.price_mc_date + "の株価で計算";
+      build();
+      const want = cur ? cur.id : new URLSearchParams(location.search).get("tab");
+      select(tabs.some((t) => t.id === want) ? want : "cap");
+    }).catch(() => { $("status").textContent = "データを読み込めませんでした。"; })
+      .finally(() => { btn.disabled = false; });
+  }
+
+  listen();
+  $("reload").addEventListener("click", load);
+  // 「今すぐ更新」: 更新依頼の Issue を作る画面を開く。所有者が作ると Actions がデータを作り直す
+  // (.github/workflows/request-buyback-ratio-update.yml)
+  $("refresh").href = "https://github.com/git-san-934/portal/issues/new?" + new URLSearchParams({
+    title: "自社株買い比率を更新",
+    body: "自社株買い比率の「今すぐ更新」から作成。\n\nこのまま「Create」(または「Submit new issue」)を押すと、5分ほどで自社株買いの取得枠と株価を取り直してページを更新します。反映後にページの「最新データを読み込む」を押してください。",
+  });
+  load();
 })();
 </script>
 </body>

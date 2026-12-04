@@ -22,7 +22,7 @@ https://git-san-934.github.io/portal/
 - `lev3x/` — 掲載アプリの1つ「米国3倍ブル 下落率ランキング」の本体(このリポジトリ内に同梱)。米国上場の3倍ブルETF/ETN 36銘柄の終値を GitHub Actions が火〜土の 7:15・9:15 に Yahoo Finance から取得し、過去1年の最高値からの下落率を計算します。
 - `lev3watch/` — 掲載アプリの1つ「3倍ブル見張り台」の本体。案1(SPY が200日平均の+3%超で UPRO、−3%未満で現金)の合図と、米国株指数の3倍ブル5本(TQQQ・UPRO・UDOW・TNA・MIDU)の1年高値からの下落率を、GitHub Actions が火〜土の 7:20・9:20 に Yahoo Finance から取得して更新します。`data/history.json` は2026-10-23までの検証結果(3倍は再現値)で固定です。
 - `float-screen/` — 掲載アプリの1つ「銘柄スクリーニング」の本体(このリポジトリ内に同梱)。データ(`float-screen/data/screen.json`)は stock-yukasyouken-jigyou リポジトリの有価証券報告書データから作っています。
-- `buyback-ratio/` — 掲載アプリの1つ「自社株買い比率」の本体(このリポジトリ内に同梱)。データ(`buyback-ratio/data/buyback.json` と Excel)は float-screen の有報データ、IR Watch の自社株買い集計、tse-price-db の週足から 2026-11-30 に作った固定版です(自動更新なし)。
+- `buyback-ratio/` — 掲載アプリの1つ「自社株買い比率」の本体(このリポジトリ内に同梱)。データ(`buyback-ratio/data/buyback.json` と Excel)は float-screen の有報データ、IR Watch の自社株買い集計、Yahoo Finance の株価から作っています。GitHub Actions が平日 17:30 に IR Watch の新しい取得枠と Yahoo Finance の株価を取り直して更新します(`buyback-ratio/scripts/build_buyback.py`)。ページの「今すぐ更新」からも起動できます。
 - `daily-picks/` — 掲載アプリの1つ「今日の3銘柄」の本体(このリポジトリ内に同梱)。本の12条件で選んだ日本株3銘柄を、Claude の定期タスクが火〜土の未明に `daily-picks/data/picks.json` へ足していきます。詳細は `daily-picks/README.md` を参照。
 - `cup-handle/` — 掲載アプリの1つ「カップウィズハンドル」の本体(このリポジトリ内に同梱)。東証の全銘柄(プライム・スタンダード・グロース)の株価と四半期決算を GitHub Actions が平日 16:40・20:10 に Yahoo Finance から取得し、カップウィズハンドル型で売上高・営業利益が前年同期比+20%以上の銘柄を `cup-handle/data/result.json` に書き出します。判定ロジックは `cup-handle/scripts/cwh.py`。
 - `box-breakout/` — 掲載アプリの1つ「ボックス上放れ」の本体(このリポジトリ内に同梱)。ダーバスのボックス理論で、東証の全銘柄の買いの合図(ボックス上限の上抜け)と、保有中の銘柄の損切りライン(ボックス下限の10%下)を GitHub Actions が平日 16:50・20:20 に Yahoo Finance から判定し、`box-breakout/data/result.json` に書き出します。ルールは `box-breakout/scripts/box.py`。

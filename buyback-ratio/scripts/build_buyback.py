@@ -1,0 +1,245 @@
+"""自社株買い比率のデータ(../data/buyback.json と buyback_ratio.xlsx)を作り直す。
+
+GitHub Actions(.github/workflows/update-buyback-ratio.yml)から平日に定期実行される。
+ページの「今すぐ更新」からも起動できる(request-buyback-ratio-update.yml)。
+
+材料:
+- 10期の自社株買い額と時価総額: float-screen/data/screen.json(同じリポジトリ、単位は百万円)
+- 今期の取得枠: data/caps_seed.json(2026-11-30に集めた株探・KabuBase・TDnetの値)に、
+  IR Watch の自社株買い集計(TDnet、直近の開示)を実行のたびに足していく。同じ会社は大きい方の金額。
+  年が変わったら、その年の発表だけを使う。
+- 年初に買った場合の騰落率: yfinance(Yahoo Finance)の日次終値。株式分割だけ調整し、配当は含めない。
+  取れなかった銘柄は前回の値を残す。
+
+環境変数 IRWATCH_URL / SKIP_PRICES でテスト用に差し替えられる。
+"""
+
+import json
+import os
+import sys
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+APP = ROOT / "buyback-ratio"
+DATA = APP / "data"
+OUT_JSON = DATA / "buyback.json"
+OUT_XLSX = DATA / "buyback_ratio.xlsx"
+SEED = DATA / "caps_seed.json"
+SCREEN = ROOT / "float-screen" / "data" / "screen.json"
+IRWATCH_URL = os.environ.get(
+    "IRWATCH_URL", "https://git-san-934.github.io/ir-watch-app/treasury-stock-summary.json"
+)
+JST = timezone(timedelta(hours=9))
+NOW = datetime.now(JST)
+YEAR = NOW.year
+RET_YEARS = list(range(YEAR, YEAR - 8, -1))  # 今年から7年前まで
+
+
+def load_json_url(url):
+    if url.startswith("http"):
+        req = urllib.request.Request(url, headers={"User-Agent": "portal-buyback-ratio"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    return json.loads(Path(url).read_text(encoding="utf-8"))
+
+
+def collect_caps(prev):
+    """会社ごとに今年の自社株買い額(円)の最大値を返す。"""
+    items = json.loads(SEED.read_text(encoding="utf-8"))
+    # 前回までに IR Watch から拾った分も残す(IR Watch は直近の開示しか持たないため)
+    for r in prev.get("cap", []):
+        if r.get("src") == "TDnet(IR Watch)":
+            items.append({"c": r["c"], "yen": r["cap"] * 1e8, "dt": r["dt"], "src": r["src"]})
+    try:
+        ir = load_json_url(IRWATCH_URL)
+        n = 0
+        for r in ir.get("rows", []):
+            amt = r.get("totalPlannedAmountYen")
+            dt = (r.get("latestDisclosureAt") or "")[:10]
+            if amt and dt:
+                items.append({"c": str(r["code"]), "yen": float(amt), "dt": dt, "src": "TDnet(IR Watch)"})
+                n += 1
+        print(f"IR Watch: {n}件 (generatedAt {ir.get('generatedAt')})")
+    except Exception as e:  # 取れなくても前回までの値で作る
+        print(f"IR Watch を読めませんでした: {e}", file=sys.stderr)
+    caps = {}
+    for it in items:
+        if not it["dt"].startswith(str(YEAR)):
+            continue
+        cur = caps.get(it["c"])
+        if cur is None or it["yen"] > cur["yen"]:
+            caps[it["c"]] = it
+    return caps
+
+
+def fetch_returns(codes, prev_ret):
+    """各年1月の最初の営業日の終値で買い、直近の終値まで持った場合の騰落率。"""
+    if os.environ.get("SKIP_PRICES"):
+        return prev_ret
+    import yfinance as yf
+
+    out = dict(prev_ret)
+    tickers = [f"{c}.T" for c in codes]
+    df = yf.download(
+        tickers, start=f"{RET_YEARS[-1]}-01-01", auto_adjust=False, actions=False,
+        progress=False, group_by="ticker", threads=True,
+    )
+    for c, t in zip(codes, tickers):
+        try:
+            s = (df[t]["Close"] if len(tickers) > 1 else df["Close"]).dropna()
+            if s.empty:
+                continue
+            last = float(s.iloc[-1])
+            r = {}
+            for y in RET_YEARS:
+                ys = s[s.index.year == y]
+                if not ys.empty:
+                    r[str(y)] = round(last / float(ys.iloc[0]) - 1, 4)
+            out[c] = {"last": round(last, 1), "last_date": s.index[-1].strftime("%Y-%m-%d"), "r": r}
+        except Exception as e:
+            print(f"{c}: 株価を取れませんでした ({e})", file=sys.stderr)
+    return out
+
+
+def main():
+    prev = json.loads(OUT_JSON.read_text(encoding="utf-8")) if OUT_JSON.exists() else {}
+    screen = json.loads(SCREEN.read_text(encoding="utf-8"))
+    rows = {r["c"]: r for r in screen["rows"]}
+
+    caps = collect_caps(prev)
+    cap_rows = []
+    for c, it in caps.items():
+        r = rows.get(c)
+        if not r or not r.get("mc"):
+            continue
+        cap_oku = it["yen"] / 1e8
+        mc_oku = r["mc"] / 100
+        cap_rows.append({
+            "c": c, "n": r["n"], "m": r["m"].split("（")[0], "cap": round(cap_oku, 1),
+            "mc": round(mc_oku, 1), "r": round(cap_oku / mc_oku, 5), "dt": it["dt"], "src": it["src"],
+        })
+    cap_rows.sort(key=lambda x: -x["r"])
+    capr = {x["c"]: x["r"] for x in cap_rows}
+
+    all_rows = []
+    for r in screen["rows"]:
+        dt = r.get("dt") or {}
+        k = dt.get("k") or []
+        if not r.get("mc") or not k:
+            continue
+        k = [(v or 0) for v in k]
+        mc_oku = r["mc"] / 100
+        all_rows.append({
+            "c": r["c"], "n": r["n"], "m": r["m"].split("（")[0], "mc": round(mc_oku, 1),
+            "fy": (dt.get("y") or [""])[-1], "last": round(k[-1] / 100, 2),
+            "lr": round(k[-1] / r["mc"], 5), "tot": round(sum(k) / 100, 2),
+            "tr": round(sum(k) / r["mc"], 5), "k": [round(v / 100, 4) for v in k],
+            "cr": capr.get(r["c"]),
+        })
+    all_rows.sort(key=lambda x: -x["lr"])
+
+    steady = [x for x in all_rows if len(x["k"]) == 10 and all(v > 0 for v in x["k"])
+              and all(v >= 0.001 * x["mc"] for v in x["k"])]
+    ret = fetch_returns([x["c"] for x in steady], prev.get("ret", {}))
+    ret = {c: v for c, v in ret.items() if c in {x["c"] for x in steady}}
+    ends = sorted({v.get("last_date", "") for v in ret.values() if v.get("last_date")})
+
+    out = {
+        "updated": NOW.strftime("%Y-%m-%d %H:%M"),
+        "price_mc_date": screen.get("price_date", ""),
+        "ret_end": ends[-1] if ends else prev.get("ret_end", ""),
+        "ret_years": [str(y) for y in RET_YEARS],
+        "cap": cap_rows,
+        "all": all_rows,
+        "ret": ret,
+    }
+    OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"今期枠 {len(cap_rows)}社 / 全社 {len(all_rows)}社 / 毎期一定額以上 {len(steady)}社 / 騰落率 {len(ret)}社")
+    write_xlsx(out, steady)
+
+
+def write_xlsx(d, steady):
+    import openpyxl
+    from openpyxl.styles import Font, PatternFill
+    from openpyxl.utils import get_column_letter
+
+    wb = openpyxl.Workbook()
+    blue = Font(color="0563C1", underline="single")
+
+    def sheet(title, header, widths, first=False):
+        ws = wb.active if first else wb.create_sheet(title)
+        ws.title = title
+        ws.append(header)
+        for i, w in enumerate(widths, 1):
+            ws.column_dimensions[get_column_letter(i)].width = w
+            ws.cell(1, i).font = Font(bold=True, color="FFFFFF")
+            ws.cell(1, i).fill = PatternFill("solid", fgColor="305496")
+        ws.freeze_panes = "C2"
+        return ws
+
+    def finish(ws, pct_cols, name_col=3, fmt="0.0%"):
+        for row in ws.iter_rows(min_row=2):
+            for c in pct_cols:
+                row[c - 1].number_format = fmt
+            code = row[1].value
+            row[name_col - 1].hyperlink = f"https://finance.yahoo.co.jp/quote/{code}.T/chart"
+            row[name_col - 1].font = blue
+        ws.auto_filter.ref = ws.dimensions
+
+    kh = [f"{i}期前" for i in range(9, 0, -1)] + ["直近期"]
+    pad = lambda k: [None] * (10 - len(k)) + [round(v, 1) for v in k]
+
+    ws = sheet("説明", ["自社株買い比率(東証上場)  更新 " + d["updated"]], [140], first=True)
+    for line in [
+        "今期枠÷時価総額: 今年発表された自社株買いの取得枠(または実施額)÷時価総額。把握できた会社だけ。",
+        "全社: 有報のキャッシュ・フロー計算書「自己株式の取得による支出」の直近10期と時価総額の比率(億円)。",
+        "10期連続: 直近10期すべてで自社株買いがある会社。",
+        "毎期一定額以上: 10期連続のうち、どの年も時価総額の0.1%以上を買っている会社。",
+        "年初に買った場合の騰落率: 各年1月の最初の営業日の終値で買い、直近の終値まで持った場合(配当は含めない)。",
+        "時価総額は " + d["price_mc_date"] + " の株価。企業名を押すと Yahoo!ファイナンスのチャートが開く。",
+    ]:
+        ws.append([line])
+
+    ws = sheet("今期枠÷時価総額", ["順位", "コード", "企業名", "市場", "自社株買い額(億円)", "時価総額(億円)", "比率", "日付", "出典"],
+               [6, 8, 34, 12, 16, 14, 9, 12, 16])
+    for i, x in enumerate(d["cap"], 1):
+        ws.append([i, x["c"], x["n"], x["m"], x["cap"], x["mc"], x["r"], x["dt"], x["src"]])
+    finish(ws, [7])
+
+    ws = sheet("全社_直近期実績と10年", ["順位", "コード", "企業名", "市場", "時価総額(億円)", "直近期", "直近期(億円)", "直近期÷時価総額",
+               "10期合計(億円)", "10期合計÷時価総額", "今期枠÷時価総額"] + kh, [6, 8, 34, 12, 12, 9, 12, 11, 12, 11, 12] + [9] * 10)
+    for i, x in enumerate(d["all"], 1):
+        ws.append([i, x["c"], x["n"], x["m"], x["mc"], x["fy"], x["last"], x["lr"], x["tot"], x["tr"], x["cr"]] + pad(x["k"]))
+    finish(ws, [8, 10, 11])
+
+    streak = sorted([x for x in d["all"] if len(x["k"]) == 10 and all(v > 0 for v in x["k"])], key=lambda x: -x["tr"])
+    ws = sheet("10期連続", ["順位", "コード", "企業名", "市場", "時価総額(億円)", "10期合計(億円)", "10期合計÷時価総額", "直近期÷時価総額",
+               "最も少ない年(億円)", "毎期1億円以上"] + kh, [6, 8, 34, 12, 12, 12, 11, 11, 13, 10] + [9] * 10)
+    for i, x in enumerate(streak, 1):
+        mn = min(x["k"])
+        ws.append([i, x["c"], x["n"], x["m"], x["mc"], x["tot"], x["tr"], x["lr"], round(mn, 2), "○" if mn >= 1 else ""] + pad(x["k"]))
+    finish(ws, [7, 8])
+
+    st = sorted(steady, key=lambda x: -min(x["k"]) / x["mc"])
+    ws = sheet("毎期一定額以上", ["順位", "コード", "企業名", "時価総額(億円)", "最も少ない年÷時価総額", "10期平均÷時価総額", "10期合計(億円)",
+               "毎期0.5%以上"] + kh, [6, 8, 34, 12, 14, 12, 12, 10] + [9] * 10)
+    for i, x in enumerate(st, 1):
+        mr = min(x["k"]) / x["mc"]
+        ws.append([i, x["c"], x["n"], x["mc"], mr, x["tot"] / 10 / x["mc"], x["tot"], "○" if mr >= 0.005 else ""] + pad(x["k"]))
+    finish(ws, [5, 6], fmt="0.00%")
+
+    ys = d["ret_years"]
+    ws = sheet("年初に買った場合の騰落率", ["順位", "コード", "企業名", "直近の株価"] + [f"{y}年1月" for y in ys], [6, 8, 34, 12] + [11] * len(ys))
+    rr = sorted(st, key=lambda x: -((d["ret"].get(x["c"]) or {}).get("r", {}).get(ys[4]) or -9))
+    for i, x in enumerate(rr, 1):
+        o = d["ret"].get(x["c"]) or {"r": {}}
+        ws.append([i, x["c"], x["n"], o.get("last")] + [o["r"].get(y) for y in ys])
+    finish(ws, list(range(5, 5 + len(ys))), fmt="+0.0%;-0.0%")
+
+    wb.save(OUT_XLSX)
+
+
+if __name__ == "__main__":
+    main()
