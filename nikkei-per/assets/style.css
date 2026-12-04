@@ -129,12 +129,13 @@ a.reload{text-decoration:none}
 :root{--hz-h:rgba(255,160,60,.16);--hz-ht:#d06a00;--hz-m:transparent;--hz-w:rgba(120,110,100,.07);--hz-b:rgba(215,16,46,.08);--hz-bt:#d7102e}
 @media (prefers-color-scheme:dark){:root{--hz-h:rgba(255,160,60,.16);--hz-ht:#ffa94d;--hz-w:rgba(200,190,180,.06);--hz-b:rgba(255,90,110,.12);--hz-bt:#ff5a6e}}
 
-/* 見出しの隣: 基準日・日経平均・前日比 */
+/* 見出しの隣: 基準日・日経平均・前日比(1行) */
 .t-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
-.nk-now{border:1px solid var(--border);border-radius:10px;padding:6px 12px;display:grid;gap:0;line-height:1.45;text-align:right}
+.nk-now{border:1px solid var(--border);border-radius:10px;padding:6px 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;line-height:1.45;font-variant-numeric:tabular-nums}
 .nk-now:empty{display:none}
-.nk-d{font-size:.78rem;color:var(--sub)}
-.nk-v{font-size:.85rem}.nk-v b{font-size:1.25rem;font-variant-numeric:tabular-nums}
-.nk-c{font-size:.85rem;font-variant-numeric:tabular-nums}.nk-c b{font-size:1rem}
+.nk-now>div{white-space:nowrap}
+.nk-d{font-size:.8rem;color:var(--sub)}
+.nk-v{font-size:.85rem}.nk-v b{font-size:1.15rem}
+.nk-c{font-size:.85rem}.nk-c b{font-size:1rem}
 .nk-c.up{color:var(--in)}.nk-c.dn{color:var(--out)}
-@media (max-width:560px){.t-head{display:grid}.nk-now{text-align:left}.nk-v b{font-size:1.15rem}}
+@media (max-width:560px){.nk-now{flex-wrap:nowrap;gap:.6em;padding:5px 8px;justify-self:start;max-width:100%;font-size:min(.85rem,3.25vw)}.nk-now .nk-l,.nk-now .nk-y{display:none}.nk-now>div{font-size:1em}.nk-d{color:var(--sub)}.nk-v b{font-size:1.2em}.nk-c b{font-size:1.05em}}

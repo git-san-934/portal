@@ -306,10 +306,11 @@
       const cls = dv == null ? "" : dv > 0 ? "up" : dv < 0 ? "dn" : "";
       const n2 = (v) => v.toLocaleString("ja-JP", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const wd = "日月火水木金土"[new Date(S.date[i1] + "T00:00:00").getDay()];
+      const [yy, md] = [S.date[i1].slice(0, 4), fmtD(S.date[i1].slice(5))];
       $("t-nk").innerHTML = `
-        <div class="nk-d">${fmtD(S.date[i1])}(${wd}) 終値</div>
-        <div class="nk-v">日経平均 <b>${n2(c1)}</b>円</div>
-        <div class="nk-c ${cls}">前日比 <b>${dv == null ? "—" : (dv > 0 ? "+" : dv < 0 ? "−" : "±") + n2(Math.abs(dv)) + "円"}</b>${dv == null ? "" : `(${dv === 0 ? "±0.00%" : pct(dv / c0, 2)})`}</div>`;
+        <div class="nk-d"><span class="nk-y">${yy}/</span>${md}(${wd})<span class="nk-l"> 終値</span></div>
+        <div class="nk-v"><span class="nk-l">日経平均 </span><b>${n2(c1)}</b>円</div>
+        <div class="nk-c ${cls}"><span class="nk-l">前日比 </span><b>${dv == null ? "—" : (dv > 0 ? "+" : dv < 0 ? "−" : "±") + n2(Math.abs(dv))}</b><span class="nk-l">円</span>${dv == null ? "" : `(${dv === 0 ? "±0.00%" : pct(dv / c0, 2)})`}</div>`;
     }
     $("t-stats").innerHTML = `
       <div class="stat"><div class="k">PBR / PER</div><div class="v">${now.pbr.toFixed(2)}倍 / ${now.per.toFixed(1)}倍</div><div class="s">日経平均 ${yen(now.close)}(${fmtD(T.to)})</div></div>
