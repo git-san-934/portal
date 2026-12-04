@@ -260,9 +260,9 @@
   };
 
   // 推移のページ(短観・国庫の状況・半導体関連の輸出)も、分類の表と同じ形(閉じた見出し＋最新値・前回比の表)で出す
+  // 分類の表と一緒に並べるため { sec, a, last } を返す
   function renderPages(pages) {
-    if (!pages || !pages.length) return;
-    $("pages").replaceChildren(...pages.map((p) => {
+    return (pages || []).map((p) => {
       const sec = el("details", "panel cat page");
       sec.id = `p-${p.key}`;
       const sum = el("summary");
@@ -302,8 +302,11 @@
       more.href = p.href;
       foot.append(...(p.note ? [el("span", "warn", p.note)] : []), more);
       sec.append(foot);
-      return sec;
-    }));
+      const jump = el("a", null, p.title.replace(/\(.*$/, ""));
+      jump.href = `#${sec.id}`;
+      jump.addEventListener("click", () => { sec.open = true; });
+      return { sec, a: jump, last: p.updated || "" };
+    });
   }
 
   function renderTables() {
@@ -357,7 +360,7 @@
       return { sec, a, last: lastUpdated(list) };
     });
     // 更新日の新しい分類から並べる(同じ日なら元の順)
-    const shown = cats.filter(Boolean).sort((x, y) => y.last.localeCompare(x.last));
+    const shown = cats.filter(Boolean).concat(renderPages(data.pages)).sort((x, y) => y.last.localeCompare(x.last));
     $("jump").replaceChildren(...shown.map((x) => x.a));
     $("cats").replaceChildren(...shown.map((x) => x.sec));
     const target = location.hash && document.getElementById(location.hash.slice(1));
@@ -424,7 +427,6 @@
       const t = new Date(d.generated_at);
       $("status").textContent = `最終更新: ${fmtDate(d.report_date)} ${t.toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tokyo" })}`;
       renderFetchStatus(d.fetch_status);
-      renderPages(d.pages);
       $("disclaimer").textContent = d.disclaimer;
       renderFeed();
       renderTables();
