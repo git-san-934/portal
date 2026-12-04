@@ -98,7 +98,7 @@ details.cat .panel-title .count { font-size: 0.75rem; font-weight: 400; color: v
 .pages { margin: 0.6rem 0 0.4rem; }
 .pages .panel { margin-bottom: 0.6rem; }
 details.page > summary .panel-title { display: block; }
-details.page > summary .panel-title::before { display: inline-block; }
+details.page > summary .panel-title::before { display: inline-block; margin-right: 0.5rem; }
 details.page .panel-title .count, details.page .panel-title .title-date { margin-left: 0.4rem; }
 .page-more { margin: 0.5rem 0 0; justify-content: space-between; }
 
