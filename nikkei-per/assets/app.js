@@ -298,6 +298,20 @@
     const perS = !G.okE ? `前の合図のあと PER が${PER_RE}倍を超えていないので、次の合図はまだ出ません`
       : now.per < PER_LO ? `いま${PER_LO}倍より下です。一度${PER_LO}倍を超えてから割ると合図`
       : `あと ${pct(1 - PER_LO / now.per).replace("+", "")} 下がって${PER_LO}倍を割ったら買いの合図(利益が同じなら)`;
+    // 見出しの隣: 基準日・日経平均・前日比
+    const ci = S.close.map((x, i) => i).filter((i) => S.close[i] != null);
+    const i1 = ci[ci.length - 1], i0 = ci[ci.length - 2];
+    if (i1 != null) {
+      const c1 = S.close[i1], c0 = i0 != null ? S.close[i0] : null, dv = c0 == null ? null : c1 - c0;
+      const cls = dv == null ? "" : dv > 0 ? "up" : dv < 0 ? "dn" : "";
+      const n2 = (v) => v.toLocaleString("ja-JP", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const wd = "日月火水木金土"[new Date(S.date[i1] + "T00:00:00").getDay()];
+      const [yy, md] = [S.date[i1].slice(0, 4), fmtD(S.date[i1].slice(5))];
+      $("t-nk").innerHTML = `
+        <div class="nk-d"><span class="nk-y">${yy}/</span>${md}(${wd})<span class="nk-l"> 終値</span></div>
+        <div class="nk-v"><span class="nk-l">日経平均 </span><b>${n2(c1)}</b>円</div>
+        <div class="nk-c ${cls}"><span class="nk-l">前日比 </span><b>${dv == null ? "—" : (dv > 0 ? "+" : dv < 0 ? "−" : "±") + n2(Math.abs(dv))}</b><span class="nk-l">円</span>${dv == null ? "" : `(${dv === 0 ? "±0.00%" : pct(dv / c0, 2)})`}</div>`;
+    }
     $("t-stats").innerHTML = `
       <div class="stat"><div class="k">PBR / PER</div><div class="v">${now.pbr.toFixed(2)}倍 / ${now.per.toFixed(1)}倍</div><div class="s">日経平均 ${yen(now.close)}(${fmtD(T.to)})</div></div>
       <div class="stat"><div class="k">PBR の買いの線の株価(${R.buy_pbr}倍)</div><div class="v zone-b">${yen(bp)}</div><div class="s">${pbrS}</div></div>
