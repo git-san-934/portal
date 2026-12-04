@@ -216,7 +216,7 @@
   // 売りの合図は出さない(売り時は見ない)。買いの合図だけを出し、そのあとの値動きを確かめる
   const toT = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
   const PER_LO = 14, PER_RE = 16, PBR_RE = 1.3;
-  const HEAT_PER_HI = 15; // ① の「過熱のサイン」の塗り: PER がこの倍率以下の日
+  const HEAT_PER_HI = 14; // ① の「過熱のサイン」の塗り: PER がこの倍率以下の日
   // PBR: 買いの線を下回ったあと、下から上に抜けた日が買い。次の合図は PBR が一度 1.3倍を超えてから(線の近くで何度も出ないように)
   // PER: 14倍を上から下に割った日が買い。次の合図は PER が一度 16倍を超えてから
   function buySignals(S, from, buyPbr) {
@@ -336,7 +336,7 @@
       let w = 0, on = 0;
       zones = dd.map((x) => { while (w < H.weeks.length && H.weeks[w][1] <= x) { on = H.weeks[w][4]; w++; } return on ? "h" : "m"; });
     }
-    // ① の塗り: 日経平均 PER(加重平均)が 15倍以下の日
+    // ① の塗り: 日経平均 PER(加重平均)が 14倍以下の日
     const perZones = idx.map((i) => (S.per[i] != null && S.per[i] <= HEAT_PER_HI ? "h" : "m"));
     $("heat-lg").hidden = !perZones.includes("h");
     // ① 日経平均
