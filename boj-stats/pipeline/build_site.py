@@ -104,6 +104,156 @@ def seed_releases(series):
     return rows
 
 
+# ---- トップの「推移のページ」(短観・国庫の状況・半導体関連の輸出) の要約表 ----
+# 分類の表(日銀の資金供給など)と同じ形で出すため、ページごとに主な値と前回比を行にする。
+
+def _num(v, digits=0):
+    return f"{v:,.{digits}f}" if v is not None else None
+
+
+def _diff(v, prev, unit, digits=0):
+    if v is None or prev is None:
+        return ""
+    d = round(v - prev, digits)
+    return f"{'+' if d > 0 else '-' if d < 0 else '±'}{abs(d):,.{digits}f}{unit}"
+
+
+def _yoy(v, prev):
+    if v is None or not prev:
+        return ""
+    r = (v / prev - 1) * 100
+    return f"{'+' if r >= 0 else '-'}{abs(r):.1f}%"
+
+
+def _last2(series):
+    """{期: 値} の最新の期・値と前の期の値。"""
+    ks = sorted(k for k, v in series.items() if v is not None)
+    if not ks:
+        return None, None, None
+    return ks[-1], series[ks[-1]], (series[ks[-2]] if len(ks) > 1 else None)
+
+
+def _tankan_page():
+    with open(os.path.join(ROOT, "data", "tankan.json"), encoding="utf-8") as f:
+        t = json.load(f)
+    ser = t["series"]
+
+    def line(label, key, horizon="最近", unit="", digits=0):
+        h = ser.get(key, {}).get(horizon, {})
+        obs, v, prev = _last2(h)
+        if obs is None:
+            return None
+        return {"label": label, "value": _num(v, digits), "unit": unit, "change": _diff(v, prev, unit or "pt", digits)}
+
+    rows = []
+    for name, lines in [
+        ("業況判断DI(良い−悪い)", [("大企業 製造業", "業況判断|大企業|製造業"), ("大企業 非製造業", "業況判断|大企業|非製造業"),
+                                 ("中小企業 製造業", "業況判断|中小企業|製造業"), ("中小企業 非製造業", "業況判断|中小企業|非製造業")]),
+        ("販売価格判断DI(上昇−下落)", [("大企業 製造業", "販売価格|大企業|製造業"), ("大企業 非製造業", "販売価格|大企業|非製造業")]),
+        ("雇用人員判断DI(過剰−不足)", [("全規模 全産業", "雇用人員|全規模合計|全産業")]),
+        ("資金繰り判断DI(楽である−苦しい)", [("全規模 全産業", "資金繰り|全規模合計|全産業")]),
+    ]:
+        ls = [x for x in (line(lb, k) for lb, k in lines) if x]
+        if ls:
+            rows.append({"name": name, "lines": ls})
+    ls = [x for x in (line(f"{h}", "物価見通し 物価全般|全規模合計|全産業", h, "%", 1) for h in ("1年後", "3年後", "5年後")) if x]
+    for x in ls:
+        x["change"] = x["change"].replace("%", "%pt")
+    if ls:
+        rows.append({"name": "企業の物価見通し(物価全般、全規模・全産業)", "lines": ls})
+    latest = t.get("latest")
+    return {
+        "key": "tankan", "href": "tankan.html", "title": "短観(業況判断DI・価格・雇用・資金繰りなど)の推移",
+        "updated": t.get("updated"), "obs": f"{latest[:4]}年{int(latest[5:])}月調査" if latest else None,
+        "note": "前回比は前回調査との差", "rows": rows,
+    }
+
+
+def _kokko_page():
+    with open(os.path.join(ROOT, "data", "kokko.json"), encoding="utf-8") as f:
+        k = json.load(f)
+    b = k["boj"]
+    latest = k.get("latest")
+    if not latest:
+        return None
+    y, m = int(latest[:4]), int(latest[5:])
+    ly = f"{y - 1}-{m:02d}"
+
+    def months12(key, end_y, end_m):
+        vals = []
+        for i in range(12):
+            yy, mm = end_y, end_m - i
+            while mm <= 0:
+                yy, mm = yy - 1, mm + 12
+            vals.append(b.get(key, {}).get(f"{yy}-{mm:02d}"))
+        return sum(vals) if all(v is not None for v in vals) else None
+
+    rows = []
+    for name, key, how in [
+        ("財政資金の対民間収支(受取超過+)", "net", "yoy_diff"),
+        ("うち一般財政(一般会計など)", "net_general", "yoy_diff"),
+        ("政府預金(月末残高)", "deposit", "mom"),
+        ("国債の発行(収入)", "jgb_in", "yoy"),
+        ("租税(収入)", "tax", "yoy"),
+    ]:
+        v, prev = b.get(key, {}).get(latest), b.get(key, {}).get(ly)
+        if v is None:
+            continue
+        if how == "mom":
+            _, _, p = _last2({kk: vv for kk, vv in b[key].items() if kk <= latest})
+            ch = _diff(v, p, "億円")
+            label = "前月比"
+        elif how == "yoy":
+            ch, label = _yoy(v, prev), "前年同月比"
+        else:
+            ch, label = _diff(v, prev, "億円"), "前年同月差"
+        rows.append({"name": name, "lines": [{"label": "", "value": _num(v), "unit": "億円", "change": ch, "change_label": label}]})
+    t12, t12p = months12("tax", y, m), months12("tax", y - 1, m)
+    if t12 is not None:
+        rows.append({"name": "租税(12か月合計)", "lines": [{"label": "", "value": _num(t12), "unit": "億円", "change": _yoy(t12, t12p), "change_label": "前年比"}]})
+    return {
+        "key": "kokko", "href": "kokko.html", "title": "国庫の状況(国のお金の出入り・政府預金・国債の発行)の推移",
+        "updated": k.get("updated"), "obs": f"{y}年{m}月分", "note": "日本銀行「財政資金収支」", "rows": rows,
+    }
+
+
+def _trade_page():
+    with open(os.path.join(ROOT, "data", "trade_by_country.json"), encoding="utf-8") as f:
+        t = json.load(f)
+    rows, obs = [], None
+    for it in t["items"]:
+        lines = []
+        for code, label in (("ALL", "全世界"), ("106", "台湾")):
+            c = it["countries"].get(code)
+            if not c:
+                continue
+            last = it["months"][-1]
+            v = c.get(last, 0.0)
+            ly = f"{int(last[:4]) - 1}{last[4:]}"
+            lines.append({"label": label, "value": _num(v, 1), "unit": "億円", "change": _yoy(v, c.get(ly))})
+            obs = max(obs or last, last)
+        if lines:
+            rows.append({"name": f"{it['name']}", "lines": lines})
+    return {
+        "key": "trade", "href": "trade.html", "title": "半導体関連の輸出(NAND・DRAM・MLCC・製造装置など)の国別の推移",
+        "updated": t.get("updated"), "obs": f"{obs[:4]}年{int(obs[5:])}月分" if obs else None,
+        "note": "前回比は前年同月比", "rows": rows,
+    }
+
+
+def page_summaries():
+    out = []
+    for f in (_tankan_page, _kokko_page, _trade_page):
+        try:
+            p = f()
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            print(f"page summary {f.__name__}: {e}")
+            p = None
+        if p:
+            out.append(p)
+    return out
+
+
 def main():
     today = dt.date.today().isoformat()
     series = json.load(open(os.path.join(ROOT, "series.json"), encoding="utf-8"))["series"]
@@ -281,6 +431,7 @@ def main():
         "tankan_updated": tankan_updated,
         "kokko_latest": kokko_latest,
         "kokko_updated": kokko_updated,
+        "pages": page_summaries(),
         "disclaimer": analyze.DISCLAIMER,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
