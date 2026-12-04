@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T11:33+00:00",
+ "generated_at": "2026-12-04T20:45+09:00",
  "report_date": "2026-12-04",
  "days": [
   {
@@ -125,6 +125,17 @@
        }
       ]
      }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00500100",
+     "name": "農林水産物輸出入統計",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00500100",
+     "org": "農林水産省",
+     "status": "新着",
+     "info": "https://www.maff.go.jp/j/tokei/kouhyou/kokusai/index.html",
+     "stats": [],
+     "analysis": null
     },
     {
      "kind": "estat",
@@ -13876,10 +13887,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "国の財政（国庫）",
-   "updated": null,
-   "date": null,
-   "value": null,
-   "change": null,
+   "updated": "2026-12-04",
+   "date": "2026-10",
+   "value": "32,333",
+   "change": "-38.26%",
    "implication": "",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -13894,10 +13905,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国の財政（国庫）",
-   "updated": null,
-   "date": null,
-   "value": null,
-   "change": null,
+   "updated": "2026-12-04",
+   "date": "2026-10",
+   "value": "27,062",
+   "change": "-22,109億円",
    "implication": "",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -16118,14 +16129,14 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-04T17:47+09:00",
+  "checked_at": "2026-12-04T20:45+09:00",
   "counts": {
    "new": 0,
-   "unchanged": 131,
+   "unchanged": 133,
    "error": 0,
    "stale": 0
   },
-  "total": 131,
+  "total": 133,
   "problems": [],
   "other_errors": []
  },
@@ -16134,7 +16145,6 @@
  "tankan_updated": "2026-10-19",
  "kokko_latest": "2026-10",
  "kokko_updated": "2026-12-04",
- "disclaimer": "※資産クラスとの関係は過去に一般的に観察されてきた傾向の整理で、将来の値動きや個別銘柄の売買を示すものではありません。",
  "pages": [
   {
    "key": "tankan",
@@ -16431,5 +16441,6 @@
     }
    ]
   }
- ]
+ ],
+ "disclaimer": "※資産クラスとの関係は過去に一般的に観察されてきた傾向の整理で、将来の値動きや個別銘柄の売買を示すものではありません。"
 }

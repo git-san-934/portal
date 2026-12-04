@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-04T17:47+09:00",
+ "checked_at": "2026-12-04T20:45+09:00",
  "date": "2026-12-04",
  "counts": {
   "new": 0,
-  "unchanged": 131,
+  "unchanged": 133,
   "error": 0,
   "stale": 0
  },
@@ -149,6 +149,30 @@
    "state": "unchanged",
    "latest": "2026-11",
    "last_new": "2026-12-03",
+   "last_ok": "2026-12-04",
+   "fail_streak": 0,
+   "error": null
+  },
+  "PF01_PFRP580": {
+   "name": "政府預金（月末残高、国庫）",
+   "db": "PF01",
+   "code": "PFRP580",
+   "freq": "M",
+   "state": "unchanged",
+   "latest": "2026-10",
+   "last_new": "2026-12-04",
+   "last_ok": "2026-12-04",
+   "fail_streak": 0,
+   "error": null
+  },
+  "PF01_PFRP2T03_at_": {
+   "name": "財政資金対民間収支（受取超過＋）",
+   "db": "PF01",
+   "code": "PFRP2T03@",
+   "freq": "M",
+   "state": "unchanged",
+   "latest": "2026-10",
+   "last_new": "2026-12-04",
    "last_ok": "2026-12-04",
    "fail_streak": 0,
    "error": null
