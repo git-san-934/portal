@@ -215,10 +215,11 @@ def main():
     except (OSError, ValueError):
         pass
 
-    tankan_latest = None  # 短観の推移（tankan.html）の最新の調査回
+    tankan_latest = tankan_updated = None  # 短観の推移（tankan.html）の最新の調査回と、新しい回を取り込んだ日
     try:
         with open(os.path.join(ROOT, "data", "tankan.json"), encoding="utf-8") as f:
-            tankan_latest = json.load(f).get("latest")
+            t = json.load(f)
+        tankan_latest, tankan_updated = t.get("latest"), t.get("updated")
     except (OSError, ValueError):
         pass
 
@@ -277,6 +278,7 @@ def main():
         "fetch_status": fetch_status,
         "trade_updated": trade_updated,
         "tankan_latest": tankan_latest,
+        "tankan_updated": tankan_updated,
         "kokko_latest": kokko_latest,
         "kokko_updated": kokko_updated,
         "disclaimer": analyze.DISCLAIMER,
