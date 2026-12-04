@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-04T13:49+09:00",
+ "updated_at": "2026-12-04T19:47+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -718,6 +718,20 @@
    "items": [
     {
      "date": "2026-12-04",
+     "title": "自己株式の取得枠設定に関するお知らせ",
+     "url": "https://ssl4.eir-parts.net/doc/285A/tdnet/2926371/00.pdf",
+     "source": "official",
+     "first_seen": "2026-12-04T19:47+09:00"
+    },
+    {
+     "date": "2026-12-04",
+     "title": "当社普通株式を裏付けとする米国預託株式の米国内での新規公開に向けたForm F-1登録届出書ドラフトのコンフィデンシャル・サブミッションに関するお知らせ",
+     "url": "https://ssl4.eir-parts.net/doc/285A/tdnet/2926373/00.pdf",
+     "source": "official",
+     "first_seen": "2026-12-04T19:47+09:00"
+    },
+    {
+     "date": "2026-12-04",
      "title": "高精度な視覚認識と高い説明可能性を両立する「視野特化型視覚AIモデル技術」を開発",
      "url": "https://www.kioxia.com/ja-jp/about/news/2026/20261204-1.html",
      "source": "official",
@@ -955,6 +969,13 @@
     "https://www.nippon-chem.co.jp/news/feed/"
    ],
    "items": [
+    {
+     "date": "2026-12-04",
+     "title": "自己株式の取得状況に関するお知らせ",
+     "url": "https://www.nippon-chem.co.jp/news/14897",
+     "source": "official",
+     "first_seen": "2026-12-04T19:47+09:00"
+    },
     {
      "date": "2026-11-16",
      "title": "メールシステム障害 復旧のお知らせ",
