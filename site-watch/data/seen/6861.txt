@@ -1798,6 +1798,7 @@ https://www.keyence.co.jp/landing/req/general/haccp_2060_01.jsp
 https://www.keyence.co.jp/landing/req/general/inquiry_global.jsp
 https://www.keyence.co.jp/landing/req/general/lp_aifb_survey_18557901.jsp
 https://www.keyence.co.jp/landing/req/general/lp_appli-inquiry_01086395.jsp
+https://www.keyence.co.jp/landing/req/general/lp_movie-line_03213133.jsp
 https://www.keyence.co.jp/landing/req/general/lp_recruit-video_01070264.jsp
 https://www.keyence.co.jp/landing/req/general/lp_recruit-video_01072499.jsp
 https://www.keyence.co.jp/landing/req/general/lp_recruit-video_01075527.jsp

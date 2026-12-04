@@ -71,6 +71,7 @@ https://www.nippon-chem.co.jp/en/news/13381
 https://www.nippon-chem.co.jp/en/news/14180
 https://www.nippon-chem.co.jp/en/news/1428
 https://www.nippon-chem.co.jp/en/news/1433
+https://www.nippon-chem.co.jp/en/news/14899
 https://www.nippon-chem.co.jp/en/news/8705
 https://www.nippon-chem.co.jp/en/news/8710
 https://www.nippon-chem.co.jp/en/news/8716
@@ -560,6 +561,7 @@ https://www.nippon-chem.co.jp/news/14476
 https://www.nippon-chem.co.jp/news/14528
 https://www.nippon-chem.co.jp/news/14572
 https://www.nippon-chem.co.jp/news/14598
+https://www.nippon-chem.co.jp/news/14897
 https://www.nippon-chem.co.jp/news/2969
 https://www.nippon-chem.co.jp/news/2972
 https://www.nippon-chem.co.jp/news/2982
@@ -1403,6 +1405,7 @@ https://www.nippon-chem.co.jp/wp-content/uploads/Notice-Regarding-Sale-of-Cross-
 https://www.nippon-chem.co.jp/wp-content/uploads/Notice-Regarding-the-Purchase-Status-of-Treasury-Shares（20260904）.pdf
 https://www.nippon-chem.co.jp/wp-content/uploads/Notice-Regarding-the-Purchase-Status-of-Treasury-Shares（20261005）.pdf
 https://www.nippon-chem.co.jp/wp-content/uploads/Notice-Regarding-the-Purchase-Status-of-Treasury-Shares（20261106）.pdf
+https://www.nippon-chem.co.jp/wp-content/uploads/Notice-Regarding-the-Purchase-Status-of-Treasury-Shares（20261204）.pdf
 https://www.nippon-chem.co.jp/wp-content/uploads/PAP.pdf
 https://www.nippon-chem.co.jp/wp-content/uploads/SMERF.pdf
 https://www.nippon-chem.co.jp/wp-content/uploads/bisphosphine-series.pdf
@@ -1579,3 +1582,4 @@ https://www.nippon-chem.co.jp/wp-content/uploads/第168期定時株主総会決�
 https://www.nippon-chem.co.jp/wp-content/uploads/自己株式の取得状況に関するお知らせ（20260904）.pdf
 https://www.nippon-chem.co.jp/wp-content/uploads/自己株式の取得状況に関するお知らせ（20261005）.pdf
 https://www.nippon-chem.co.jp/wp-content/uploads/自己株式の取得状況に関するお知らせ（20261106）.pdf
+https://www.nippon-chem.co.jp/wp-content/uploads/自己株式の取得状況に関するお知らせ（20261204）.pdf
