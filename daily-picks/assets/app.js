@@ -19,6 +19,12 @@
     return p[0] + "年" + p[1] + "月" + p[2] + "日(" + WEEK[d.getDay()] + ")";
   }
 
+  // "2026-12-04T03:18:39+09:00" → "2026年12月4日(金) 03:18"(日本時間のまま表示)
+  function fmtDateTime(iso) {
+    var m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(iso || "");
+    return m ? fmtDate(m[1]) + " " + m[2] + ":" + m[3] : "";
+  }
+
   function yahooUrl(code) {
     return "https://finance.yahoo.co.jp/quote/" + encodeURIComponent(code) + ".T/chart?frm=mthly&trm=10y";
   }
@@ -222,7 +228,8 @@
           statusEl.textContent = "まだ記録がありません。";
           return;
         }
-        statusEl.textContent = "最新: " + fmtDate(days[0].date) + "(" + days.length + "日分)";
+        var upd = fmtDateTime(data.updated_at);
+        statusEl.textContent = "最新: " + fmtDate(days[0].date) + "(" + days.length + "日分)" + (upd ? "・更新 " + upd : "");
         days.forEach(function (d, i) { daysEl.appendChild(renderDay(d, i === 0)); });
       })
       .catch(function () {
