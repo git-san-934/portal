@@ -227,3 +227,19 @@ details.day:not([open]) > summary.day-title { margin-bottom: 0; }
 .hb-zero { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--text-sub); }
 .hb-val { font-size: 0.75rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-sub); }
 .analysis-link { font-size: 0.78rem; margin-left: 0.3rem; white-space: nowrap; }
+
+/* ---- 国庫の状況 (kokko.html) ---- */
+.kk-summary { padding-left: 1.1rem; font-size: 0.92rem; line-height: 1.7; }
+.kk-summary li + li { margin-top: 0.25rem; }
+.kk-zero { stroke: var(--text-sub); stroke-width: 1; }
+.kk-net { fill: var(--text); stroke: var(--card-bg); stroke-width: 1; }
+.legend i.kk-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--text); }
+.kk-hover { fill: var(--border); opacity: 0.6; }
+.kk-more { margin-top: 0.9rem; }
+.kk-more > summary { cursor: pointer; font-size: 0.88rem; color: var(--link); }
+.kk-table-wrap { overflow-x: auto; margin-top: 0.4rem; }
+.kk-table { font-size: 0.8rem; }
+.kk-table caption { text-align: left; margin-bottom: 0.3rem; font-size: 0.75rem; }
+.kk-table tr.kk-top td { font-weight: 600; }
+.kk-table td.kk-neg { color: var(--text-sub); }
+.range.kk-range { margin: 0.5rem 0 0.6rem; }

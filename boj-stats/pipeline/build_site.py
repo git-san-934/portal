@@ -59,6 +59,7 @@ CATEGORIES = [
     ("短期金利・為替", lambda s: s["db"] in ("FM01", "FM04", "FM08", "IR01")),
     ("国債利回り", lambda s: s["db"] == "MOF"),
     ("日銀の資金供給", lambda s: s["db"] in ("MD01", "MD06", "BS01", "ACM")),
+    ("国の財政（国庫）", lambda s: s["db"] == "PF01"),
     ("物価", lambda s: s["db"] in ("PR01", "PR02", "CPI") or s["code"].startswith(("CPI_", "KOURI_"))),
     ("お金の量・貸出", lambda s: s["db"] in ("MD02", "MD13", "IR04", "LA05")),
     ("景況感・家計の資産", lambda s: s["db"] in ("CO", "FF")),
@@ -221,6 +222,13 @@ def main():
     except (OSError, ValueError):
         pass
 
+    kokko_latest = None  # 国庫の状況（kokko.html）の最新月
+    try:
+        with open(os.path.join(ROOT, "data", "kokko.json"), encoding="utf-8") as f:
+            kokko_latest = json.load(f).get("latest")
+    except (OSError, ValueError):
+        pass
+
     # e-Stat の新着情報（fetch_estat_news.py が書く）。取り込み済みの統計は系列の値と当日の検知を添える。
     # ほかの統計は、日次チェック（Claude）が公表された表を読んで書いた分析（reports/estat_analysis.json、estat_save.py）を添える
     try:
@@ -268,6 +276,7 @@ def main():
         "fetch_status": fetch_status,
         "trade_updated": trade_updated,
         "tankan_latest": tankan_latest,
+        "kokko_latest": kokko_latest,
         "disclaimer": analyze.DISCLAIMER,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

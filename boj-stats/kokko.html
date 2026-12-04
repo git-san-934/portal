@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>国庫の状況 - 日銀統計の新着</title>
+  <meta name="description" content="国(政府)のお金の出入りと政府預金の残高を、財務省「国庫の状況報告書」と日本銀行の財政資金収支からグラフで表示" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <link rel="stylesheet" href="assets/style.css?v=20261204k" />
+</head>
+<body>
+  <div class="wrap">
+    <p class="back"><a href="./">← 日銀統計の新着</a></p>
+    <header>
+      <h1>国庫の状況 <span class="title-date" id="title-date"></span></h1>
+      <p class="intro">「国庫」は国のお財布です。国は税金や国債の発行でお金を受け取り、年金・医療、地方への交付金、公共事業などに支払います。そのお金はすべて日本銀行にある政府の口座(政府預金)を通ります。財務省の「国庫の状況報告書」(四半期ごと)と、日本銀行が毎月公表する同じ国庫の収支(1983年4月〜)から、その出入りをグラフにしました。新しい公表があると自動で取り込みます。</p>
+      <p class="updated" id="status">読み込み中...</p>
+    </header>
+
+    <section class="panel">
+      <h2 class="panel-title">最新月のようす <span class="code" id="sum-month"></span></h2>
+      <ul class="kk-summary" id="summary"></ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">民間とのお金のやりとり <span class="code">財政資金対民間収支(兆円)</span></h2>
+      <p class="note sub">国が民間(企業・家計・金融機関)から受け取った額と、支払った額の差です。<b>プラス(受取超過)</b>は民間から国へお金が移ったこと(税金の納付や国債の発行など)、<b>マイナス(支払超過)</b>は国から民間へお金が出たこと(年金・交付金の支払いや国債の償還など)を表します。受取超過の月は銀行が日銀に預けているお金(当座預金)が減り、世の中のお金がその分だけ国に吸い上げられます。</p>
+      <nav class="filters" id="flow-views" aria-label="月ごと・年度ごと"></nav>
+      <div class="legend" id="flow-legend"></div>
+      <div class="chart tchart" id="flow-chart"></div>
+      <p class="note sub" id="flow-note"></p>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">政府預金の残高 <span class="code">月末(兆円)</span></h2>
+      <p class="note sub">国が日本銀行に預けているお金の月末残高。国のお財布の「手元資金」です。税金が多く入る月や国債を多く発行した月に増え、年金や交付金の支払いが多い月に減ります。</p>
+      <nav class="filters range kk-range" id="dep-range" aria-label="表示する期間"></nav>
+      <div class="chart tchart" id="dep-chart"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">税収と主な支出 <span class="code">直近12か月の合計(兆円)</span></h2>
+      <p class="note sub">一般会計の主な受け取り(税金)と支払いを、その月までの12か月の合計で並べます(季節の波をならすため)。地方への交付金は地方交付税交付金など、社会保障は年金・医療・介護などへの国の負担です。</p>
+      <nav class="filters range kk-range" id="gen-range" aria-label="表示する期間"></nav>
+      <div class="legend" id="gen-legend"></div>
+      <div class="chart tchart" id="gen-chart"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">国債の発行と償還 <span class="code">直近12か月の合計(兆円)</span></h2>
+      <p class="note sub">国が国債(期間1年超)を発行して民間から受け取った額と、満期で返した(償還した)額。その差が、国債を通じて民間から借りたお金の純増です。期間1年以内の国庫短期証券(1999年4月〜)の純増減も並べます。</p>
+      <nav class="filters range kk-range" id="jgb-range" aria-label="表示する期間"></nav>
+      <div class="legend" id="jgb-legend"></div>
+      <div class="chart tchart" id="jgb-chart"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">国庫の状況報告書から <span class="code" id="rep-span"></span></h2>
+      <p class="note sub">財務省が財政法第46条にもとづき四半期ごとに国会と国民に報告する「国庫の状況報告書」の別表から、月ごとの値を並べます(令和5年度第1・四半期=2023年4月〜)。</p>
+      <h3 class="chart-head">政府短期証券の残高 <span class="code">月末(兆円)</span></h3>
+      <p class="note sub">国が1年以内の短い期間で借りているお金。大半は為替介入の資金に使う外国為替資金証券で、円買い介入でドルを売ると、受け取った円で返すので減ります。</p>
+      <div class="legend" id="fb-legend"></div>
+      <div class="chart tchart" id="fb-chart"></div>
+      <h3 class="chart-head">政府預金の内訳 <span class="code">月末(兆円)</span></h3>
+      <div class="legend" id="dep2-legend"></div>
+      <div class="chart tchart" id="dep2-chart"></div>
+      <details class="kk-more">
+        <summary>財政資金対民間収支実績表(別表1)の最新四半期を表で見る</summary>
+        <div class="kk-table-wrap"><table class="vals kk-table" id="t1-table"></table></div>
+      </details>
+    </section>
+
+    <footer>
+      <p>出典: <a href="https://www.mof.go.jp/policy/exchequer/reference/exchequer_report/index.htm" target="_blank" rel="noopener">財務省 国庫の状況報告書</a>(各四半期の別表 Excel、令和5年度第1・四半期〜)、<a href="https://www.stat-search.boj.or.jp/" target="_blank" rel="noopener">日本銀行 時系列統計データ検索サイト</a>の「財政資金収支」(月次、1983年4月〜。報告書より早く翌月中旬に公表)。「民間とのお金のやりとり」「政府預金の残高」「税収と主な支出」「国債の発行と償還」は日銀の月次の値で、報告書の値とは端数処理などで数億円ずれることがあります。</p>
+      <p>※「一般財政」は国債・国庫短期証券と外国為替資金を除いた国の受け払い(税金・社会保障・交付金・公共事業・年金などの特別会計を含む)。「外国為替資金」は為替介入などの資金で、円買い介入(ドル売り)をすると民間から円を受け取るため受取超過になります。「国債・短期証券」は国債(1年超)・借入金・国庫短期証券の発行と償還の差です。</p>
+    </footer>
+  </div>
+  <script src="assets/linechart.js?v=20261124d"></script>
+  <script src="assets/kokko.js?v=20261204k"></script>
+</body>
+</html>
