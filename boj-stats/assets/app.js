@@ -383,7 +383,11 @@
           d.kokko_latest && `${+d.kokko_latest.slice(0, 4)}年${+d.kokko_latest.slice(5)}月分まで`,
           d.kokko_updated && `${fmtDay(d.kokko_updated)} 更新`,
         ].filter(Boolean).join("・")})`;
-      if (d.tankan_latest) $("tankan-latest").textContent = ` (${+d.tankan_latest.slice(0, 4)}年${+d.tankan_latest.slice(5)}月調査まで)`;
+      if (d.tankan_latest || d.tankan_updated)
+        $("tankan-latest").textContent = ` (${[
+          d.tankan_latest && `${+d.tankan_latest.slice(0, 4)}年${+d.tankan_latest.slice(5)}月調査まで`,
+          d.tankan_updated && `${fmtDay(d.tankan_updated)} 更新`,
+        ].filter(Boolean).join("・")})`;
       $("disclaimer").textContent = d.disclaimer;
       renderFeed();
       renderTables();
