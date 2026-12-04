@@ -117,6 +117,26 @@
    "since": "199501"
   },
   {
+   "db": "PF01",
+   "code": "PFRP580",
+   "name": "政府預金（月末残高、国庫）",
+   "freq": "M",
+   "unit": "億円",
+   "kind": "level",
+   "verified": true,
+   "since": "198304"
+  },
+  {
+   "db": "PF01",
+   "code": "PFRP2T03@",
+   "name": "財政資金対民間収支（受取超過＋）",
+   "freq": "M",
+   "unit": "億円",
+   "kind": "flow",
+   "verified": true,
+   "since": "198304"
+  },
+  {
    "db": "MOF",
    "code": "JGB2Y",
    "name": "国債利回り 2年",

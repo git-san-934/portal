@@ -15,6 +15,7 @@
 | estat_tables.py / estat_pending.py / estat_save.py | e-Stat の新着のうち数値を自動で出せない統計を、平日朝の日次チェック（Claude）が公表された表を読んで分析する仕組み。手順は ESTAT_ANALYSIS.md。分析は reports/estat_analysis.json に入り、build_site.py が新着に添える。グラフ（charts）と「この統計とは」（about）は分析ページ estat.html（assets/estat.js）が出す |
 | fetch_acmai.py | 日銀「営業毎旬報告」（日銀の貸借対照表、毎月10日・20日・月末現在）の公表ページの表を data/BOJ_ACMAI.csv（全項目の縦持ち、億円）に蓄積し、主要項目を ACM_<CODE>.csv にする（2016年1月〜）。CSV に無い回の HTML だけ読む。series.json の freq "J" は旬次 |
 | fetch_tankan.py | 日銀「短観（概要）」の各回の zip（Excel）から業況判断DI・需給/在庫/価格・設備・雇用人員・資金繰り/貸出態度/借入金利水準・企業の物価見通しを data/tankan.json に蓄積（2021年3月調査〜）。毎回は今の5年分の一覧ページだけを見て、新しい回の zip があるときだけ取る。ページは tankan.html |
+| fetch_kokko.py | 国庫の状況を data/kokko.json に蓄積。財務省「国庫の状況報告書」（四半期、https://www.mof.go.jp/policy/exchequer/reference/exchequer_report/data.htm の別表 Excel、令和5年度第1・四半期〜）は一覧を見て未取り込みの期だけ取り、別表1（財政資金対民間収支）・別表5（政府預金）・参考（政府短期証券）を読む。日銀API の財政資金収支（DB "PF01"、月次、1983年4月〜）は毎回直近2年を取り直す。ページは kokko.html。政府預金(PFRP580)と対民間収支尻(PFRP2T03@)は series.json にも入れて新着・検知の対象 |
 | run_daily.sh | 取得→取り込み状況の記録→分析をまとめて実行（日次ルーチン用） |
 | raw/ | APIの生レスポンス（日付ごと） |
 
