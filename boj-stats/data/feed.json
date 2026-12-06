@@ -1,7 +1,74 @@
 {
- "generated_at": "2026-12-05T03:16+09:00",
- "report_date": "2026-12-05",
+ "generated_at": "2026-12-07T06:59+09:00",
+ "report_date": "2026-12-07",
  "days": [
+  {
+   "date": "2026-12-07",
+   "items": [
+    {
+     "kind": "estat",
+     "id": "estat:00500100",
+     "name": "農林水産物輸出入統計",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00500100",
+     "org": "農林水産省",
+     "status": "新着",
+     "info": "https://www.maff.go.jp/j/tokei/kouhyou/kokusai/index.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-04",
+      "toukei": "00500100",
+      "name": "農林水産物輸出入統計（2025年 概況）",
+      "org": "農林水産省",
+      "period": "2025年（令和7年）",
+      "headline": "2025年の農林水産物の輸出額は約1兆5,972億円で、前年比13.3%増えました。",
+      "points": [
+       "輸出の内訳は農産物11,007億円（前年比12.1%増）、林産物735億円（同10.1%増）、水産物4,231億円（同17.2%増）です。",
+       "輸入額は約13兆8,214億円（前年比3.0%増）でした。",
+       "農林水産物の貿易収支は約12兆2,242億円の輸入超過で、前年（12兆39億円）から1.8%拡大しました。"
+      ],
+      "tables": [
+       {
+        "title": "農林水産物輸出入概況（令和7年分）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040456264&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-07",
+      "about": "財務省の貿易統計をもとに、農林水産物の輸出入額を品目別・国別にまとめる統計です。今回は2025年の年間の概況です。",
+      "charts": [
+       {
+        "title": "農林水産物の輸出額（内訳）",
+        "type": "bar",
+        "unit": "億円",
+        "labels": [
+         "農産物",
+         "林産物",
+         "水産物"
+        ],
+        "series": [
+         {
+          "name": "2024年",
+          "values": [
+           9816,
+           667,
+           3609
+          ]
+         },
+         {
+          "name": "2025年",
+          "values": [
+           11007,
+           735,
+           4231
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "published": "2026-12-04"
+    }
+   ]
+  },
   {
    "date": "2026-12-04",
    "items": [
@@ -135,7 +202,57 @@
      "status": "新着",
      "info": "https://www.maff.go.jp/j/tokei/kouhyou/kokusai/index.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-04",
+      "toukei": "00500100",
+      "name": "農林水産物輸出入統計（2025年 概況）",
+      "org": "農林水産省",
+      "period": "2025年（令和7年）",
+      "headline": "2025年の農林水産物の輸出額は約1兆5,972億円で、前年比13.3%増えました。",
+      "points": [
+       "輸出の内訳は農産物11,007億円（前年比12.1%増）、林産物735億円（同10.1%増）、水産物4,231億円（同17.2%増）です。",
+       "輸入額は約13兆8,214億円（前年比3.0%増）でした。",
+       "農林水産物の貿易収支は約12兆2,242億円の輸入超過で、前年（12兆39億円）から1.8%拡大しました。"
+      ],
+      "tables": [
+       {
+        "title": "農林水産物輸出入概況（令和7年分）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040456264&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-07",
+      "about": "財務省の貿易統計をもとに、農林水産物の輸出入額を品目別・国別にまとめる統計です。今回は2025年の年間の概況です。",
+      "charts": [
+       {
+        "title": "農林水産物の輸出額（内訳）",
+        "type": "bar",
+        "unit": "億円",
+        "labels": [
+         "農産物",
+         "林産物",
+         "水産物"
+        ],
+        "series": [
+         {
+          "name": "2024年",
+          "values": [
+           9816,
+           667,
+           3609
+          ]
+         },
+         {
+          "name": "2025年",
+          "values": [
+           11007,
+           735,
+           4231
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "kind": "estat",
@@ -13614,39 +13731,6 @@
      "time": "08:50"
     }
    ]
-  },
-  {
-   "date": "2026-09-07",
-   "items": [
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/about/bcp/fso/fso260907a.pdf",
-     "name": "令和8年台風第24号及び前線による大雨に伴う災害等に対する金融上の措置について（鹿児島県）",
-     "url": "https://www.boj.or.jp/about/bcp/fso/fso260907a.pdf",
-     "time": "11:00"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/statistics/boj/other/mbt/mbt2608.pdf",
-     "name": "マネタリーベースと日本銀行の取引（8月）",
-     "url": "https://www.boj.or.jp/statistics/boj/other/mbt/mbt2608.pdf",
-     "time": "08:50"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/statistics/boj/other/tseifu/release/2026/seifu2608.pdf",
-     "name": "日本銀行の対政府取引（8月）",
-     "url": "https://www.boj.or.jp/statistics/boj/other/tseifu/release/2026/seifu2608.pdf",
-     "time": "08:50"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2608.xlsx",
-     "name": "オペレーション（8月）",
-     "url": "https://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2608.xlsx",
-     "time": "08:50"
-    }
-   ]
   }
  ],
  "categories": [
@@ -16129,7 +16213,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-05T03:16+09:00",
+  "checked_at": "2026-12-07T06:59+09:00",
   "counts": {
    "new": 0,
    "unchanged": 133,
