@@ -1,7 +1,90 @@
 {
- "generated_at": "2026-12-07T18:49+09:00",
- "report_date": "2026-12-07",
+ "generated_at": "2026-12-08T06:59+09:00",
+ "report_date": "2026-12-08",
  "days": [
+  {
+   "date": "2026-12-08",
+   "items": [
+    {
+     "kind": "estat",
+     "id": "estat:00600330",
+     "name": "自動車輸送統計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00600330",
+     "org": "国土交通省",
+     "status": "新着",
+     "info": "https://www.mlit.go.jp/k-toukei/jidousya/jidousya.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-07",
+      "toukei": "00600330",
+      "name": "自動車輸送統計調査",
+      "org": "国土交通省",
+      "period": "2026年5月",
+      "headline": "5月のトラックの輸送トン数は合計302,136千トンで、前年同月比106.8%でした。",
+      "points": [
+       "営業用は202,767千トン（前年同月比103.6%）、自家用は99,369千トン（同114.1%）でした。",
+       "輸送トンキロは合計18,169百万トンキロで、前年同月比103.3%です。",
+       "2025年の年間輸送トン数は3,626,413千トン（前年比97.4%）で、減少傾向が続いていました。一般に、貨物輸送量は生産や消費の動きを映す指標とされます。"
+      ],
+      "tables": [
+       {
+        "title": "総括表2-1 輸送トン数の推移",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545199&fileKind=0"
+       },
+       {
+        "title": "総括表2-2 輸送トンキロの推移",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545200&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-08",
+      "about": "トラックやバス、タクシーによる貨物・旅客の輸送量を毎月まとめる統計です。",
+      "charts": [
+       {
+        "title": "輸送トン数（合計）",
+        "type": "line",
+        "unit": "千トン",
+        "labels": [
+         "2025年5月",
+         "6月",
+         "7月",
+         "8月",
+         "9月",
+         "10月",
+         "11月",
+         "12月",
+         "2026年1月",
+         "2月",
+         "3月",
+         "4月",
+         "5月"
+        ],
+        "series": [
+         {
+          "name": "輸送トン数",
+          "values": [
+           282930,
+           307733,
+           315444,
+           280671,
+           302608,
+           309790,
+           313990,
+           307335,
+           302490,
+           294056,
+           304526,
+           303961,
+           302136
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "published": "2026-12-07"
+    }
+   ]
+  },
   {
    "date": "2026-12-07",
    "items": [
@@ -56,7 +139,73 @@
      "status": "新着",
      "info": "https://www.mlit.go.jp/k-toukei/jidousya/jidousya.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-07",
+      "toukei": "00600330",
+      "name": "自動車輸送統計調査",
+      "org": "国土交通省",
+      "period": "2026年5月",
+      "headline": "5月のトラックの輸送トン数は合計302,136千トンで、前年同月比106.8%でした。",
+      "points": [
+       "営業用は202,767千トン（前年同月比103.6%）、自家用は99,369千トン（同114.1%）でした。",
+       "輸送トンキロは合計18,169百万トンキロで、前年同月比103.3%です。",
+       "2025年の年間輸送トン数は3,626,413千トン（前年比97.4%）で、減少傾向が続いていました。一般に、貨物輸送量は生産や消費の動きを映す指標とされます。"
+      ],
+      "tables": [
+       {
+        "title": "総括表2-1 輸送トン数の推移",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545199&fileKind=0"
+       },
+       {
+        "title": "総括表2-2 輸送トンキロの推移",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545200&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-08",
+      "about": "トラックやバス、タクシーによる貨物・旅客の輸送量を毎月まとめる統計です。",
+      "charts": [
+       {
+        "title": "輸送トン数（合計）",
+        "type": "line",
+        "unit": "千トン",
+        "labels": [
+         "2025年5月",
+         "6月",
+         "7月",
+         "8月",
+         "9月",
+         "10月",
+         "11月",
+         "12月",
+         "2026年1月",
+         "2月",
+         "3月",
+         "4月",
+         "5月"
+        ],
+        "series": [
+         {
+          "name": "輸送トン数",
+          "values": [
+           282930,
+           307733,
+           315444,
+           280671,
+           302608,
+           309790,
+           313990,
+           307335,
+           302490,
+           294056,
+           304526,
+           303961,
+           302136
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "kind": "estat",
@@ -13917,18 +14066,6 @@
      "time": "08:50"
     }
    ]
-  },
-  {
-   "date": "2026-09-08",
-   "items": [
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/statistics/dl/depo/kashi/kasi2608.pdf",
-     "name": "貸出・預金動向（8月）",
-     "url": "https://www.boj.or.jp/statistics/dl/depo/kashi/kasi2608.pdf",
-     "time": "08:50"
-    }
-   ]
   }
  ],
  "categories": [
@@ -16411,7 +16548,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-07T18:49+09:00",
+  "checked_at": "2026-12-08T06:59+09:00",
   "counts": {
    "new": 0,
    "unchanged": 133,
