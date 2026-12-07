@@ -1,10 +1,31 @@
 {
- "generated_at": "2026-12-07T13:41+09:00",
+ "generated_at": "2026-12-07T17:46+09:00",
  "report_date": "2026-12-07",
  "days": [
   {
    "date": "2026-12-07",
    "items": [
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/finsys/intlact_fs/kisei/kis261207a.htm",
+     "name": "バーゼル銀行監督委員会による市中協議文書「技術的改訂―各種の技術的改訂」の公表について",
+     "url": "https://www.boj.or.jp/finsys/intlact_fs/kisei/kis261207a.htm",
+     "time": "17:00"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/market/short/call/call.xlsx",
+     "name": "コール市場残高（11月）",
+     "url": "https://www.boj.or.jp/statistics/market/short/call/call.xlsx",
+     "time": "15:00"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/research/research_data/cai/index.htm",
+     "name": "消費活動指数",
+     "url": "https://www.boj.or.jp/research/research_data/cai/index.htm",
+     "time": "14:00"
+    },
     {
      "kind": "news",
      "id": "https://www.boj.or.jp/statistics/boj/other/mbt/mbt2611.pdf",
@@ -25,6 +46,79 @@
      "name": "オペレーション（11月）",
      "url": "https://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2611.xlsx",
      "time": "08:50"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00500219",
+     "name": "木材流通統計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00500219",
+     "org": "農林水産省",
+     "status": "新着",
+     "info": "https://www.maff.go.jp/j/tokei/kouhyou/mokuryu/index.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-07",
+      "toukei": "00500219",
+      "name": "木材流通統計調査（木材価格）",
+      "org": "農林水産省",
+      "period": "2026年11月（速報）",
+      "headline": "11月のすぎ中丸太（径14〜22cm）の全国平均価格は1m³あたり16,300円で、前月から100円上がりました。",
+      "points": [
+       "ひのき中丸太は22,900円/m³で前月と同じでしたが、前年同月比では89.1%と下回っています。",
+       "まつ中丸太は16,000円/m³で、前月比104.6%、前年同月比110.3%でした。",
+       "一般に、木材価格の動きは住宅着工や建築コストと関係が深いとされます。"
+      ],
+      "tables": [
+       {
+        "title": "木材価格（令和8年11月）統計表（速報）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040386454&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-07",
+      "about": "丸太（素材）や木材チップ、製材品・合板などの価格を毎月調べる統計です。今回は速報値です。",
+      "charts": [
+       {
+        "title": "すぎ中丸太（径14〜22cm）の全国平均価格",
+        "type": "line",
+        "unit": "円/m³",
+        "labels": [
+         "2025年11月",
+         "12月",
+         "2026年1月",
+         "2月",
+         "3月",
+         "4月",
+         "5月",
+         "6月",
+         "7月",
+         "8月",
+         "9月",
+         "10月",
+         "11月"
+        ],
+        "series": [
+         {
+          "name": "すぎ中丸太",
+          "values": [
+           15800,
+           15900,
+           15900,
+           15900,
+           15900,
+           15900,
+           15900,
+           16000,
+           16100,
+           16200,
+           16200,
+           16200,
+           16300
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "kind": "estat",
@@ -55,6 +149,48 @@
       "analyzed_on": "2026-12-07",
       "about": "政府と日銀が持つ外貨準備（外貨建て証券・預金、IMFリザーブポジション、SDR、金など）の残高を毎月公表する統計です。"
      }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00100406",
+     "name": "景気動向指数",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00100406",
+     "org": "内閣府",
+     "status": "新着",
+     "info": "https://www.esri.cao.go.jp/jp/stat/di/menu_di.html",
+     "stats": [
+      {
+       "id": "ESTAT_CI_LEADING",
+       "name": "景気動向指数 CI 先行指数",
+       "obs": "2026-09",
+       "value": "116.5",
+       "unit": "（2020年=100）",
+       "change": "-1.27%",
+       "fresh": false,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_CI_COINCIDENT",
+       "name": "景気動向指数 CI 一致指数",
+       "obs": "2026-09",
+       "value": "119.5",
+       "unit": "（2020年=100）",
+       "change": "+0.59%",
+       "fresh": false,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_CI_LAGGING",
+       "name": "景気動向指数 CI 遅行指数",
+       "obs": "2026-09",
+       "value": "113.9",
+       "unit": "（2020年=100）",
+       "change": "+1.52%",
+       "fresh": false,
+       "signals": []
+      }
+     ],
+     "analysis": null
     },
     {
      "kind": "estat",
@@ -16264,7 +16400,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-07T13:41+09:00",
+  "checked_at": "2026-12-07T17:46+09:00",
   "counts": {
    "new": 0,
    "unchanged": 133,
