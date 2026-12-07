@@ -1,10 +1,61 @@
 {
- "generated_at": "2026-12-07T06:59+09:00",
+ "generated_at": "2026-12-07T09:00+09:00",
  "report_date": "2026-12-07",
  "days": [
   {
    "date": "2026-12-07",
    "items": [
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/boj/other/mbt/mbt2611.pdf",
+     "name": "マネタリーベースと日本銀行の取引（11月）",
+     "url": "https://www.boj.or.jp/statistics/boj/other/mbt/mbt2611.pdf",
+     "time": "08:50"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/boj/other/tseifu/release/2026/seifu2611.pdf",
+     "name": "日本銀行の対政府取引（11月）",
+     "url": "https://www.boj.or.jp/statistics/boj/other/tseifu/release/2026/seifu2611.pdf",
+     "time": "08:50"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2611.xlsx",
+     "name": "オペレーション（11月）",
+     "url": "https://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2611.xlsx",
+     "time": "08:50"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00350500",
+     "name": "外貨準備等の状況",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350500",
+     "org": "財務省",
+     "status": "更新",
+     "info": "https://www.mof.go.jp/policy/international_policy/reference/official_reserve_assets/index.htm",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-07",
+      "toukei": "00350500",
+      "name": "外貨準備等の状況",
+      "org": "財務省",
+      "period": "2026年11月末",
+      "headline": "財務省の外貨準備等の状況（時系列表）が11月末分で更新されました。表が長く最新月の値は読み取れていないため、数値は表で確かめてください。",
+      "points": [
+       "時系列表は平成12年（2000年）4月からの月次データで、単位は百万ドルです。",
+       "一般に、外貨準備の増減は為替介入の有無や、保有する外貨建て資産の評価額（金利・為替の変動）に左右されます。"
+      ],
+      "tables": [
+       {
+        "title": "外貨準備等の状況 時系列",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040443371&fileKind=1"
+       }
+      ],
+      "analyzed_on": "2026-12-07",
+      "about": "政府と日銀が持つ外貨準備（外貨建て証券・預金、IMFリザーブポジション、SDR、金など）の残高を毎月公表する統計です。"
+     }
+    },
     {
      "kind": "estat",
      "id": "estat:00500100",
@@ -13755,8 +13806,8 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-12-04",
-   "date": "2026-12-02",
+   "updated": "2026-12-07",
+   "date": "2026-12-03",
    "value": "1.227",
    "change": "+0.000%pt",
    "implication": "短期金利の上昇は利上げ・引締め方向のシグナル。一般に債券（特に短中期）価格には下押し、円には上昇（円高）圧力、銀行株には利ざや改善期待でプラス、REIT・不動産や高PERのグロース株には逆風とされる。",
@@ -13773,10 +13824,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-04",
-   "date": "2026-12-02",
-   "value": "35,704",
-   "change": "+3.88%",
+   "updated": "2026-12-07",
+   "date": "2026-12-03",
+   "value": "35,304",
+   "change": "-1.12%",
    "implication": "出来高の増加は短期金融市場の取引活発化（金利がつく環境への移行、市場機能の回復）を示すことが多い。直接の価格シグナルではなく、金利変化の裏付けとして見る。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -13791,10 +13842,10 @@
    "unit": "円/ドル",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-04",
-   "date": "2026-12-02",
-   "value": "160.85",
-   "change": "+0.68%",
+   "updated": "2026-12-07",
+   "date": "2026-12-03",
+   "value": "160.84",
+   "change": "-0.01%",
    "implication": "ドル円の上昇（円安）は一般に輸出関連株や外貨建て資産の円換算額にプラス、輸入物価経由で物価上昇圧力となり、日銀の引締め観測を強めることがある。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -13809,10 +13860,10 @@
    "unit": "ドル/ユーロ",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-04",
-   "date": "2026-12-02",
-   "value": "1.0858",
-   "change": "-0.23%",
+   "updated": "2026-12-07",
+   "date": "2026-12-03",
+   "value": "1.0844",
+   "change": "-0.13%",
    "implication": "ユーロドルの上昇はドル全面安を示す。ドル円と合わせて見ると、円安/円高がドル要因か円要因かの切り分けに使える。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -13827,8 +13878,8 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-12-04",
-   "date": "2026-12-02",
+   "updated": "2026-12-07",
+   "date": "2026-12-03",
    "value": "1.5",
    "change": "+0.000%pt",
    "implication": "基準貸付利率は政策金利の変更に連動しやすい。上昇なら利上げ局面入り/継続を示し、影響はコールレート上昇時と同方向でより強い。",
@@ -16213,10 +16264,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-07T06:59+09:00",
+  "checked_at": "2026-12-07T09:00+09:00",
   "counts": {
-   "new": 0,
-   "unchanged": 133,
+   "new": 5,
+   "unchanged": 128,
    "error": 0,
    "stale": 0
   },
