@@ -22714,6 +22714,7 @@ https://www.keyence.co.jp/products/vision/blog/foreign-matter-contamination-insp
 https://www.keyence.co.jp/products/vision/blog/glossy-transparent-workpiece-inspection-method.jsp
 https://www.keyence.co.jp/products/vision/blog/high-speed-line-vision-inspection-selection.jsp
 https://www.keyence.co.jp/products/vision/blog/human-error-prevention-vision-sensor.jsp
+https://www.keyence.co.jp/products/vision/blog/line-scan-camera-vs-area-camera.jsp
 https://www.keyence.co.jp/products/vision/blog/machine-vision-series-lineup-comparison.jsp
 https://www.keyence.co.jp/products/vision/blog/metal-parts-presence-count-inspection.jsp
 https://www.keyence.co.jp/products/vision/blog/multispectral-imaging-inspection-capability.jsp
@@ -22729,6 +22730,7 @@ https://www.keyence.co.jp/products/vision/blog/vision-sensor-applications-select
 https://www.keyence.co.jp/products/vision/blog/vision-sensor-minor-stoppage-countermeasure.jsp
 https://www.keyence.co.jp/products/vision/blog/vision-sensor-vs-vision-system-usage.jsp
 https://www.keyence.co.jp/products/vision/blog/vision-system-configuration-and-components.jsp
+https://www.keyence.co.jp/products/vision/blog/vision-system-plc-integration-methods.jsp
 https://www.keyence.co.jp/products/vision/blog/visual-inspection-automation-roi-evaluation.jsp
 https://www.keyence.co.jp/products/vision/blog/visual-inspection-system-selection-guide.jsp
 https://www.keyence.co.jp/products/vision/blog/visual-inspection-traceability-image-storage.jsp
