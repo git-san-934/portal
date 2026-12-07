@@ -204,6 +204,7 @@ https://www.cerebras.ai/press-release/march-14-2022-nference-accelerates-self-su
 https://www.cerebras.ai/press-release/meta-collaborates-with-cerebras-to-drive-fast-inference-for-developers-in-new-llama-api
 https://www.cerebras.ai/press-release/ncsa-deploys-cerebras-cs-2-in-new-holl-i-supercomputer-for-large-scale-artificial-intelligence
 https://www.cerebras.ai/press-release/sandia-deploys-cutting-edge-cerebras-cs-3-testbed-for-ai-workloads
+https://www.cerebras.ai/press-release/scala-data-centers-to-host-cerebras-first-ai-inference-deployment-in-brazil
 https://www.cerebras.ai/press-release/totalenergies-research-technology-usa-selects-cerebras-systems-cs-2-to-accelerate-multi-energy-research
 https://www.cerebras.ai/pricing
 https://www.cerebras.ai/privacy-policy
