@@ -867,6 +867,7 @@ https://www.fuji.co.jp/en/news/assets/pdf/fuji_SMTPlacementOfLargeHeavyComponent
 https://www.fuji.co.jp/en/news/assets/pdf/fuji_placement_of_tomahawk6_E.pdf
 https://www.fuji.co.jp/en/news/integrated_report_2024_has_been_posted.html
 https://www.fuji.co.jp/en/news/notice_of_second_quarter_2027_financial_results_disclosure.html
+https://www.fuji.co.jp/en/news/notice_of_third_quarter_2027_financial_results_disclosure.html
 https://www.fuji.co.jp/en/news/notice_regarding_the_disposal_of_treasury_shares_for_transfer-restricted_stock_compensation_2.html
 https://www.fuji.co.jp/en/news/pdf/fuji_SMTPlacementOfLargeHeavyComponents_E.pdf
 https://www.fuji.co.jp/en/news/smt-site.html
@@ -1274,6 +1275,7 @@ https://www.fuji.co.jp/news/20261112.html
 https://www.fuji.co.jp/news/202731.html
 https://www.fuji.co.jp/news/360.html
 https://www.fuji.co.jp/news/_202731.html
+https://www.fuji.co.jp/news/_202733.html
 https://www.fuji.co.jp/news/_ir_2026.html
 https://www.fuji.co.jp/news/assets/pdf/202505_R-PLUS_press_expo.pdf
 https://www.fuji.co.jp/news/assets/pdf/20260210_FinancialresultbriefingJ.pdf

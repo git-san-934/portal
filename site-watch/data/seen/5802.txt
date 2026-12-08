@@ -1100,6 +1100,7 @@ https://sumitomoelectric.com/jp/id/dna/v24
 https://sumitomoelectric.com/jp/id/dna/v25
 https://sumitomoelectric.com/jp/id/dna/v27
 https://sumitomoelectric.com/jp/id/dna/v28
+https://sumitomoelectric.com/jp/id/dna/v29
 https://sumitomoelectric.com/jp/id/project/sp2307
 https://sumitomoelectric.com/jp/id/project/sp2307/csr
 https://sumitomoelectric.com/jp/id/project/sp2307/manager
@@ -1136,6 +1137,7 @@ https://sumitomoelectric.com/jp/id/project/v28/04
 https://sumitomoelectric.com/jp/id/project/v28/05
 https://sumitomoelectric.com/jp/id/project/v28/06
 https://sumitomoelectric.com/jp/id/project/v28/07
+https://sumitomoelectric.com/jp/id/project/v29/01
 https://sumitomoelectric.com/jp/id/styles/sp2203
 https://sumitomoelectric.com/jp/id/styles/sp2206
 https://sumitomoelectric.com/jp/id/styles/sp2207
@@ -1177,6 +1179,8 @@ https://sumitomoelectric.com/jp/id/styles/v24
 https://sumitomoelectric.com/jp/id/styles/v25/fivewaywin
 https://sumitomoelectric.com/jp/id/styles/v27/rfb
 https://sumitomoelectric.com/jp/id/styles/v28
+https://sumitomoelectric.com/jp/id/styles/v29
+https://sumitomoelectric.com/jp/id/styles/v29/28m
 https://sumitomoelectric.com/jp/id/topics/2017/07/001
 https://sumitomoelectric.com/jp/id/topics/2017/07/002
 https://sumitomoelectric.com/jp/id/topics/2017/07/003
@@ -1223,6 +1227,7 @@ https://sumitomoelectric.com/jp/id/topics/2025/06/002
 https://sumitomoelectric.com/jp/id/topics/2025/06/003
 https://sumitomoelectric.com/jp/id/topics/2025/06/004
 https://sumitomoelectric.com/jp/id/topics/2025/06/005
+https://sumitomoelectric.com/jp/id/topics/2026/11/001
 https://sumitomoelectric.com/jp/id/topics/sp2501
 https://sumitomoelectric.com/jp/important-news
 https://sumitomoelectric.com/jp/industrial-materials
