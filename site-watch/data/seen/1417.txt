@@ -1322,6 +1322,7 @@ https://www.mirait-one.com/solution/index_4.html
 https://www.mirait-one.com/solution/index_5.html
 https://www.mirait-one.com/solution/industry/
 https://www.mirait-one.com/solution/industry/agriculture-forestry/
+https://www.mirait-one.com/solution/industry/agriculture-forestry/index_2.html
 https://www.mirait-one.com/solution/industry/communication/
 https://www.mirait-one.com/solution/industry/communication/index_2.html
 https://www.mirait-one.com/solution/industry/communication/index_3.html
@@ -1445,12 +1446,14 @@ https://www.mirait-one.com/solution/sl157-ev-mobile-robot.html
 https://www.mirait-one.com/solution/sl159-shatterproof-sheets.html
 https://www.mirait-one.com/solution/sl160-branch-line-angle-meter.html
 https://www.mirait-one.com/solution/sl161-surveying.html
+https://www.mirait-one.com/solution/sl162-containerized-dc-matching-for-users-test.html
 https://www.mirait-one.com/solution/sl162-containerized-dc-matching-for-users.html
 https://www.mirait-one.com/solution/sl163-conrepo-education.html
 https://www.mirait-one.com/solution/sl164-Industrial-water-meter-iot.html
 https://www.mirait-one.com/solution/sl165-hotel-fttr.html
 https://www.mirait-one.com/solution/sl166-safie-camera.html
 https://www.mirait-one.com/solution/sl167-breathalyzer-for-mycar-commute.html
+https://www.mirait-one.com/solution/sl168-breathalyzer-for-business-driver-test.html
 https://www.mirait-one.com/solution/sl168-breathalyzer-for-business-driver.html
 https://www.mirait-one.com/solution/sl169-serviplus.html
 https://www.mirait-one.com/solution/sl170-kachakapro.html
@@ -1472,6 +1475,7 @@ https://www.mirait-one.com/solution/sl189-smartmat.html
 https://www.mirait-one.com/solution/sl190-magic-connect.html
 https://www.mirait-one.com/solution/sl191-miratis.html
 https://www.mirait-one.com/solution/sl192-genba-koreichi.html
+https://www.mirait-one.com/solution/sl194-hybrid-hydrogen-fuel-cell-test.html
 https://www.mirait-one.com/solution/top-category/
 https://www.mirait-one.com/solution/top-category/ai/
 https://www.mirait-one.com/solution/top-category/cutting-edge/
@@ -1512,9 +1516,11 @@ https://www.mirait-one.com/special/group-business/smarttown-technology/
 https://www2.mirait-one.com/l/932263/2021-09-30/71wz
 https://www2.mirait-one.com/l/932263/2023-04-18/fx5qk
 https://www2.mirait-one.com/l/932263/2023-11-13/gvw5q
+https://www2.mirait-one.com/l/932263/2024-10-02/j3zgp
 https://www2.mirait-one.com/l/932263/2025-09-03/p9vs3
 https://www2.mirait-one.com/l/932263/2026-06-04/x3tnb
 https://www2.mirait-one.com/l/932263/2026-08-31/xbs3x
 https://www2.mirait-one.com/l/932263/2026-09-07/xc53b
 https://www2.mirait-one.com/l/932263/2026-09-27/xdr6c
 https://www2.mirait-one.com/l/932263/2026-09-30/xf24m
+https://www2.mirait-one.com/l/932263/2026-10-29/xh6mg

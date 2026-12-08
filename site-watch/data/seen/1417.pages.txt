@@ -329,10 +329,12 @@ https://www.mirait-one.com/solution/issue/water-dx/
 https://www.mirait-one.com/solution/issue/wireless-communications/
 https://www.mirait-one.com/solution/sl142-temi.html
 https://www.mirait-one.com/solution/sl157-ev-mobile-robot.html
+https://www.mirait-one.com/solution/sl162-containerized-dc-matching-for-users-test.html
 https://www.mirait-one.com/solution/sl169-serviplus.html
 https://www.mirait-one.com/solution/sl172-sxgp-for-hospitals.html
 https://www.mirait-one.com/solution/sl191-miratis.html
 https://www.mirait-one.com/solution/sl192-genba-koreichi.html
+https://www.mirait-one.com/solution/sl194-hybrid-hydrogen-fuel-cell-test.html
 https://www.mirait-one.com/solution/top-category/
 https://www.mirait-one.com/solution/top-category/cutting-edge/
 https://www.mirait-one.com/solution/top-category/dx/
