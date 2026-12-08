@@ -1,10 +1,607 @@
 {
- "generated_at": "2026-12-08T08:10+09:00",
+ "generated_at": "2026-12-08T09:01+09:00",
  "report_date": "2026-12-08",
  "days": [
   {
    "date": "2026-12-08",
    "items": [
+    {
+     "kind": "release",
+     "id": "PF01_PFRP580",
+     "name": "政府預金（月末残高、国庫）",
+     "obs": "2026-11",
+     "value": "26,925",
+     "unit": "億円",
+     "change": "-16.73%"
+    },
+    {
+     "kind": "release",
+     "id": "PF01_PFRP2T03_at_",
+     "name": "財政資金対民間収支（受取超過＋）",
+     "obs": "2026-11",
+     "value": "89,117",
+     "unit": "億円",
+     "change": "+62,055億円"
+    },
+    {
+     "kind": "release",
+     "id": "MD13_FAAPOBAL1_at_",
+     "name": "銀行貸出（総貸出平残）前年比",
+     "obs": "2026-11",
+     "value": "5.5",
+     "unit": "%",
+     "change": "+0.000%pt"
+    },
+    {
+     "kind": "release",
+     "id": "FM04_STTACLUTS1",
+     "name": "無担保コール残高（平残・出し手）",
+     "obs": "2026-11",
+     "value": "101,656",
+     "unit": "億円",
+     "change": "-6.68%"
+    },
+    {
+     "kind": "release",
+     "id": "BP01_BPBP6JYNCB",
+     "name": "国際収支 経常収支",
+     "obs": "2026-10",
+     "value": "19,034",
+     "unit": "億円",
+     "change": "-4,689億円"
+    },
+    {
+     "kind": "release",
+     "id": "BP01_BPBP6JYNTB",
+     "name": "国際収支 貿易収支",
+     "obs": "2026-10",
+     "value": "-5,421",
+     "unit": "億円",
+     "change": "-3,545億円"
+    },
+    {
+     "kind": "release",
+     "id": "BP01_BPBP6JYNSN",
+     "name": "国際収支 サービス収支",
+     "obs": "2026-10",
+     "value": "-3,270",
+     "unit": "億円",
+     "change": "+1,299億円"
+    },
+    {
+     "kind": "release",
+     "id": "BP01_BPBP6JYNPIN",
+     "name": "国際収支 第一次所得収支",
+     "obs": "2026-10",
+     "value": "32,149",
+     "unit": "億円",
+     "change": "-3,386億円"
+    },
+    {
+     "kind": "release",
+     "id": "BP01_BPBP6JYNFB",
+     "name": "国際収支 金融収支",
+     "obs": "2026-10",
+     "value": "41,515",
+     "unit": "億円",
+     "change": "+7,382億円"
+    },
+    {
+     "kind": "release",
+     "id": "BP01_BPBP6JYNFB1",
+     "name": "国際収支 直接投資",
+     "obs": "2026-10",
+     "value": "22,100",
+     "unit": "億円",
+     "change": "+16,863億円"
+    },
+    {
+     "kind": "release",
+     "id": "BP01_BPBP6JYNFB2",
+     "name": "国際収支 証券投資",
+     "obs": "2026-10",
+     "value": "-97,141",
+     "unit": "億円",
+     "change": "-136,369億円"
+    },
+    {
+     "kind": "release",
+     "id": "BP01_BPBP6JYNSN2",
+     "name": "国際収支 旅行収支",
+     "obs": "2026-10",
+     "value": "6,214",
+     "unit": "億円",
+     "change": "+2,092億円"
+    },
+    {
+     "kind": "release",
+     "id": "BP01_BPBP6JYNSN906",
+     "name": "国際収支 知的財産権等使用料",
+     "obs": "2026-10",
+     "value": "2,809",
+     "unit": "億円",
+     "change": "+1,980億円"
+    },
+    {
+     "kind": "release",
+     "id": "BP01_BPBP6JYNSN907",
+     "name": "国際収支 通信・コンピュータ・情報サービス",
+     "obs": "2026-10",
+     "value": "-1,940",
+     "unit": "億円",
+     "change": "+117億円"
+    },
+    {
+     "kind": "release",
+     "id": "STAT_CTI_TOTAL_REAL",
+     "name": "総消費動向指数（実質）",
+     "obs": "2026-10",
+     "value": "99.94",
+     "unit": "2025年=100",
+     "change": "-0.11%"
+    },
+    {
+     "kind": "release",
+     "id": "STAT_CTI_TOTAL_REAL_YOY",
+     "name": "総消費動向指数（実質）前年比",
+     "obs": "2026-10",
+     "value": "-0.4",
+     "unit": "%",
+     "change": "-0.100%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_KAKEI_CONS_REAL_YOY",
+     "name": "家計調査 消費支出 実質前年比（二人以上の世帯）",
+     "obs": "2026-10",
+     "value": "-1.4",
+     "unit": "%",
+     "change": "+5.400%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_KAKEI_GOODS_REAL_YOY",
+     "name": "家計調査 財（商品）支出 実質前年比",
+     "obs": "2026-10",
+     "value": "-2.8",
+     "unit": "%",
+     "change": "+2.300%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_KAKEI_SVC_REAL_YOY",
+     "name": "家計調査 サービス支出 実質前年比",
+     "obs": "2026-10",
+     "value": "3.1",
+     "unit": "%",
+     "change": "+13.000%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_KAKEI_CONS_AMOUNT",
+     "name": "家計調査 消費支出（二人以上の世帯、1世帯当たり月額）",
+     "obs": "2026-10",
+     "value": "310,784",
+     "unit": "円",
+     "change": "+7.34%"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_MK_REAL_YOY",
+     "name": "毎月勤労統計 実質賃金 前年比（5人以上）",
+     "obs": "2026-10",
+     "value": "1.1",
+     "unit": "%",
+     "change": "-0.900%pt"
+    },
+    {
+     "kind": "signal",
+     "id": "PF01_PFRP580",
+     "name": "政府預金（月末残高、国庫）",
+     "obs": "2026-11",
+     "type": "トレンド転換",
+     "dir": "低下",
+     "detail": "3期移動平均が12期移動平均を下抜け"
+    },
+    {
+     "kind": "signal",
+     "id": "PF01_PFRP2T03_at_",
+     "name": "財政資金対民間収支（受取超過＋）",
+     "obs": "2026-11",
+     "type": "トレンド転換",
+     "dir": "低下",
+     "detail": "3期移動平均が12期移動平均を下抜け"
+    },
+    {
+     "kind": "signal",
+     "id": "BP01_BPBP6JYNCB",
+     "name": "国際収支 経常収支",
+     "obs": "2026-10",
+     "type": "トレンド転換",
+     "dir": "低下",
+     "detail": "3期移動平均が12期移動平均を下抜け"
+    },
+    {
+     "kind": "signal",
+     "id": "BP01_BPBP6JYNFB",
+     "name": "国際収支 金融収支",
+     "obs": "2026-10",
+     "type": "トレンド転換",
+     "dir": "上昇",
+     "detail": "3期移動平均が12期移動平均を上抜け"
+    },
+    {
+     "kind": "signal",
+     "id": "BP01_BPBP6JYNSN906",
+     "name": "国際収支 知的財産権等使用料",
+     "obs": "2026-10",
+     "type": "トレンド転換",
+     "dir": "上昇",
+     "detail": "3期移動平均が12期移動平均を上抜け"
+    },
+    {
+     "kind": "signal",
+     "id": "BP01_BPBP6JYNSN907",
+     "name": "国際収支 通信・コンピュータ・情報サービス",
+     "obs": "2026-10",
+     "type": "トレンド転換",
+     "dir": "低下",
+     "detail": "3期移動平均が12期移動平均を下抜け"
+    },
+    {
+     "kind": "signal",
+     "id": "STAT_CTI_TOTAL_REAL",
+     "name": "総消費動向指数（実質）",
+     "obs": "2026-10",
+     "type": "1年安値更新",
+     "dir": "低下",
+     "detail": "99.942025年=100"
+    },
+    {
+     "kind": "signal",
+     "id": "STAT_CTI_TOTAL_REAL_YOY",
+     "name": "総消費動向指数（実質）前年比",
+     "obs": "2026-10",
+     "type": "1年安値更新",
+     "dir": "低下",
+     "detail": "-0.4%"
+    },
+    {
+     "kind": "signal",
+     "id": "ESTAT_KAKEI_SVC_REAL_YOY",
+     "name": "家計調査 サービス支出 実質前年比",
+     "obs": "2026-10",
+     "type": "急変",
+     "dir": "上昇",
+     "detail": "+13.000%pt（z=+3.0）"
+    },
+    {
+     "kind": "signal",
+     "id": "ESTAT_KAKEI_SVC_REAL_YOY",
+     "name": "家計調査 サービス支出 実質前年比",
+     "obs": "2026-10",
+     "type": "1年高値更新",
+     "dir": "上昇",
+     "detail": "3.1%"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/dl/depo/kashi/kasi2611.pdf",
+     "name": "貸出・預金動向（11月）",
+     "url": "https://www.boj.or.jp/statistics/dl/depo/kashi/kasi2611.pdf",
+     "time": "08:50"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00450071",
+     "name": "毎月勤労統計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450071",
+     "org": "厚生労働省",
+     "status": "更新",
+     "info": "https://www.mhlw.go.jp/toukei/list/30-1.html",
+     "stats": [
+      {
+       "id": "ESTAT_MK_REAL_YOY",
+       "name": "毎月勤労統計 実質賃金 前年比（5人以上）",
+       "obs": "2026-10",
+       "value": "1.1",
+       "unit": "%",
+       "change": "-0.900%pt",
+       "fresh": true,
+       "signals": []
+      }
+     ],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00350505",
+     "name": "対外及び対内証券売買契約等の状況",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350505",
+     "org": "財務省",
+     "status": "更新",
+     "info": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/index.htm",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-08",
+      "toukei": "00350505",
+      "name": "対外及び対内証券売買契約等の状況",
+      "org": "財務省",
+      "period": "2026年11月",
+      "headline": "11月分の対外・対内証券売買契約等の状況（月次・旬別・投資家部門別）が公表されました。表が長く最新月の値は読み取れていないため、数値は表で確かめてください。",
+      "points": [
+       "月次表は2005年1月からの推移で、単位は億円です。",
+       "一般に、海外投資家の日本株の買い越しは株価の支えになりやすく、国内投資家の外国債券の買い越しは円売り要因になりやすいとされます。"
+      ],
+      "tables": [
+       {
+        "title": "対外及び対内証券売買契約等の状況 月次",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040059257&fileKind=1"
+       }
+      ],
+      "analyzed_on": "2026-12-08",
+      "about": "日本の投資家による海外証券の売買（対外証券投資）と、海外投資家による日本の株式・債券の売買（対内証券投資）を集計する統計です。"
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00350503",
+     "name": "国際収支統計",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350503",
+     "org": "財務省",
+     "status": "更新",
+     "info": "https://www.mof.go.jp/policy/international_policy/reference/balance_of_payments/index.htm",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-08",
+      "toukei": "00350503",
+      "name": "国際収支統計",
+      "org": "財務省・日本銀行",
+      "period": "2026年10月",
+      "headline": "10月の経常収支は19,034億円の黒字で、9月の23,723億円から黒字幅が縮みました。",
+      "points": [
+       "貿易収支は5,421億円の赤字、サービス収支は3,270億円の赤字でした。",
+       "第一次所得収支（海外からの利子・配当など）は32,149億円の黒字で、経常黒字の大半を占めています。",
+       "金融収支は41,515億円で、9月の34,133億円から増えました。日銀の統計データの取り込みでは、経常収支の傾向が下向きに転じたことを検知しています。一般に、経常黒字の縮小は円の需給面で円安方向に働きやすいとされます。"
+      ],
+      "tables": [
+       {
+        "title": "国際収支 月次（原数値）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040475479&fileKind=1"
+       }
+      ],
+      "analyzed_on": "2026-12-08",
+      "about": "海外とのモノ・サービス・所得のやり取り（経常収支）と、投資などのお金の流れ（金融収支）を毎月まとめる統計です。",
+      "charts": [
+       {
+        "title": "経常収支の内訳（2026年10月）",
+        "type": "bar",
+        "unit": "億円",
+        "labels": [
+         "貿易収支",
+         "サービス収支",
+         "第一次所得収支",
+         "経常収支"
+        ],
+        "series": [
+         {
+          "name": "2026年10月",
+          "values": [
+           -5421,
+           -3270,
+           32149,
+           19034
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00200568",
+     "name": "家計消費単身モニター調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200568",
+     "org": "総務省",
+     "status": "新着",
+     "info": "https://www.stat.go.jp/data/kstm/index.htm",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-08",
+      "toukei": "00200568",
+      "name": "家計消費単身モニター調査",
+      "org": "総務省",
+      "period": "2026年10月",
+      "headline": "10月の単身の勤労者世帯の消費支出は、男性の～24歳で189,401円、55～59歳で233,582円でした。",
+      "points": [
+       "勤労者世帯の女性では、～24歳が163,142円、50～54歳が228,136円でした。",
+       "年齢層によって住居費や交通・通信費の差が大きく、例えば男性勤労者の住居費は35～39歳の54,959円が最も多くなっています。"
+      ],
+      "tables": [
+       {
+        "title": "世帯区分、男女、年齢階級別 1世帯当たり1か月間の消費支出",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040541506&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-08",
+      "about": "単身世帯の消費支出を、勤労者・勤労者以外、男女、年齢階級別に毎月まとめる調査です。"
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00200567",
+     "name": "消費動向指数",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200567",
+     "org": "総務省",
+     "status": "新着",
+     "info": "https://www.stat.go.jp/data/cti/index.htm",
+     "stats": [
+      {
+       "id": "STAT_CTI_TOTAL_REAL",
+       "name": "総消費動向指数（実質）",
+       "obs": "2026-10",
+       "value": "99.94",
+       "unit": "2025年=100",
+       "change": "-0.11%",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "1年安値更新",
+         "dir": "低下",
+         "detail": "99.942025年=100"
+        }
+       ]
+      },
+      {
+       "id": "STAT_CTI_TOTAL_REAL_YOY",
+       "name": "総消費動向指数（実質）前年比",
+       "obs": "2026-10",
+       "value": "-0.4",
+       "unit": "%",
+       "change": "-0.100%pt",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "1年安値更新",
+         "dir": "低下",
+         "detail": "-0.4%"
+        }
+       ]
+      }
+     ],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00200565",
+     "name": "家計消費状況調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200565",
+     "org": "総務省",
+     "status": "新着",
+     "info": "https://www.stat.go.jp/data/joukyou/index.htm",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-08",
+      "toukei": "00200565",
+      "name": "家計消費状況調査",
+      "org": "総務省",
+      "period": "2026年10月",
+      "headline": "10月の二人以上の世帯のインターネットを利用した支出総額は1世帯あたり26,182円でした。",
+      "points": [
+       "地域別では関東が33,023円で最も多く、四国は16,515円でした。",
+       "自宅用の内訳は食料5,858円、衣類・履物2,479円、家電1,259円などです。",
+       "都市階級別では大都市が33,154円、小都市B・町村が19,151円でした。"
+      ],
+      "tables": [
+       {
+        "title": "第1-1表 全国・地方・都市階級別 インターネットを利用した支出",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040536250&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-08",
+      "about": "インターネットでの買い物や、高額な商品・サービスへの支出を毎月調べる統計です。",
+      "charts": [
+       {
+        "title": "インターネットを利用した支出総額（地域別、2026年10月）",
+        "type": "bar",
+        "unit": "円",
+        "labels": [
+         "全国",
+         "北海道",
+         "東北",
+         "関東",
+         "北陸",
+         "東海",
+         "近畿",
+         "中国",
+         "四国",
+         "九州・沖縄"
+        ],
+        "series": [
+         {
+          "name": "支出総額",
+          "values": [
+           26182,
+           22670,
+           19996,
+           33023,
+           23472,
+           23826,
+           24347,
+           21052,
+           16515,
+           18995
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00200561",
+     "name": "家計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200561",
+     "org": "総務省",
+     "status": "新着",
+     "info": "https://www.stat.go.jp/data/kakei/index.htm",
+     "stats": [
+      {
+       "id": "ESTAT_KAKEI_CONS_REAL_YOY",
+       "name": "家計調査 消費支出 実質前年比（二人以上の世帯）",
+       "obs": "2026-10",
+       "value": "-1.4",
+       "unit": "%",
+       "change": "+5.400%pt",
+       "fresh": true,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_KAKEI_GOODS_REAL_YOY",
+       "name": "家計調査 財（商品）支出 実質前年比",
+       "obs": "2026-10",
+       "value": "-2.8",
+       "unit": "%",
+       "change": "+2.300%pt",
+       "fresh": true,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_KAKEI_SVC_REAL_YOY",
+       "name": "家計調査 サービス支出 実質前年比",
+       "obs": "2026-10",
+       "value": "3.1",
+       "unit": "%",
+       "change": "+13.000%pt",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "急変",
+         "dir": "上昇",
+         "detail": "+13.000%pt（z=+3.0）"
+        },
+        {
+         "type": "1年高値更新",
+         "dir": "上昇",
+         "detail": "3.1%"
+        }
+       ]
+      },
+      {
+       "id": "ESTAT_KAKEI_CONS_AMOUNT",
+       "name": "家計調査 消費支出（二人以上の世帯、1世帯当たり月額）",
+       "obs": "2026-10",
+       "value": "310,784",
+       "unit": "円",
+       "change": "+7.34%",
+       "fresh": true,
+       "signals": []
+      }
+     ],
+     "analysis": null
+    },
     {
      "kind": "estat",
      "id": "estat:00600330",
@@ -3024,22 +3621,34 @@
       {
        "id": "STAT_CTI_TOTAL_REAL",
        "name": "総消費動向指数（実質）",
-       "obs": "2026-09",
-       "value": "100.73",
+       "obs": "2026-10",
+       "value": "99.94",
        "unit": "2025年=100",
-       "change": "-0.02%",
-       "fresh": false,
-       "signals": []
+       "change": "-0.11%",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "1年安値更新",
+         "dir": "低下",
+         "detail": "99.942025年=100"
+        }
+       ]
       },
       {
        "id": "STAT_CTI_TOTAL_REAL_YOY",
        "name": "総消費動向指数（実質）前年比",
-       "obs": "2026-09",
-       "value": "0.4",
+       "obs": "2026-10",
+       "value": "-0.4",
        "unit": "%",
        "change": "-0.100%pt",
-       "fresh": false,
-       "signals": []
+       "fresh": true,
+       "signals": [
+        {
+         "type": "1年安値更新",
+         "dir": "低下",
+         "detail": "-0.4%"
+        }
+       ]
       }
      ],
      "analysis": null
@@ -5624,10 +6233,10 @@
       {
        "id": "ESTAT_MK_REAL_YOY",
        "name": "毎月勤労統計 実質賃金 前年比（5人以上）",
-       "obs": "2026-09",
-       "value": "2",
+       "obs": "2026-10",
+       "value": "1.1",
        "unit": "%",
-       "change": "+0.400%pt",
+       "change": "-0.900%pt",
        "fresh": true,
        "signals": []
       }
@@ -9345,9 +9954,9 @@
      "id": "MD13_FAAPOBAL1_at_",
      "name": "銀行貸出（総貸出平残）前年比",
      "obs": "2026-10",
-     "value": "5.6",
+     "value": "5.5",
      "unit": "%",
-     "change": "-0.100%pt"
+     "change": "-0.200%pt"
     },
     {
      "kind": "release",
@@ -9453,18 +10062,18 @@
      "id": "STAT_CTI_TOTAL_REAL",
      "name": "総消費動向指数（実質）",
      "obs": "2026-09",
-     "value": "100.73",
+     "value": "100.05",
      "unit": "2025年=100",
-     "change": "-0.02%"
+     "change": "-0.13%"
     },
     {
      "kind": "release",
      "id": "STAT_CTI_TOTAL_REAL_YOY",
      "name": "総消費動向指数（実質）前年比",
      "obs": "2026-09",
-     "value": "0.4",
+     "value": "-0.3",
      "unit": "%",
-     "change": "-0.100%pt"
+     "change": "-0.200%pt"
     },
     {
      "kind": "release",
@@ -9657,10 +10266,10 @@
       {
        "id": "ESTAT_MK_REAL_YOY",
        "name": "毎月勤労統計 実質賃金 前年比（5人以上）",
-       "obs": "2026-09",
-       "value": "2",
+       "obs": "2026-10",
+       "value": "1.1",
        "unit": "%",
-       "change": "+0.400%pt",
+       "change": "-0.900%pt",
        "fresh": true,
        "signals": []
       }
@@ -9745,18 +10354,24 @@
       {
        "id": "STAT_CTI_TOTAL_REAL",
        "name": "総消費動向指数（実質）",
-       "obs": "2026-09",
-       "value": "100.73",
+       "obs": "2026-10",
+       "value": "99.94",
        "unit": "2025年=100",
-       "change": "-0.02%",
+       "change": "-0.11%",
        "fresh": true,
-       "signals": []
+       "signals": [
+        {
+         "type": "1年安値更新",
+         "dir": "低下",
+         "detail": "99.942025年=100"
+        }
+       ]
       },
       {
        "id": "STAT_CTI_TOTAL_REAL_YOY",
        "name": "総消費動向指数（実質）前年比",
-       "obs": "2026-09",
-       "value": "0.4",
+       "obs": "2026-10",
+       "value": "-0.4",
        "unit": "%",
        "change": "-0.100%pt",
        "fresh": true,
@@ -9765,6 +10380,11 @@
          "type": "1年安値更新",
          "dir": "低下",
          "detail": "0.4%"
+        },
+        {
+         "type": "1年安値更新",
+         "dir": "低下",
+         "detail": "-0.4%"
         }
        ]
       }
@@ -9794,10 +10414,10 @@
       {
        "id": "ESTAT_KAKEI_CONS_REAL_YOY",
        "name": "家計調査 消費支出 実質前年比（二人以上の世帯）",
-       "obs": "2026-09",
-       "value": "-6.8",
+       "obs": "2026-10",
+       "value": "-1.4",
        "unit": "%",
-       "change": "-3.700%pt",
+       "change": "+5.400%pt",
        "fresh": true,
        "signals": [
         {
@@ -9810,10 +10430,10 @@
       {
        "id": "ESTAT_KAKEI_GOODS_REAL_YOY",
        "name": "家計調査 財（商品）支出 実質前年比",
-       "obs": "2026-09",
-       "value": "-5.1",
+       "obs": "2026-10",
+       "value": "-2.8",
        "unit": "%",
-       "change": "-2.300%pt",
+       "change": "+2.300%pt",
        "fresh": true,
        "signals": [
         {
@@ -9826,26 +10446,36 @@
       {
        "id": "ESTAT_KAKEI_SVC_REAL_YOY",
        "name": "家計調査 サービス支出 実質前年比",
-       "obs": "2026-09",
-       "value": "-9.9",
+       "obs": "2026-10",
+       "value": "3.1",
        "unit": "%",
-       "change": "-6.600%pt",
+       "change": "+13.000%pt",
        "fresh": true,
        "signals": [
         {
          "type": "1年安値更新",
          "dir": "低下",
          "detail": "-9.9%"
+        },
+        {
+         "type": "急変",
+         "dir": "上昇",
+         "detail": "+13.000%pt（z=+3.0）"
+        },
+        {
+         "type": "1年高値更新",
+         "dir": "上昇",
+         "detail": "3.1%"
         }
        ]
       },
       {
        "id": "ESTAT_KAKEI_CONS_AMOUNT",
        "name": "家計調査 消費支出（二人以上の世帯、1世帯当たり月額）",
-       "obs": "2026-09",
-       "value": "289,536",
+       "obs": "2026-10",
+       "value": "310,784",
        "unit": "円",
-       "change": "-6.89%",
+       "change": "+7.34%",
        "fresh": true,
        "signals": []
       }
@@ -12335,18 +12965,18 @@
      "id": "STAT_CTI_TOTAL_REAL",
      "name": "総消費動向指数（実質）",
      "obs": "2026-08",
-     "value": "100.75",
+     "value": "100.18",
      "unit": "2025年=100",
-     "change": "-0.04%"
+     "change": "-0.14%"
     },
     {
      "kind": "release",
      "id": "STAT_CTI_TOTAL_REAL_YOY",
      "name": "総消費動向指数（実質）前年比",
      "obs": "2026-08",
-     "value": "0.5",
+     "value": "-0.1",
      "unit": "%",
-     "change": "-0.100%pt"
+     "change": "-0.300%pt"
     },
     {
      "kind": "release",
@@ -14090,8 +14720,8 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-12-07",
-   "date": "2026-12-03",
+   "updated": "2026-12-08",
+   "date": "2026-12-04",
    "value": "1.227",
    "change": "+0.000%pt",
    "implication": "短期金利の上昇は利上げ・引締め方向のシグナル。一般に債券（特に短中期）価格には下押し、円には上昇（円高）圧力、銀行株には利ざや改善期待でプラス、REIT・不動産や高PERのグロース株には逆風とされる。",
@@ -14108,10 +14738,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-07",
-   "date": "2026-12-03",
-   "value": "35,304",
-   "change": "-1.12%",
+   "updated": "2026-12-08",
+   "date": "2026-12-04",
+   "value": "34,897",
+   "change": "-1.15%",
    "implication": "出来高の増加は短期金融市場の取引活発化（金利がつく環境への移行、市場機能の回復）を示すことが多い。直接の価格シグナルではなく、金利変化の裏付けとして見る。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14126,10 +14756,10 @@
    "unit": "円/ドル",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-07",
-   "date": "2026-12-03",
-   "value": "160.84",
-   "change": "-0.01%",
+   "updated": "2026-12-08",
+   "date": "2026-12-04",
+   "value": "160.94",
+   "change": "+0.06%",
    "implication": "ドル円の上昇（円安）は一般に輸出関連株や外貨建て資産の円換算額にプラス、輸入物価経由で物価上昇圧力となり、日銀の引締め観測を強めることがある。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14144,10 +14774,10 @@
    "unit": "ドル/ユーロ",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-07",
-   "date": "2026-12-03",
-   "value": "1.0844",
-   "change": "-0.13%",
+   "updated": "2026-12-08",
+   "date": "2026-12-04",
+   "value": "1.0813",
+   "change": "-0.29%",
    "implication": "ユーロドルの上昇はドル全面安を示す。ドル円と合わせて見ると、円安/円高がドル要因か円要因かの切り分けに使える。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14162,8 +14792,8 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-12-07",
-   "date": "2026-12-03",
+   "updated": "2026-12-08",
+   "date": "2026-12-06",
    "value": "1.5",
    "change": "+0.000%pt",
    "implication": "基準貸付利率は政策金利の変更に連動しやすい。上昇なら利上げ局面入り/継続を示し、影響はコールレート上昇時と同方向でより強い。",
@@ -14306,10 +14936,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "国の財政（国庫）",
-   "updated": "2026-12-04",
-   "date": "2026-10",
-   "value": "32,333",
-   "change": "-38.26%",
+   "updated": "2026-12-08",
+   "date": "2026-11",
+   "value": "26,925",
+   "change": "-16.73%",
    "implication": "",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14324,10 +14954,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国の財政（国庫）",
-   "updated": "2026-12-04",
-   "date": "2026-10",
-   "value": "27,062",
-   "change": "-22,109億円",
+   "updated": "2026-12-08",
+   "date": "2026-11",
+   "value": "89,117",
+   "change": "+62,055億円",
    "implication": "",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14504,10 +15134,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "お金の量・貸出",
-   "updated": "2026-11-10",
-   "date": "2026-10",
-   "value": "5.6",
-   "change": "-0.100%pt",
+   "updated": "2026-12-08",
+   "date": "2026-11",
+   "value": "5.5",
+   "change": "+0.000%pt",
    "implication": "銀行貸出の伸びは企業・家計の資金需要を映す。金利上昇局面でも伸びが続けば景気の底堅さ、急減速なら引き締め効果の表れとされる。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14558,10 +15188,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-11-10",
-   "date": "2026-10",
-   "value": "108,937",
-   "change": "+1.99%",
+   "updated": "2026-12-08",
+   "date": "2026-11",
+   "value": "101,656",
+   "change": "-6.68%",
    "implication": "無担保コールの残高増加は、金利のある世界への移行で短期市場の取引が戻っていることを示す。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14720,10 +15350,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "23,723",
-   "change": "-16,208億円",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "19,034",
+   "change": "-4,689億円",
    "implication": "経常収支の黒字拡大は海外から稼ぐ力の強さを示し、中長期的には円高要因とされる。ただし黒字の中心が第一次所得（海外で再投資されやすい）だと円買いにつながりにくい。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14738,10 +15368,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "-1,875",
-   "change": "+5,002億円",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "-5,421",
+   "change": "-3,545億円",
    "implication": "貿易収支の悪化（赤字拡大）は円を売ってドルを買う実需が増えることを意味し、円安要因とされる。資源価格や円安で輸入額が膨らむと悪化しやすい。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14756,10 +15386,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "-4,569",
-   "change": "-3,411億円",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "-3,270",
+   "change": "+1,299億円",
    "implication": "サービス収支。旅行（インバウンド）の黒字とデジタル関連の赤字の差し引き。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14774,10 +15404,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "35,535",
-   "change": "-15,108億円",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "32,149",
+   "change": "-3,386億円",
    "implication": "第一次所得収支は海外投資からの利子・配当。日本の経常黒字の柱だが、多くは海外に再投資され円買いにつながりにくいとされる。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14792,10 +15422,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "34,133",
-   "change": "+12,639億円",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "41,515",
+   "change": "+7,382億円",
    "implication": "金融収支のプラスは日本からの資金流出（対外資産の増加）を示す。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14810,10 +15440,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "5,237",
-   "change": "+16,090億円",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "22,100",
+   "change": "+16,863億円",
    "implication": "直接投資のプラスは日本企業の海外投資（M&A・工場など）が海外からの投資を上回っていることを示し、円売り要因になりやすい。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14828,10 +15458,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "39,228",
-   "change": "-10,495億円",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "-97,141",
+   "change": "-136,369億円",
    "implication": "証券投資のプラスは日本からの外国証券購入（対外証券投資）が多いことを示す。国内金利の上昇で国内回帰が進むと縮小しやすい。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14846,10 +15476,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "4,123",
-   "change": "+123億円",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "6,214",
+   "change": "+2,092億円",
    "implication": "旅行収支の黒字はインバウンド消費。円安で拡大しやすく、観光・小売株の業績に関係する。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14864,10 +15494,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "828.373",
-   "change": "-5,994億円",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "2,809",
+   "change": "+1,980億円",
    "implication": "知的財産権等使用料。海外子会社からのロイヤルティ受取が中心で黒字になりやすい。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -14882,10 +15512,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "-2,057",
-   "change": "+408億円",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "-1,940",
+   "change": "+117億円",
    "implication": "通信・コンピュータ・情報サービスの赤字は、クラウドなど海外デジタルサービスへの支払い（いわゆるデジタル赤字）を映す。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -15008,10 +15638,10 @@
    "unit": "2025年=100",
    "kind": "level",
    "category": "消費・雇用・人口",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "100.73",
-   "change": "-0.02%",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "99.94",
+   "change": "-0.11%",
    "implication": "総消費動向指数（実質）の水準。",
    "source": [
     "総務省統計局",
@@ -15026,9 +15656,9 @@
    "unit": "%",
    "kind": "rate",
    "category": "消費・雇用・人口",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "0.4",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "-0.4",
    "change": "-0.100%pt",
    "implication": "総消費動向指数（実質）は家計消費全体の動き。伸びがプラスなら個人消費が物価上昇を上回って増えていることを示し、景気や利上げ継続の支えになる。",
    "source": [
@@ -15170,10 +15800,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "消費・雇用・人口",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "-6.8",
-   "change": "-3.700%pt",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "-1.4",
+   "change": "+5.400%pt",
    "implication": "家計の実質消費の伸び。マイナスが続くと物価上昇に消費が追いついていないことを示し、日銀の利上げ判断を慎重にさせやすい。月ごとの振れが大きい点に注意。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -15188,10 +15818,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "消費・雇用・人口",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "-5.1",
-   "change": "-2.300%pt",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "-2.8",
+   "change": "+2.300%pt",
    "implication": "モノへの実質支出。物価高の影響を受けやすく、小売関連の需要の目安。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -15206,10 +15836,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "消費・雇用・人口",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "-9.9",
-   "change": "-6.600%pt",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "3.1",
+   "change": "+13.000%pt",
    "implication": "サービスへの実質支出。外食・旅行・娯楽などの需要の強さの目安。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -15224,10 +15854,10 @@
    "unit": "円",
    "kind": "level",
    "category": "消費・雇用・人口",
-   "updated": "2026-11-10",
-   "date": "2026-09",
-   "value": "289,536",
-   "change": "-6.89%",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "310,784",
+   "change": "+7.34%",
    "implication": "1世帯当たりの名目の消費支出額。季節性が大きいので前年同月と比べて見る。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -16536,10 +17166,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "消費・雇用・人口",
-   "updated": "2026-11-24",
-   "date": "2026-09",
-   "value": "2",
-   "change": "+0.400%pt",
+   "updated": "2026-12-08",
+   "date": "2026-10",
+   "value": "1.1",
+   "change": "-0.900%pt",
    "implication": "物価上昇を差し引いた実質賃金の伸び。プラスが定着すると消費の回復が見込まれ、景気・物価の持続性を示す材料になる。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -16548,10 +17178,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-08T08:10+09:00",
+  "checked_at": "2026-12-08T09:01+09:00",
   "counts": {
-   "new": 0,
-   "unchanged": 133,
+   "new": 26,
+   "unchanged": 107,
    "error": 0,
    "stale": 0
   },
@@ -16562,8 +17192,8 @@
  "trade_updated": "2026-11-27",
  "tankan_latest": "2026-09",
  "tankan_updated": "2026-10-19",
- "kokko_latest": "2026-10",
- "kokko_updated": "2026-12-04",
+ "kokko_latest": "2026-11",
+ "kokko_updated": "2026-12-08",
  "pages": [
   {
    "key": "tankan",
@@ -16670,8 +17300,8 @@
    "key": "kokko",
    "href": "kokko.html",
    "title": "国庫の状況(国のお金の出入り・政府預金・国債の発行)の推移",
-   "updated": "2026-12-04",
-   "obs": "2026年10月分",
+   "updated": "2026-12-08",
+   "obs": "2026年11月分",
    "note": "日本銀行「財政資金収支」",
    "rows": [
     {
@@ -16679,9 +17309,9 @@
      "lines": [
       {
        "label": "",
-       "value": "27,062",
+       "value": "89,117",
        "unit": "億円",
-       "change": "-49,938億円",
+       "change": "-18,973億円",
        "change_label": "前年同月差"
       }
      ]
@@ -16691,9 +17321,9 @@
      "lines": [
       {
        "label": "",
-       "value": "-35,214",
+       "value": "22,766",
        "unit": "億円",
-       "change": "-13,058億円",
+       "change": "+19,557億円",
        "change_label": "前年同月差"
       }
      ]
@@ -16703,9 +17333,9 @@
      "lines": [
       {
        "label": "",
-       "value": "32,333",
+       "value": "26,925",
        "unit": "億円",
-       "change": "-20,034億円",
+       "change": "-5,408億円",
        "change_label": "前月比"
       }
      ]
@@ -16715,9 +17345,9 @@
      "lines": [
       {
        "label": "",
-       "value": "115,794",
+       "value": "137,242",
        "unit": "億円",
-       "change": "+5.8%",
+       "change": "+12.8%",
        "change_label": "前年同月比"
       }
      ]
@@ -16727,9 +17357,9 @@
      "lines": [
       {
        "label": "",
-       "value": "53,087",
+       "value": "87,805",
        "unit": "億円",
-       "change": "-1.2%",
+       "change": "+33.1%",
        "change_label": "前年同月比"
       }
      ]
@@ -16739,9 +17369,9 @@
      "lines": [
       {
        "label": "",
-       "value": "901,104",
+       "value": "922,964",
        "unit": "億円",
-       "change": "+9.4%",
+       "change": "+11.4%",
        "change_label": "前年比"
       }
      ]
