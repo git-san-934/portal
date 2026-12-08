@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-08T05:14+09:00",
+ "updated_at": "2026-12-08T13:52+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -490,6 +490,13 @@
      "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZM88",
      "source": "edinet",
      "first_seen": "2026-12-07T11:03+09:00"
+    },
+    {
+     "date": "2026-12-07",
+     "title": "お知らせ IR 2027年3月期 第3四半期決算開示のお知らせ",
+     "url": "https://www.fuji.co.jp/news/_202733.html",
+     "source": "official",
+     "first_seen": "2026-12-08T13:52+09:00"
     },
     {
      "date": "2026-11-19",
