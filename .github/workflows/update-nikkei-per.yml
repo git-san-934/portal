@@ -2,9 +2,11 @@ name: 日経平均PER更新
 
 on:
   schedule:
-    # PER と終値は引け後に公表されるので、夕方と夜の2回取りに行く(GitHub 側の混雑で数十分遅れることがあります)
-    - cron: "30 8 * * 1-5" # 17:30 JST
-    - cron: "0 12 * * 1-5" # 21:00 JST
+    # PER と終値は引け後に公表されるので、夕方から夜に4回取りに行く(GitHub 側の混雑で数十分遅れることがあります)
+    - cron: "24 8 * * 1-5" # 17:24 JST
+    - cron: "24 9 * * 1-5" # 18:24 JST
+    - cron: "24 10 * * 1-5" # 19:24 JST
+    - cron: "24 11 * * 1-5" # 20:24 JST
   workflow_dispatch:
     inputs:
       backfill:
