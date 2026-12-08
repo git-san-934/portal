@@ -19758,7 +19758,9 @@ https://www.keyence.co.jp/products/sensor/network-communication/dl/models/dl-cl1
 https://www.keyence.co.jp/products/sensor/network-communication/dl/models/dl-dn1/
 https://www.keyence.co.jp/products/sensor/network-communication/dl/models/dl-ec1a/
 https://www.keyence.co.jp/products/sensor/network-communication/dl/models/dl-en1/
+https://www.keyence.co.jp/products/sensor/network-communication/dl/models/dl-en1a/
 https://www.keyence.co.jp/products/sensor/network-communication/dl/models/dl-ep1/
+https://www.keyence.co.jp/products/sensor/network-communication/dl/models/dl-ep1a/
 https://www.keyence.co.jp/products/sensor/network-communication/dl/models/dl-rb1/
 https://www.keyence.co.jp/products/sensor/network-communication/dl/models/dl-rb1a/
 https://www.keyence.co.jp/products/sensor/network-communication/dl/models/dl-rs1/
