@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T20:53+09:00",
- "report_date": "2026-12-08",
+ "generated_at": "2026-12-09T06:32+09:00",
+ "report_date": "2026-12-09",
  "days": [
   {
    "date": "2026-12-08",
@@ -14850,32 +14850,6 @@
      "time": "08:50"
     }
    ]
-  },
-  {
-   "date": "2026-09-09",
-   "items": [
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/about/bcp/fso/fso260909a.pdf",
-     "name": "令和8年台風第24号及び前線による大雨に伴う災害等に対する金融上の措置について（愛知県）",
-     "url": "https://www.boj.or.jp/about/bcp/fso/fso260909a.pdf",
-     "time": "12:30"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/about/organization/notice/index.htm",
-     "name": "日本銀行やその役職員の関与を装った不審な連絡・勧誘・ウェブサイト・SNSアカウントなどにご注意ください",
-     "url": "https://www.boj.or.jp/about/organization/notice/index.htm",
-     "time": "10:00"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/statistics/money/ms/ms2608.pdf",
-     "name": "マネーストック（8月）",
-     "url": "https://www.boj.or.jp/statistics/money/ms/ms2608.pdf",
-     "time": "08:50"
-    }
-   ]
   }
  ],
  "categories": [
@@ -17358,7 +17332,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-08T20:53+09:00",
+  "checked_at": "2026-12-09T06:32+09:00",
   "counts": {
    "new": 0,
    "unchanged": 133,
