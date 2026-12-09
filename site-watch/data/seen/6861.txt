@@ -30150,6 +30150,12 @@ https://www.keyence.co.jp/support/user/controls/kv-x/connection_guide/kv-x_sr/
 https://www.keyence.co.jp/support/user/controls/kv-x/connection_guide/kv-x_vs/
 https://www.keyence.co.jp/support/user/controls/kv-x/inquiry/
 https://www.keyence.co.jp/support/user/controls/kv-x/kv-intelligence/
+https://www.keyence.co.jp/support/user/controls/kv-x/kv-intelligence/guide/
+https://www.keyence.co.jp/support/user/controls/kv-x/kv-intelligence/guide/0-chapter/1_mode/
+https://www.keyence.co.jp/support/user/controls/kv-x/kv-intelligence/guide/0-chapter/2_newchat/
+https://www.keyence.co.jp/support/user/controls/kv-x/kv-intelligence/guide/0-chapter/3_usage/
+https://www.keyence.co.jp/support/user/controls/kv-x/kv-intelligence/guide/0-chapter/4_smallerquestion/
+https://www.keyence.co.jp/support/user/controls/kv-x/kv-intelligence/guide/0-chapter/5_smalleranswer/
 https://www.keyence.co.jp/support/user/controls/kv-x/manual/
 https://www.keyence.co.jp/support/user/controls/kv-x/program/
 https://www.keyence.co.jp/support/user/controls/kv-x/software/
@@ -30309,6 +30315,7 @@ https://www.keyence.co.jp/support/user/development-support/tc-3000/manual/templa
 https://www.keyence.co.jp/support/user/development-support/tc-3000/manual/template/state_transition_manual.jsp
 https://www.keyence.co.jp/support/user/development-support/tc-3000/manual/template/uart_device_emulator_manual.jsp
 https://www.keyence.co.jp/support/user/development-support/tc-3000/manual/template/voltage_measurement_manual.jsp
+https://www.keyence.co.jp/support/user/development-support/tc-3000/manual/video/
 https://www.keyence.co.jp/support/user/development-support/tc-3000/software/
 https://www.keyence.co.jp/support/user/marker/cc-1000/
 https://www.keyence.co.jp/support/user/marker/cc-1000/manual/
