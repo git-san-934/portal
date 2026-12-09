@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T17:00+09:00",
+ "generated_at": "2026-12-09T17:45+09:00",
  "report_date": "2026-12-09",
  "days": [
   {
@@ -65,6 +65,38 @@
      "name": "マネーストック（11月）",
      "url": "https://www.boj.or.jp/statistics/money/ms/ms2611.pdf",
      "time": "08:50"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00600020",
+     "name": "大都市交通センサス",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00600020",
+     "org": "国土交通省",
+     "status": "新着",
+     "info": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_tk_000007.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-08",
+      "toukei": "00600020",
+      "name": "大都市交通センサス",
+      "org": "国土交通省",
+      "period": "第14回（2025年調査）速報版",
+      "headline": "第14回大都市交通センサスの速報版（鉄道定期券発売枚数・行政区間移動人員）が公表されました。",
+      "points": [
+       "速報版は2026年12月時点の集計で、全ての集計結果は2027年3月に公表される予定です。",
+       "第13回から紙の調査票による標本調査からICカード実績による全数調査に変わっており、それ以前の回との比較には注意が必要とされています。",
+       "PDFの図はテキストでは段組みが崩れるため、圏域別の数値は表から確かめられず、ここでは公表の事実のみ載せています。"
+      ],
+      "tables": [
+       {
+        "title": "速報版（鉄道定期券発売枚数・行政区間移動人員）PDF",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545358&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-09",
+      "about": "首都圏・中京圏・近畿圏の三大都市圏で大量公共交通機関の利用実態を5年ごとに調べる統計です。今回は2025年11月の連続7日間を対象に、定期券発売実績・鉄道ICカード・バスICカードの各調査を事業者向けに行いました。"
+     },
+     "published": "2026-12-08"
     }
    ]
   },
@@ -404,7 +436,27 @@
      "status": "新着",
      "info": "https://www.mlit.go.jp/sogoseisaku/transport/sosei_transport_tk_000007.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-08",
+      "toukei": "00600020",
+      "name": "大都市交通センサス",
+      "org": "国土交通省",
+      "period": "第14回（2025年調査）速報版",
+      "headline": "第14回大都市交通センサスの速報版（鉄道定期券発売枚数・行政区間移動人員）が公表されました。",
+      "points": [
+       "速報版は2026年12月時点の集計で、全ての集計結果は2027年3月に公表される予定です。",
+       "第13回から紙の調査票による標本調査からICカード実績による全数調査に変わっており、それ以前の回との比較には注意が必要とされています。",
+       "PDFの図はテキストでは段組みが崩れるため、圏域別の数値は表から確かめられず、ここでは公表の事実のみ載せています。"
+      ],
+      "tables": [
+       {
+        "title": "速報版（鉄道定期券発売枚数・行政区間移動人員）PDF",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545358&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-09",
+      "about": "首都圏・中京圏・近畿圏の三大都市圏で大量公共交通機関の利用実態を5年ごとに調べる統計です。今回は2025年11月の連続7日間を対象に、定期券発売実績・鉄道ICカード・バスICカードの各調査を事業者向けに行いました。"
+     }
     },
     {
      "kind": "estat",
@@ -17409,7 +17461,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-09T17:00+09:00",
+  "checked_at": "2026-12-09T17:45+09:00",
   "counts": {
    "new": 0,
    "unchanged": 133,
