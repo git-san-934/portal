@@ -49,6 +49,11 @@
 <body>
   <div class="wrap">
     <a class="back" href="../">← わたしのアプリ</a>
+    <p class="mt-actions">
+      <a class="mt-btn" id="mt-refresh" target="_blank" rel="noopener">今すぐ更新</a>
+      <button type="button" class="mt-btn" id="mt-reload">最新データを読み込む</button>
+    </p>
+    <p class="mt-note" id="mt-note">「今すぐ更新」は GitHub の画面が開くので「Create」を押すと、押した時点の最新の数字で2〜5分ほどで作り直します(GitHub へのログインが必要です)。このページを開いたままにしておくと、できあがったら自動で入れかわります。</p>
     <!-- データは平日 15:30 の取引終了のあとに GitHub Actions が data/summary.json を作り直す -->
     <section class="mt" id="market-today" data-base="./" aria-label="今日の株式市場">
       <p class="mt-error">今日の株式市場を読みこみ中…</p>

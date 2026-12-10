@@ -105,3 +105,19 @@
 .mt-foot { font-size: 0.72rem; color: var(--text-sub); padding: 0.8rem 1.2rem 1rem; line-height: 1.6; }
 .mt-foot summary { cursor: pointer; }
 .mt-error { padding: 1rem 1.2rem; color: var(--text-sub); font-size: 0.9rem; }
+
+/* 更新ボタン */
+.mt-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+.mt-btn {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+}
+.mt-btn[disabled] { opacity: 0.5; cursor: default; }
+.mt-note { font-size: 0.75rem; color: var(--text-sub); margin-bottom: 0.8rem; line-height: 1.6; }
+.mt-note.busy { color: var(--accent); font-weight: 700; }
