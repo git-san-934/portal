@@ -1,7 +1,135 @@
 {
- "generated_at": "2026-12-09T21:46+09:00",
- "report_date": "2026-12-09",
+ "generated_at": "2026-12-10T09:01+09:00",
+ "report_date": "2026-12-10",
  "days": [
+  {
+   "date": "2026-12-10",
+   "items": [
+    {
+     "kind": "release",
+     "id": "PR01_PRCG20_2200000000",
+     "name": "国内企業物価指数 総平均",
+     "obs": "2026-11",
+     "value": "138",
+     "unit": "2020年=100",
+     "change": "+0.58%"
+    },
+    {
+     "kind": "release",
+     "id": "PR01_PRCG20_2200000000%",
+     "name": "国内企業物価指数 前年比",
+     "obs": "2026-11",
+     "value": "7.7",
+     "unit": "%",
+     "change": "+0.300%pt"
+    },
+    {
+     "kind": "release",
+     "id": "PR01_PRCG20_2600000000%",
+     "name": "輸入物価指数（円ベース）前年比",
+     "obs": "2026-11",
+     "value": "28",
+     "unit": "%",
+     "change": "+1.500%pt"
+    },
+    {
+     "kind": "signal",
+     "id": "PR01_PRCG20_2200000000",
+     "name": "国内企業物価指数 総平均",
+     "obs": "2026-11",
+     "type": "1年高値更新",
+     "dir": "上昇",
+     "detail": "1382020年=100"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
+     "name": "企業物価指数（11月）",
+     "url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
+     "time": "08:50"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00600700",
+     "name": "自動車保有車両数",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00600700",
+     "org": "国土交通省",
+     "status": "新着",
+     "info": "",
+     "stats": [],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00350610",
+     "name": "法人企業景気予測調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350610",
+     "org": "財務省",
+     "status": "新着",
+     "info": "https://www.mof.go.jp/pri/reference/index.htm",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-10",
+      "toukei": "00350610",
+      "name": "法人企業景気予測調査",
+      "org": "内閣府・財務省",
+      "period": "2026年10～12月期",
+      "headline": "大企業・全産業の景況判断BSIは 5.3%ポイントで、2期連続の「上昇」超でした（前回見通し 6.0）。中小企業は ▲3.9 です。",
+      "points": [
+       "貴社の景況判断BSI（全産業）は、大企業 5.3（7～9月期 5.3）、中堅企業 3.5（同 0.8）、中小企業 ▲3.9（同 ▲10.9）です。大企業の見通しは 2027年1～3月期 4.0、4～6月期 1.6 です。",
+       "大企業のうち製造業は 7.5、非製造業は 4.3 です。国内の景況判断BSI（大企業・全産業）は 3.0 です。",
+       "従業員数判断BSI（12月末、大企業・全産業）は 28.1%ポイントの「不足気味」超で、2011年9月末以降62期連続です。中堅企業は 36.2、中小企業は 30.5 です。"
+      ],
+      "tables": [
+       {
+        "title": "結果の概要（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545178&fileKind=2"
+       },
+       {
+        "title": "統計資料編 BSI項目（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545179&fileKind=0"
+       },
+       {
+        "title": "統計資料編 計数項目（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545180&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-10",
+      "about": "企業に前の四半期と比べた景況や、売上・経常利益・設備投資の計画を尋ねる四半期調査です。BSIは「上昇」と答えた社の割合から「下降」の割合を引いた値です。",
+      "charts": [
+       {
+        "title": "貴社の景況判断BSI（全産業）",
+        "type": "bar",
+        "unit": "%ポイント",
+        "labels": [
+         "大企業",
+         "中堅企業",
+         "中小企業"
+        ],
+        "series": [
+         {
+          "name": "2026年7～9月",
+          "values": [
+           5.3,
+           0.8,
+           -10.9
+          ]
+         },
+         {
+          "name": "2026年10～12月",
+          "values": [
+           5.3,
+           3.5,
+           -3.9
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
   {
    "date": "2026-12-09",
    "items": [
@@ -9978,27 +10106,27 @@
      "id": "PR01_PRCG20_2200000000",
      "name": "国内企業物価指数 総平均",
      "obs": "2026-10",
-     "value": "136.8",
+     "value": "137.2",
      "unit": "2020年=100",
-     "change": "+0.74%"
+     "change": "+0.96%"
     },
     {
      "kind": "release",
      "id": "PR01_PRCG20_2200000000%",
      "name": "国内企業物価指数 前年比",
      "obs": "2026-10",
-     "value": "7.1",
+     "value": "7.4",
      "unit": "%",
-     "change": "+0.300%pt"
+     "change": "+0.500%pt"
     },
     {
      "kind": "release",
      "id": "PR01_PRCG20_2600000000%",
      "name": "輸入物価指数（円ベース）前年比",
      "obs": "2026-10",
-     "value": "24.8",
+     "value": "26.5",
      "unit": "%",
-     "change": "+1.000%pt"
+     "change": "+2.700%pt"
     },
     {
      "kind": "signal",
@@ -13155,7 +13283,7 @@
      "id": "PR01_PRCG20_2200000000",
      "name": "国内企業物価指数 総平均",
      "obs": "2026-09",
-     "value": "135.8",
+     "value": "135.9",
      "unit": "2020年=100",
      "change": "-0.22%"
     },
@@ -13164,7 +13292,7 @@
      "id": "PR01_PRCG20_2200000000%",
      "name": "国内企業物価指数 前年比",
      "obs": "2026-09",
-     "value": "6.8",
+     "value": "6.9",
      "unit": "%",
      "change": "-0.800%pt"
     },
@@ -13175,7 +13303,7 @@
      "obs": "2026-09",
      "value": "23.8",
      "unit": "%",
-     "change": "-1.300%pt"
+     "change": "-1.100%pt"
     },
     {
      "kind": "release",
@@ -14953,32 +15081,6 @@
      "time": "08:50"
     }
    ]
-  },
-  {
-   "date": "2026-09-10",
-   "items": [
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/statistics/set/bffail/sjgb2608.pdf",
-     "name": "フェイルの発生状況（8月）",
-     "url": "https://www.boj.or.jp/statistics/set/bffail/sjgb2608.pdf",
-     "time": "16:30"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/about/pr_events/hontenkoho/hon260910.htm",
-     "name": "「日銀夏休み親子見学会2026」を開催しました（8月20日＜木＞～25日＜火＞）",
-     "url": "https://www.boj.or.jp/about/pr_events/hontenkoho/hon260910.htm",
-     "time": "15:00"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/statistics/bis/yoshi/index.htm",
-     "name": "デリバティブ取引に関する定例市場報告",
-     "url": "https://www.boj.or.jp/statistics/bis/yoshi/index.htm",
-     "time": "08:50"
-    }
-   ]
   }
  ],
  "categories": [
@@ -15003,10 +15105,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-12-09",
-   "date": "2026-12-07",
-   "value": "1.227",
-   "change": "+0.000%pt",
+   "updated": "2026-12-10",
+   "date": "2026-12-08",
+   "value": "1.231",
+   "change": "+0.004%pt",
    "implication": "短期金利の上昇は利上げ・引締め方向のシグナル。一般に債券（特に短中期）価格には下押し、円には上昇（円高）圧力、銀行株には利ざや改善期待でプラス、REIT・不動産や高PERのグロース株には逆風とされる。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -15021,10 +15123,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-09",
-   "date": "2026-12-07",
-   "value": "35,123",
-   "change": "+0.65%",
+   "updated": "2026-12-10",
+   "date": "2026-12-08",
+   "value": "36,231",
+   "change": "+3.15%",
    "implication": "出来高の増加は短期金融市場の取引活発化（金利がつく環境への移行、市場機能の回復）を示すことが多い。直接の価格シグナルではなく、金利変化の裏付けとして見る。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -15039,10 +15141,10 @@
    "unit": "円/ドル",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-09",
-   "date": "2026-12-07",
-   "value": "160.66",
-   "change": "-0.17%",
+   "updated": "2026-12-10",
+   "date": "2026-12-08",
+   "value": "160.53",
+   "change": "-0.08%",
    "implication": "ドル円の上昇（円安）は一般に輸出関連株や外貨建て資産の円換算額にプラス、輸入物価経由で物価上昇圧力となり、日銀の引締め観測を強めることがある。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -15057,10 +15159,10 @@
    "unit": "ドル/ユーロ",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-09",
-   "date": "2026-12-07",
-   "value": "1.0821",
-   "change": "+0.07%",
+   "updated": "2026-12-10",
+   "date": "2026-12-08",
+   "value": "1.0872",
+   "change": "+0.47%",
    "implication": "ユーロドルの上昇はドル全面安を示す。ドル円と合わせて見ると、円安/円高がドル要因か円要因かの切り分けに使える。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -15075,8 +15177,8 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-12-09",
-   "date": "2026-12-07",
+   "updated": "2026-12-10",
+   "date": "2026-12-08",
    "value": "1.5",
    "change": "+0.000%pt",
    "implication": "基準貸付利率は政策金利の変更に連動しやすい。上昇なら利上げ局面入り/継続を示し、影響はコールレート上昇時と同方向でより強い。",
@@ -15309,10 +15411,10 @@
    "unit": "2020年=100",
    "kind": "level",
    "category": "物価",
-   "updated": "2026-11-12",
-   "date": "2026-10",
-   "value": "136.8",
-   "change": "+0.74%",
+   "updated": "2026-12-10",
+   "date": "2026-11",
+   "value": "138",
+   "change": "+0.58%",
    "implication": "企業物価指数の上昇は仕入れコストの上昇を示す（前年比の説明を参照）。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -15327,9 +15429,9 @@
    "unit": "%",
    "kind": "rate",
    "category": "物価",
-   "updated": "2026-11-12",
-   "date": "2026-10",
-   "value": "7.1",
+   "updated": "2026-12-10",
+   "date": "2026-11",
+   "value": "7.7",
    "change": "+0.300%pt",
    "implication": "企業物価の上昇率の高まりは、川下の消費者物価への転嫁を通じて日銀の利上げ観測を強めやすい。一般に債券には逆風、価格転嫁力のある企業には相対的にプラスとされる。",
    "source": [
@@ -15345,10 +15447,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "物価",
-   "updated": "2026-11-12",
-   "date": "2026-10",
-   "value": "24.8",
-   "change": "+1.000%pt",
+   "updated": "2026-12-10",
+   "date": "2026-11",
+   "value": "28",
+   "change": "+1.500%pt",
    "implication": "円ベースの輸入物価の上昇は、円安や資源高による輸入インフレを示す。数か月遅れで企業物価・消費者物価に波及しやすい。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -17461,10 +17563,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-09T21:46+09:00",
+  "checked_at": "2026-12-10T09:01+09:00",
   "counts": {
-   "new": 0,
-   "unchanged": 133,
+   "new": 8,
+   "unchanged": 125,
    "error": 0,
    "stale": 0
   },
