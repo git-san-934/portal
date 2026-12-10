@@ -229,3 +229,4 @@ checked_at,new,unchanged,error,stale,errors
 2026-12-10T09:01+09:00,8,125,0,0,
 2026-12-10T09:19+09:00,0,133,0,0,
 2026-12-10T10:00+09:00,3,130,0,0,KOKKO: 国庫の状況報告書（財務省） HTTPError: HTTP Error 503: Service Unavailable
+2026-12-10T17:46+09:00,0,134,0,0,

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T03:36+00:00",
+ "generated_at": "2026-12-10T17:46+09:00",
  "report_date": "2026-12-10",
  "days": [
   {
@@ -52,10 +52,85 @@
     },
     {
      "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/set/bffail/sjgb2611.pdf",
+     "name": "フェイルの発生状況（11月）",
+     "url": "https://www.boj.or.jp/statistics/set/bffail/sjgb2611.pdf",
+     "time": "16:30"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/research/imes/dps/dps261210.htm",
+     "name": "（論文）金融研究所DPSの掲載について",
+     "url": "https://www.boj.or.jp/research/imes/dps/dps261210.htm",
+     "time": "11:00"
+    },
+    {
+     "kind": "news",
      "id": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
      "name": "企業物価指数（11月）",
      "url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
      "time": "08:50"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00600900",
+     "name": "建築物リフォーム・リニューアル調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00600900",
+     "org": "国土交通省",
+     "status": "新着",
+     "info": "https://www.mlit.go.jp/sogoseisaku/jouhouka/sosei_jouhouka_tk4_000021.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-10",
+      "toukei": "00600900",
+      "name": "建築物リフォーム・リニューアル調査",
+      "org": "国土交通省",
+      "period": "2026年度7～9月期",
+      "headline": "7～9月期のリフォーム・リニューアル受注高は 48,842.3億円で、前年同期比 7.357%増でした。住宅は 25.41%減、非住宅建築物は 21.08%増です。",
+      "points": [
+       "住宅の受注高は 10,017.1億円（前年同期比 ▲25.41%）、非住宅建築物は 38,825.2億円（同 21.08%増）です。",
+       "2026年度上半期の合計は 99,268.9億円（前年同期比 14.68%増）で、住宅 20,824.4億円（▲17.12%）、非住宅 78,444.5億円（27.68%増）です。",
+       "住宅の改装・改修は 7,592億円（▲28.66%）、維持・修理は 1,902億円（▲20.57%）でした。"
+      ],
+      "tables": [
+       {
+        "title": "公表資料（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545141&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-10",
+      "about": "建設業者が受注した建築物の増築・改築・改装・維持修理の工事を、住宅と非住宅に分けて四半期ごとに集計する統計です。",
+      "charts": [
+       {
+        "title": "リフォーム・リニューアル受注高（7～9月期）",
+        "type": "bar",
+        "unit": "億円",
+        "labels": [
+         "2024年度",
+         "2025年度",
+         "2026年度"
+        ],
+        "series": [
+         {
+          "name": "住宅",
+          "values": [
+           10132.1,
+           13429.2,
+           10017.1
+          ]
+         },
+         {
+          "name": "非住宅建築物",
+          "values": [
+           24015.2,
+           32066.0,
+           38825.2
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "kind": "estat",
@@ -108,6 +183,132 @@
         ]
        }
       ]
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00600130",
+     "name": "建設工事受注動態統計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00600130",
+     "org": "国土交通省",
+     "status": "新着",
+     "info": "https://www.mlit.go.jp/statistics/details/kkoji_list.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-10",
+      "toukei": "00600130",
+      "name": "建設工事受注動態統計調査",
+      "org": "国土交通省",
+      "period": "2026年10月",
+      "headline": "2026年10月分の建設工事受注動態統計（受注高の時系列・業種別・地域別など17表）が公表されました。",
+      "points": [
+       "受注高の表はファイルの内容を読み取れなかったため、ここでは公表の事実のみ載せています。",
+       "一般に、建設受注は設備投資や公共投資の先行きを見る材料の一つとされます。"
+      ],
+      "tables": [
+       {
+        "title": "受注高時系列（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545385&fileKind=0"
+       },
+       {
+        "title": "業種別受注高（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545387&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-10",
+      "about": "建設業者の毎月の受注高を、発注者・業種・地域・工事の種類別に集計する統計です。"
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00500227",
+     "name": "畜産物流通調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00500227",
+     "org": "農林水産省",
+     "status": "新着",
+     "info": "https://www.maff.go.jp/j/tokei/kouhyou/tikusan_ryutu/index.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-10",
+      "toukei": "00500227",
+      "name": "畜産物流通調査（と畜場 日別速報）",
+      "org": "農林水産省",
+      "period": "2026年11月24～30日",
+      "headline": "11月24～26日の全国のと畜頭数（推計値）は、豚が 1日 68,300～73,300頭、成牛が 4,810～5,640頭でした。",
+      "points": [
+       "推計値で、11月24日は豚 73,300頭・成牛 5,640頭、25日は豚 68,300頭・成牛 5,520頭、26日は豚 70,200頭・成牛 4,810頭でした。",
+       "26日の成牛のうち和牛は、めす 1,340頭・去勢 1,400頭です（推計値）。",
+       "11月27日と30日の表も同時に公表されています。"
+      ],
+      "tables": [
+       {
+        "title": "日別 全国（11月24日）CSV",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545338&fileKind=1"
+       },
+       {
+        "title": "日別 全国（11月26日）CSV",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545340&fileKind=1"
+       }
+      ],
+      "analyzed_on": "2026-12-10",
+      "about": "全国のと畜場で処理された豚・牛の頭数を日別に速報する統計です。推計値は調査対象外の施設を含めて全国分を推計した値です。",
+      "charts": [
+       {
+        "title": "豚のと畜頭数（全国・推計値）",
+        "type": "bar",
+        "unit": "頭",
+        "labels": [
+         "11/24",
+         "11/25",
+         "11/26"
+        ],
+        "series": [
+         {
+          "name": "豚",
+          "values": [
+           73300,
+           68300,
+           70200
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00450192",
+     "name": "食肉検査等情報還元調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450192",
+     "org": "厚生労働省",
+     "status": "更新",
+     "info": "https://www.mhlw.go.jp/toukei/list/113-1.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-10",
+      "toukei": "00450192",
+      "name": "食肉検査等情報還元調査",
+      "org": "厚生労働省",
+      "period": "2024年度ほか",
+      "headline": "2024年度の化製場の施設実数は全国 1,004、畜舎・家きん舎は 7,674 でした（2022～2024年度の表も更新）。",
+      "points": [
+       "化製場の施設実数は全国 1,004 で、兵庫県が 667、東京都が 71、和歌山県が 54 です。種類別の延べ数 1,142 のうち皮革が 783 を占めます。",
+       "畜舎及び家きん舎は全国 7,674 で、犬 3,239、牛 2,015、豚 1,388、馬 472、鶏・あひる 379 などです。宮崎県が 875 と最も多くなっています。",
+       "一般に、畜産関連の施設や検査の統計は食肉の供給体制を見る材料の一つとされ、市場への影響は限られるとみられます。"
+      ],
+      "tables": [
+       {
+        "title": "第８表 化製場及び魚介類鳥類等製造貯蔵施設（2024年度）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040360988&fileKind=0"
+       },
+       {
+        "title": "第10表 畜舎及び家きん舎数（2024年度）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040360990&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-10",
+      "about": "と畜場や食鳥処理場での検査結果、化製場・死亡獣畜取扱場・畜舎などの施設数を自治体別にまとめた統計です。"
      }
     },
     {
@@ -15516,7 +15717,7 @@
    "unit": "%",
    "kind": "rate",
    "category": "物価",
-   "updated": null,
+   "updated": "2026-12-10",
    "date": "2026-11",
    "value": "15.2",
    "change": "-1.700%pt",
@@ -17632,18 +17833,16 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-10T10:00+09:00",
+  "checked_at": "2026-12-10T17:46+09:00",
   "counts": {
-   "new": 3,
-   "unchanged": 130,
+   "new": 0,
+   "unchanged": 134,
    "error": 0,
    "stale": 0
   },
-  "total": 133,
+  "total": 134,
   "problems": [],
-  "other_errors": [
-   "KOKKO: 国庫の状況報告書（財務省） HTTPError: HTTP Error 503: Service Unavailable"
-  ]
+  "other_errors": []
  },
  "trade_updated": "2026-11-27",
  "tankan_latest": "2026-09",

@@ -1,15 +1,13 @@
 {
- "checked_at": "2026-12-10T10:00+09:00",
+ "checked_at": "2026-12-10T17:46+09:00",
  "date": "2026-12-10",
  "counts": {
-  "new": 3,
-  "unchanged": 130,
+  "new": 0,
+  "unchanged": 134,
   "error": 0,
   "stale": 0
  },
- "errors": [
-  "KOKKO: 国庫の状況報告書（財務省） HTTPError: HTTP Error 503: Service Unavailable"
- ],
+ "errors": [],
  "series": {
   "FM01_STRDCLUCON": {
    "name": "無担保コールO/N物レート（平均）",
@@ -184,7 +182,7 @@
    "db": "MOF",
    "code": "JGB2Y",
    "freq": "D",
-   "state": "new",
+   "state": "unchanged",
    "latest": "2026-12-09",
    "last_new": "2026-12-10",
    "last_ok": "2026-12-10",
@@ -196,7 +194,7 @@
    "db": "MOF",
    "code": "JGB10Y",
    "freq": "D",
-   "state": "new",
+   "state": "unchanged",
    "latest": "2026-12-09",
    "last_new": "2026-12-10",
    "last_ok": "2026-12-10",
@@ -208,7 +206,7 @@
    "db": "MOF",
    "code": "JGB30Y",
    "freq": "D",
-   "state": "new",
+   "state": "unchanged",
    "latest": "2026-12-09",
    "last_new": "2026-12-10",
    "last_ok": "2026-12-10",
@@ -243,6 +241,18 @@
    "name": "輸入物価指数（円ベース）前年比",
    "db": "PR01",
    "code": "PRCG20_2600000000%",
+   "freq": "M",
+   "state": "unchanged",
+   "latest": "2026-11",
+   "last_new": "2026-12-10",
+   "last_ok": "2026-12-10",
+   "fail_streak": 0,
+   "error": null
+  },
+  "PR01_PRCG20_2400000000%": {
+   "name": "輸出物価指数（円ベース）前年比",
+   "db": "PR01",
+   "code": "PRCG20_2400000000%",
    "freq": "M",
    "state": "unchanged",
    "latest": "2026-11",
