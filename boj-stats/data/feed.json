@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-10T20:37+09:00",
- "report_date": "2026-12-10",
+ "generated_at": "2026-12-11T00:23+09:00",
+ "report_date": "2026-12-11",
  "days": [
   {
    "date": "2026-12-10",
@@ -15300,39 +15300,6 @@
      "time": "10:00"
     }
    ]
-  },
-  {
-   "date": "2026-09-11",
-   "items": [
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/about/organization/policyboard/pb_geppo/pbgp2607.htm",
-     "name": "日本銀行政策委員会月報（令和8年7月号）",
-     "url": "https://www.boj.or.jp/about/organization/policyboard/pb_geppo/pbgp2607.htm",
-     "time": "16:30"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/paym/intlact_pm/cpss/cpss260911a.htm",
-     "name": "BIS決済・市場インフラ委員会及び証券監督者国際機構による市中協議文書「サイバーレジリエンス実用ツール集: FMIのための実務的考慮事項」及び「『金融市場インフラ（FMI）のサードパーティ業者への依存: 課題およびリスク』に関するディスカッション・ペーパー」の公表について",
-     "url": "https://www.boj.or.jp/paym/intlact_pm/cpss/cpss260911a.htm",
-     "time": "15:00"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/about/press/kaiken_2026/kk260911a.pdf",
-     "name": "【記者会見】増審議委員（福井、9月10日分）",
-     "url": "https://www.boj.or.jp/about/press/kaiken_2026/kk260911a.pdf",
-     "time": "13:50"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2608.pdf",
-     "name": "企業物価指数（8月）",
-     "url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2608.pdf",
-     "time": "08:50"
-    }
-   ]
   }
  ],
  "categories": [
@@ -17833,7 +17800,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-10T20:37+09:00",
+  "checked_at": "2026-12-11T00:23+09:00",
   "counts": {
    "new": 0,
    "unchanged": 134,
