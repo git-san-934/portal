@@ -21,6 +21,7 @@ https://git-san-934.github.io/portal/boj-stats/
 | `pipeline/reports/releases_log.csv` | 公表を見つけた日の記録 |
 | `tankan.html`, `assets/tankan.js` | 短観(概要)の業況判断DIなどの推移。`pipeline/data/tankan.json`(`pipeline/fetch_tankan.py` が作る)を読む。2021年3月調査以降は短観(概要)の zip、2020年9月調査以前(1995年3月調査〜)の判断DIは日銀APIの全国短観・判断項目から一度だけ取り込む(2004年3月調査で断層)。企業の物価見通しは同じAPIから2014年3月調査以降 |
 | `kokko.html`, `assets/kokko.js` | 国庫の状況(国のお金の出入り・政府預金・国債の発行と償還・政府短期証券)。`pipeline/data/kokko.json`(`pipeline/fetch_kokko.py` が作る)を読む。長期の月次(1983年4月〜)は日銀APIの財政資金収支(DB "PF01")、内訳の詳しい表は財務省「国庫の状況報告書」の各四半期の別表 Excel(令和5年度第1・四半期〜) |
+| `cgpi.html`, `assets/cgpi.js` | 企業物価指数の内訳(国内企業物価指数の23類別)。総平均の前年比への寄与度の積み上げ棒(7つにまとめ、2021年1月〜)、類別の一覧(前年比・寄与度・前月比)、選んだ類別の指数・前年比、23類別の小さなグラフ。`pipeline/data/cgpi.json`(`pipeline/fetch_cgpi.py` が作る)を読む |
 
 ## 更新
 
