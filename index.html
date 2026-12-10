@@ -112,20 +112,23 @@
       line-height: 1.8;
     }
   </style>
-  <link rel="stylesheet" href="market-today/assets/widget.css" />
 </head>
 <body>
   <div class="wrap">
-    <!-- 今日の株式市場(平日 15:30 の取引終了のあとに GitHub Actions が market-today/data/summary.json を更新) -->
-    <section class="mt" id="market-today" data-base="market-today/" aria-label="今日の株式市場">
-      <p class="mt-error">今日の株式市場を読みこみ中…</p>
-    </section>
     <header>
       <h1>わたしのアプリ</h1>
       <p>自分で作ったアプリの入口です</p>
     </header>
 
     <main class="apps">
+      <a class="app-card" href="market-today/">
+        <span class="icon" aria-hidden="true">🗾</span>
+        <span class="body">
+          <h2>今日の株式市場</h2>
+          <p>日経平均・ドル円などを、グラフとやさしいまとめで。平日15:30の取引終了のあとに毎日更新</p>
+        </span>
+        <span class="go">開く</span>
+      </a>
       <a class="app-card" href="nikkei-per/">
         <span class="icon" aria-hidden="true">⚖️</span>
         <span class="body">
@@ -313,6 +316,5 @@
       入力した内容が他の人に見られることはありません。
     </footer>
   </div>
-  <script src="market-today/assets/widget.js" defer></script>
 </body>
 </html>

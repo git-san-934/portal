@@ -11,7 +11,7 @@ https://git-san-934.github.io/portal/
 ## 中身
 
 - `index.html` — 入口ページ本体。1ファイルだけで動きます。
-- `market-today/` — ページのいちばん上の「今日の株式市場」欄。日経平均・ドル円・長期金利・原油・日経平均VI・信用評価損益率・裁定買い残を、中学生にもわかるグラフとまとめコメントで出します。GitHub Actions が平日 15:30 の取引終了のあと(15:50・17:40・18:50・20:45 と、材料データの更新時)に作り直します。詳細は `market-today/README.md` を参照。
+- `market-today/` — 掲載アプリの1つ「今日の株式市場」の本体(一覧のいちばん上)。日経平均・ドル円・長期金利・原油・日経平均VI・信用評価損益率・裁定買い残を、中学生にもわかるグラフとまとめコメントで出します。GitHub Actions が平日 15:30 の取引終了のあと(15:50・17:40・18:50・20:45 と、材料データの更新時)に作り直します。詳細は `market-today/README.md` を参照。
 - `tse-chart-scroll/` — 掲載アプリの1つ「東証チャートスクロール」の本体(このリポジトリ内に同梱)。詳細は `tse-chart-scroll/README.md` を参照。
 - `holdings/` — 掲載アプリの1つ「持ち株チェック」の本体(このリポジトリ内に同梱)。毎日のチェック結果は `holdings/data/check.json`、株価データは GitHub Actions が平日に自動更新します。詳細は `holdings/README.md` を参照。
 - `news/` — 「持ち株の新着情報」のデータを集める仕組み。2026-12-01 から画面は「ホームページの新着チェック」の「ニュース・開示」タブに統合し、ポータルの一覧からは外した(`news/` を開くとそのタブへ転送)。本体(このリポジトリ内に同梱)。持ち株の公式サイトのニュースと EDINET(米国株は SEC)の提出書類を GitHub Actions が毎日 1:00・5:41・6:41・7:41・8:23・12:45・15:45 に集めます。詳細は `news/README.md` を参照。
@@ -33,6 +33,7 @@ https://git-san-934.github.io/portal/
 
 | アプリ | リンク先 |
 |---|---|
+| 今日の株式市場 | https://git-san-934.github.io/portal/market-today/ |
 | ユーチューブ要約 | https://git-san-934.github.io/youtube-yoyaku/ |
 | 日経4.3ブル 暴落買いナビ | https://git-san-934.github.io/portal/nikkei43/ |
 | 日経平均PER 買い時・売り時 | https://git-san-934.github.io/portal/nikkei-per/ |

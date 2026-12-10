@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>今日の株式市場</title>
+  <meta name="description" content="日経平均・ドル円などを、中学生にもわかるグラフとまとめで。平日15:30の取引終了のあとに毎日更新" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card-bg: #ffffff;
+      --text: #23201b;
+      --text-sub: #6b645a;
+      --border: #e5e0d6;
+      --accent: #c8502d;
+      --accent-text: #ffffff;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1a17;
+        --card-bg: #262320;
+        --text: #f0ece4;
+        --text-sub: #a89f92;
+        --border: #38342e;
+        --accent: #e0662f;
+        --accent-text: #1c1a17;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN",
+        "Yu Gothic", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 1.25rem 1.25rem 4rem;
+    }
+    .wrap { max-width: 30rem; margin: 0 auto; }
+    .back { display: inline-block; color: var(--text-sub); font-size: 0.9rem; text-decoration: none; margin-bottom: 0.8rem; }
+    .back:hover { color: var(--accent); }
+  </style>
+  <link rel="stylesheet" href="assets/widget.css" />
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../">← わたしのアプリ</a>
+    <!-- データは平日 15:30 の取引終了のあとに GitHub Actions が data/summary.json を作り直す -->
+    <section class="mt" id="market-today" data-base="./" aria-label="今日の株式市場">
+      <p class="mt-error">今日の株式市場を読みこみ中…</p>
+    </section>
+  </div>
+  <script src="assets/widget.js" defer></script>
+</body>
+</html>
