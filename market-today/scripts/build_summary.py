@@ -17,6 +17,7 @@ GitHub Actions(.github/workflows/update-market-today.yml)が平日 15:30 の大�
 
   python market-today/scripts/build_summary.py          # summary.json を書き出す
   python market-today/scripts/build_summary.py --check  # 書き出さずに中身を表示するだけ
+  python market-today/scripts/build_summary.py --force  # 中身が同じでも書き出す(「今すぐ更新」用)
 """
 
 import csv
@@ -378,7 +379,8 @@ def main():
         print(json.dumps({k: v for k, v in out.items() if k != "charts"}, ensure_ascii=False, indent=1))
         return
     old = read_json(OUT_PATH) if OUT_PATH.exists() else None
-    if old and {k: v for k, v in old.items() if k != "generated_at"} == {
+    # --force(「今すぐ更新」から): 数字が同じでも更新時刻を入れて書き出す(ページが「できた」とわかるように)
+    if "--force" not in sys.argv and old and {k: v for k, v in old.items() if k != "generated_at"} == {
         k: v for k, v in out.items() if k != "generated_at"
     }:
         print("中身に変化なし。書き出しません")

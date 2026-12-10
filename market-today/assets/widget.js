@@ -146,7 +146,7 @@
       '<p class="mt-how">線が上にいくほど「円安」(1ドルを買うのに円がたくさんいる)、下にいくほど「円高」。</p>' +
       "<h4 style=\"margin-top:.9rem;font-size:1rem\">まとめ</h4>" + list(fx) + "</section>" +
 
-      '<div class="mt-foot">' + esc(upd) + " に更新(平日 15:30 の取引終了のあとに自動で更新)。" + esc(d.note) +
+      '<div class="mt-foot">' + esc(upd) + " に更新(平日 15:30 の取引終了のあとに自動で更新。上の「今すぐ更新」でも更新できます)。" + esc(d.note) +
       "<details><summary>データの出どころ</summary>" + d.sources.map(esc).join("<br>") + "</details></div>";
 
     lineChart(document.getElementById("mt-nk"), d.charts.nikkei,
@@ -155,10 +155,57 @@
       function (v) { return v.toFixed(2) + "円"; }, "ドル円");
   }
 
-  fetch(base + "data/summary.json", { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
-    .catch(function () {
-      root.innerHTML = '<p class="mt-error">今日の株式市場のデータを読みこめませんでした。少したってから開き直してください。</p>';
+  var current = null; // いま表示している summary.json の generated_at
+
+  function load() {
+    // GitHub Pages や途中のキャッシュに古いものが残らないよう、毎回ちがう URL で取りに行く
+    return fetch(base + "data/summary.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { current = d.generated_at; render(d); return d; })
+      .catch(function () {
+        if (!current) {
+          root.innerHTML = '<p class="mt-error">今日の株式市場のデータを読みこめませんでした。少したってから開き直してください。</p>';
+        }
+      });
+  }
+
+  // 「最新データを読み込む」
+  var reloadBtn = document.getElementById("mt-reload");
+  if (reloadBtn) {
+    reloadBtn.addEventListener("click", function () {
+      reloadBtn.disabled = true;
+      load().then(function () { reloadBtn.disabled = false; });
     });
+  }
+
+  // 「今すぐ更新」: 更新依頼の Issue を作る画面を開く。所有者が作ると Actions がその時点の最新の数字で
+  // まとめを作り直す(.github/workflows/request-market-today-update.yml)。トークンはページに置かない。
+  // 押したあとはこのページで数十秒ごとに確かめ、新しいまとめができたら自動で入れかえる
+  var refresh = document.getElementById("mt-refresh");
+  if (refresh) {
+    var q = new URLSearchParams({
+      title: "今日の株式市場を更新",
+      body: "今日の株式市場の「今すぐ更新」から作成。\n\nこのまま「Create」(または「Submit new issue」)を押すと、押した時点の最新の数字で2〜5分ほどでまとめを作り直します。",
+    });
+    refresh.href = "https://github.com/git-san-934/portal/issues/new?" + q.toString();
+    refresh.addEventListener("click", function () {
+      var note = document.getElementById("mt-note");
+      var before = current, tries = 0;
+      if (note) { note.textContent = "GitHub で「Create」を押してください。できあがるのを待っています…(このページは開いたままで)"; note.classList.add("busy"); }
+      var timer = setInterval(function () {
+        tries += 1;
+        load().then(function () {
+          if (current && current !== before) {
+            clearInterval(timer);
+            if (note) { note.textContent = "最新の数字に入れかえました(" + current.replace("T", " ").slice(0, 16) + ")"; note.classList.remove("busy"); }
+          } else if (tries >= 30) { // 15分待ってもできなければあきらめる
+            clearInterval(timer);
+            if (note) { note.textContent = "まだできあがっていません。少したってから「最新データを読み込む」を押してください。"; note.classList.remove("busy"); }
+          }
+        });
+      }, 30000);
+    });
+  }
+
+  load();
 })();
