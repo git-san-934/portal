@@ -1,0 +1,107 @@
+/* ポータルのいちばん上「今日の株式市場」欄 */
+.mt {
+  --mt-up: #c8303a;
+  --mt-down: #2f5fb3;
+  --mt-line: #c8502d;
+  --mt-grid: #e5e0d6;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+@media (prefers-color-scheme: dark) {
+  .mt {
+    --mt-up: #f07a82;
+    --mt-down: #82a8ef;
+    --mt-line: #e0662f;
+    --mt-grid: #38342e;
+  }
+}
+
+/* シート0: 表紙(今日の Japan + 日付) */
+.mt-cover {
+  position: relative;
+  padding: 1.1rem 1.2rem 1rem;
+  background:
+    radial-gradient(circle at 78% 40%, rgba(255, 255, 255, 0.55) 0 18%, transparent 19%),
+    linear-gradient(135deg, #e9b46a 0%, #d9d38f 22%, #a7d3a2 38%, #8ec8e6 60%, #5aa7d9 100%);
+  color: #23201b;
+}
+.mt-cover h2 { font-size: 1.5rem; color: #b3120f; letter-spacing: 0.04em; line-height: 1.3; }
+.mt-cover .mt-date { font-size: 1.05rem; font-weight: 700; color: #b3120f; margin-top: 0.2rem; }
+.mt-cover .mt-headline {
+  margin-top: 0.6rem;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 0.6rem;
+  padding: 0.45rem 0.7rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.mt-cover .mt-japan { position: absolute; right: 0.9rem; top: 0.7rem; font-size: 2.2rem; }
+
+.mt-sec { padding: 1rem 1.2rem 0.2rem; }
+.mt-sec + .mt-sec { border-top: 1px solid var(--border); }
+.mt-sec h3 {
+  font-size: 1.1rem;
+  background: #fbd3f5;
+  color: #23201b;
+  border-radius: 0.4rem;
+  padding: 0.15rem 0.6rem;
+  display: inline-block;
+}
+@media (prefers-color-scheme: dark) {
+  .mt-sec h3 { background: #5a3354; color: #f0ece4; }
+}
+.mt-sub { font-size: 0.82rem; color: var(--text-sub); margin-top: 0.3rem; }
+
+/* グラフ */
+.mt-chart { position: relative; margin-top: 0.5rem; }
+.mt-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mt-chart .grid { stroke: var(--mt-grid); stroke-width: 1; }
+.mt-chart .axis { fill: var(--text-sub); font-size: 11px; }
+.mt-chart .line { fill: none; stroke: var(--mt-line); stroke-width: 2; stroke-linejoin: round; }
+.mt-chart .area { fill: var(--mt-line); opacity: 0.1; }
+.mt-chart .dot { fill: var(--mt-line); stroke: var(--card-bg); stroke-width: 2; }
+.mt-chart .mark { fill: var(--text); font-size: 11px; font-weight: 700; paint-order: stroke; stroke: var(--card-bg); stroke-width: 4px; stroke-linejoin: round; }
+.mt-chart .mark-sub { fill: var(--text-sub); font-size: 10px; }
+.mt-chart .hair { stroke: var(--text-sub); stroke-width: 1; stroke-dasharray: 3 3; }
+.mt-tip {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  background: var(--text);
+  color: var(--card-bg);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.4rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.mt-how { font-size: 0.78rem; color: var(--text-sub); margin-top: 0.1rem; }
+
+/* 数字の表 */
+.mt-table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.9rem; }
+.mt-table th, .mt-table td { padding: 0.5rem 0.2rem; border-bottom: 1px solid var(--border); vertical-align: top; text-align: left; }
+.mt-table thead th { font-size: 0.75rem; color: var(--text-sub); font-weight: 400; padding-top: 0; }
+.mt-table td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mt-table .nm { font-weight: 700; }
+.mt-table .easy { display: block; font-size: 0.76rem; color: var(--text-sub); font-weight: 400; line-height: 1.5; margin-top: 0.1rem; }
+.mt-table .when { display: block; font-size: 0.7rem; color: var(--text-sub); }
+.mt-up { color: var(--mt-up); font-weight: 700; }
+.mt-down { color: var(--mt-down); font-weight: 700; }
+.mt-flat { color: var(--text-sub); }
+
+/* まとめ */
+.mt-summary { list-style: none; margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.mt-summary li {
+  font-size: 0.95rem;
+  padding-left: 1.4rem;
+  position: relative;
+}
+.mt-summary li::before { content: "💡"; position: absolute; left: 0; top: 0; font-size: 0.85rem; }
+.mt-foot { font-size: 0.72rem; color: var(--text-sub); padding: 0.8rem 1.2rem 1rem; line-height: 1.6; }
+.mt-foot summary { cursor: pointer; }
+.mt-error { padding: 1rem 1.2rem; color: var(--text-sub); font-size: 0.9rem; }
