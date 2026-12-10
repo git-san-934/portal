@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-10T06:43+09:00",
+ "updated_at": "2026-12-10T15:09+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -984,6 +984,14 @@
     "https://www.nippon-chem.co.jp/news/feed/"
    ],
    "items": [
+    {
+     "date": "2026-12-10",
+     "time": "09:11",
+     "title": "自己株券買付状況報告書(法24条の6第1項に基づくもの)",
+     "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMLG",
+     "source": "edinet",
+     "first_seen": "2026-12-10T15:09+09:00"
+    },
     {
      "date": "2026-12-04",
      "title": "自己株式の取得状況に関するお知らせ",
