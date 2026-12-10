@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-10T15:09+09:00",
+ "updated_at": "2026-12-10T18:00+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -731,6 +731,13 @@
     "https://www.kioxia-holdings.com/ja-jp/ir/news.html"
    ],
    "items": [
+    {
+     "date": "2026-12-10",
+     "title": "CDP「気候変動」「水セキュリティ」の2分野で最高評価の「Aリスト企業」に選定",
+     "url": "https://www.kioxia-holdings.com/ja-jp/news/2026/20261210-1.html",
+     "source": "official",
+     "first_seen": "2026-12-10T18:00+09:00"
+    },
     {
      "date": "2026-12-04",
      "title": "自己株式の取得枠設定に関するお知らせ",
