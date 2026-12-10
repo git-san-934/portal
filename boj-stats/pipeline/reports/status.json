@@ -1,13 +1,15 @@
 {
- "checked_at": "2026-12-10T09:19+09:00",
+ "checked_at": "2026-12-10T10:00+09:00",
  "date": "2026-12-10",
  "counts": {
-  "new": 0,
-  "unchanged": 133,
+  "new": 3,
+  "unchanged": 130,
   "error": 0,
   "stale": 0
  },
- "errors": [],
+ "errors": [
+  "KOKKO: 国庫の状況報告書（財務省） HTTPError: HTTP Error 503: Service Unavailable"
+ ],
  "series": {
   "FM01_STRDCLUCON": {
    "name": "無担保コールO/N物レート（平均）",
@@ -182,9 +184,9 @@
    "db": "MOF",
    "code": "JGB2Y",
    "freq": "D",
-   "state": "unchanged",
-   "latest": "2026-12-08",
-   "last_new": "2026-12-09",
+   "state": "new",
+   "latest": "2026-12-09",
+   "last_new": "2026-12-10",
    "last_ok": "2026-12-10",
    "fail_streak": 0,
    "error": null
@@ -194,9 +196,9 @@
    "db": "MOF",
    "code": "JGB10Y",
    "freq": "D",
-   "state": "unchanged",
-   "latest": "2026-12-08",
-   "last_new": "2026-12-09",
+   "state": "new",
+   "latest": "2026-12-09",
+   "last_new": "2026-12-10",
    "last_ok": "2026-12-10",
    "fail_streak": 0,
    "error": null
@@ -206,9 +208,9 @@
    "db": "MOF",
    "code": "JGB30Y",
    "freq": "D",
-   "state": "unchanged",
-   "latest": "2026-12-08",
-   "last_new": "2026-12-09",
+   "state": "new",
+   "latest": "2026-12-09",
+   "last_new": "2026-12-10",
    "last_ok": "2026-12-10",
    "fail_streak": 0,
    "error": null
