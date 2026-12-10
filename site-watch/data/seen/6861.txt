@@ -26566,6 +26566,7 @@ https://www.keyence.co.jp/ss/general/manufacture-tips/5whys.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/7qc-tools.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/7waste.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/against-heat.jsp
+https://www.keyence.co.jp/ss/general/manufacture-tips/ai-inspection.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/arrangement.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/automation-consideration.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/battery.jsp
@@ -26604,6 +26605,8 @@ https://www.keyence.co.jp/ss/general/manufacture-tips/iot-device.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/kpt.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/kyt.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/lp/download_manufacturing-subsidy_01.jsp
+https://www.keyence.co.jp/ss/general/manufacture-tips/lp/feedback.jsp
+https://www.keyence.co.jp/ss/general/manufacture-tips/lp/feedback_thanks.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/m-shel.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/machine-tools.jsp
 https://www.keyence.co.jp/ss/general/manufacture-tips/measures_cold.jsp
