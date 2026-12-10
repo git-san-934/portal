@@ -1,0 +1,74 @@
+name: 今日の株式市場まとめ更新
+
+# ポータルのいちばん上「今日の株式市場」欄(market-today/data/summary.json)を作り直す。
+# 東京市場の取引が終わる 15:30 のあとに動かす。材料のデータはほかのアプリが夕方〜夜に順に
+# 取りに行くので(日経平均PER: 15:44〜20:24、日銀統計の新着: 18:30)、何回か作り直す。
+# 中身が変わらなければコミットしない。
+on:
+  schedule:
+    # cron は UTC = JST − 9時間。GitHub 側の混雑で数分〜数十分遅れることがあります
+    - cron: "50 6 * * 1-5" # 15:50 JST
+    - cron: "40 8 * * 1-5" # 17:40 JST
+    - cron: "50 9 * * 1-5" # 18:50 JST
+    - cron: "45 11 * * 1-5" # 20:45 JST
+  # 材料のデータ(日経平均PER・日銀統計)が更新されたら、すぐ作り直す
+  workflow_run:
+    workflows: ["日経平均PER更新", "日銀統計の新着 データ更新"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - market-today/scripts/**
+      - .github/workflows/update-market-today.yml
+
+permissions:
+  contents: write # summary.json をコミットする
+  actions: write # 更新後に Pages のデプロイを起動する
+
+concurrency:
+  group: market-today-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # 順番待ちしていた実行でも、ほかのアプリがコミットした最新のデータから作る
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name != 'pull_request' && 'main' || '' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "yfinance>=0.2.54"
+      # PR では作れるかの確認だけ行い、コミット・デプロイはしない
+      - name: まとめを作る(確認のみ)
+        if: github.event_name == 'pull_request'
+        run: python market-today/scripts/build_summary.py --check
+      - name: まとめを作る
+        if: github.event_name != 'pull_request'
+        run: python market-today/scripts/build_summary.py
+      - name: summary.json をコミット
+        id: commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-today/data/summary.json
+          if git diff --cached --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git commit -m "今日の株式市場まとめを更新 ($(TZ=Asia/Tokyo date '+%F %H:%M'))"
+          # 他のデータ更新のコミットが先に入っていても push できるようにする
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # GITHUB_TOKEN での push では deploy.yml が自動で動かないため、明示的に起動する
+      - name: GitHub Pages を再デプロイ
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
