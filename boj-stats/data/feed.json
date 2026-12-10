@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T17:46+09:00",
+ "generated_at": "2026-12-10T18:39+09:00",
  "report_date": "2026-12-10",
  "days": [
   {
@@ -17833,7 +17833,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-10T17:46+09:00",
+  "checked_at": "2026-12-10T18:39+09:00",
   "counts": {
    "new": 0,
    "unchanged": 134,
@@ -18027,6 +18027,88 @@
        "value": "922,964",
        "unit": "億円",
        "change": "+11.4%",
+       "change_label": "前年比"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cgpi",
+   "href": "cgpi.html",
+   "title": "企業物価指数の内訳(類別の前年比・寄与度・指数)の推移",
+   "updated": "2026-12-10",
+   "obs": "2026年11月分",
+   "note": "寄与度の大きい5類別。寄与度は総平均の前年比への寄与",
+   "rows": [
+    {
+     "name": "国内企業物価指数 総平均(2020年=100)",
+     "lines": [
+      {
+       "label": "",
+       "value": "138.0",
+       "unit": "",
+       "change": "+7.7%",
+       "change_label": "前年比"
+      }
+     ]
+    },
+    {
+     "name": "電力・都市ガス・水道(寄与度 +1.33%pt)",
+     "lines": [
+      {
+       "label": "",
+       "value": "161.4",
+       "unit": "",
+       "change": "+22.0%",
+       "change_label": "前年比"
+      }
+     ]
+    },
+    {
+     "name": "石油・石炭製品(寄与度 +1.26%pt)",
+     "lines": [
+      {
+       "label": "",
+       "value": "182.9",
+       "unit": "",
+       "change": "+20.1%",
+       "change_label": "前年比"
+      }
+     ]
+    },
+    {
+     "name": "農林水産物(寄与度 -1.24%pt)",
+     "lines": [
+      {
+       "label": "",
+       "value": "140.3",
+       "unit": "",
+       "change": "-21.9%",
+       "change_label": "前年比"
+      }
+     ]
+    },
+    {
+     "name": "化学製品(寄与度 +1.18%pt)",
+     "lines": [
+      {
+       "label": "",
+       "value": "130.8",
+       "unit": "",
+       "change": "+15.5%",
+       "change_label": "前年比"
+      }
+     ]
+    },
+    {
+     "name": "非鉄金属(寄与度 +0.93%pt)",
+     "lines": [
+      {
+       "label": "",
+       "value": "247.6",
+       "unit": "",
+       "change": "+21.9%",
        "change_label": "前年比"
       }
      ]
