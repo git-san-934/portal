@@ -2442,6 +2442,7 @@ https://sumitomoelectric.com/jp/press/2026/11/prs139
 https://sumitomoelectric.com/jp/press/2026/11/prs140
 https://sumitomoelectric.com/jp/press/2026/12/prs144
 https://sumitomoelectric.com/jp/press/2026/12/prs145
+https://sumitomoelectric.com/jp/press/2026/12/prs146
 https://sumitomoelectric.com/jp/privacy/index2
 https://sumitomoelectric.com/jp/privacy/mynumber
 https://sumitomoelectric.com/jp/products/air-springs
@@ -4239,6 +4240,7 @@ https://sumitomoelectric.com/jp/sites/japan/files/2026-11/download_documents/yuu
 https://sumitomoelectric.com/jp/sites/japan/files/2026-12/download_documents/prs142.pdf
 https://sumitomoelectric.com/jp/sites/japan/files/2026-12/download_documents/prs144_0.pdf
 https://sumitomoelectric.com/jp/sites/japan/files/2026-12/download_documents/prs145.pdf
+https://sumitomoelectric.com/jp/sites/japan/files/2026-12/download_documents/prs146.pdf
 https://sumitomoelectric.com/jp/smp
 https://sumitomoelectric.com/jp/sustainability
 https://sumitomoelectric.com/jp/sustainability/csr
