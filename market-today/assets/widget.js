@@ -137,7 +137,7 @@
     root.innerHTML =
       '<div class="mt-cover"><span class="mt-japan" aria-hidden="true">🗾</span>' +
       "<h2>今日の Japan</h2>" +
-      '<p class="mt-date">' + esc(longDate(d.market_date) + (d.market_time ? " " + d.market_time : "")) + "</p>" +
+      '<p class="mt-date">' + esc(longDate(d.generated_at.slice(0, 10)) + " " + d.generated_at.slice(11, 16) + " 更新") + "</p>" +
       '<p class="mt-headline">' + esc(d.headline) + "</p></div>" +
 
       '<section class="mt-sec"><h3>今日の株式市場</h3>' +
