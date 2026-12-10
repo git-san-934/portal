@@ -96,6 +96,37 @@ def yahoo(ticker, period="1y"):
     return []
 
 
+def yahoo_latest(ticker):
+    """Yahoo Finance のいちばん新しい5分足 → (日本時間の日付, "HH:MM", 値)。取れないときは None"""
+    try:
+        import yfinance as yf
+        df = yf.download(ticker, period="5d", interval="5m", auto_adjust=False,
+                         actions=False, progress=False, threads=False)
+    except Exception as e:  # noqa: BLE001
+        print(f"{ticker} 5分足: {e}", file=sys.stderr)
+        return None
+    if df is None or df.empty:
+        return None
+    if hasattr(df.columns, "levels"):
+        df.columns = df.columns.get_level_values(0)
+    close = df["Close"].dropna()
+    if close.empty:
+        return None
+    ts = close.index[-1]
+    ts = (ts.tz_localize("UTC") if ts.tzinfo is None else ts).tz_convert("Asia/Tokyo")
+    ts = ts + timedelta(minutes=5)  # 5分足の時刻は足の始まりなので、終わりの時刻にする
+    return ts.date().isoformat(), ts.strftime("%H:%M"), round(float(close.iloc[-1]), 2)
+
+
+def with_latest(rows, latest):
+    """日足 [(日付, 値)] の最後を、いちばん新しい値に入れかえる → (rows, 日付, 時刻)"""
+    if not rows or not latest:
+        return rows, (rows[-1][0] if rows else None), None
+    d, t, v = latest
+    rows = rows[:-1] + [(rows[-1][0], v)]
+    return rows, d, t
+
+
 # ---------------------------------------------------------------- 言葉づくり
 
 
@@ -159,20 +190,31 @@ def nikkei_series():
                 rows.append((d, round(c, 2)))
     rows = rows[-CHART_DAYS:]
     high_low = hl.get(rows[-1][0]) if rows else None
-    return rows, high_low
+    # 何時の数字か: 取引時間中(15:30 まで)に作ったときは Yahoo の最新の値と時刻、引けたあとは終値(15:30)
+    when = "15:30"
+    now = datetime.now(JST)
+    if rows and rows[-1][0] == now.date().isoformat() and now.strftime("%H:%M") < "15:30":
+        latest = yahoo_latest("^N225")
+        if latest and latest[0] == rows[-1][0]:
+            rows[-1] = (rows[-1][0], latest[2])
+            when = latest[1]
+    return rows, high_low, when
 
 
 def usdjpy_series():
+    """→ (rows, 出どころ, 日本時間の日付, 時刻)"""
     rows = [(d, round(c, 2)) for d, _o, _h, _l, c in yahoo("USDJPY=X")]
-    src = "Yahoo Finance(持ち株チェックと同じ)"
-    if len(rows) < 20:
-        rows = read_csv(FX_CSV)
-        src = "日本銀行 ドル円スポット17時(日銀統計の新着)"
-    return rows[-CHART_DAYS:], src
+    if len(rows) >= 20:
+        rows, d, t = with_latest(rows[-CHART_DAYS:], yahoo_latest("USDJPY=X"))
+        return rows, "Yahoo Finance(持ち株チェックと同じ)", d, t
+    rows = read_csv(FX_CSV)[-CHART_DAYS:]
+    return rows, "日本銀行 ドル円スポット17時(日銀統計の新着)", (rows[-1][0] if rows else None), "17:00"
 
 
 def wti_series():
-    return [(d, round(c, 2)) for d, _o, _h, _l, c in yahoo("CL=F", period="1mo")]
+    """→ (rows, 日本時間の日付, 時刻)"""
+    rows = [(d, round(c, 2)) for d, _o, _h, _l, c in yahoo("CL=F", period="1mo")]
+    return with_latest(rows, yahoo_latest("CL=F"))
 
 
 def sentiment_rows(sent, key, pick=None):
@@ -191,10 +233,10 @@ def sentiment_rows(sent, key, pick=None):
 
 
 def build():
-    nk, nk_hl = nikkei_series()
-    fx, fx_src = usdjpy_series()
+    nk, nk_hl, nk_time = nikkei_series()
+    fx, fx_src, fx_date, fx_time = usdjpy_series()
     jgb = read_csv(JGB_CSV)
-    wti = wti_series()
+    wti, wti_date, wti_time = wti_series()
     sent = read_json(SENTIMENT)
     vi = sentiment_rows(sent, "vi")
     hyoka = sentiment_rows(sent, "hyoka")
@@ -215,7 +257,7 @@ def build():
     npct = ndiff / np_ * 100 if np_ else None
     ndir = direction(ndiff, 0)
     indicators.append({
-        "key": "nikkei", "name": "日経平均株価", "date": nd,
+        "key": "nikkei", "name": "日経平均株価", "date": nd, "time": nk_time,
         "value": f"{nv:,.2f}円",
         "change": f"{ndiff:+,.0f}円" if ndiff is not None else "",
         "change_pct": f"{npct:+.2f}%" if npct is not None else "",
@@ -257,7 +299,7 @@ def build():
         fdiff = fv - fp if fp else None
         fdir = direction(fdiff, 0.05)
         indicators.append({
-            "key": "usdjpy", "name": "ドル円", "date": fd,
+            "key": "usdjpy", "name": "ドル円", "date": fx_date or fd, "time": fx_time,
             "value": f"{fv:,.2f}円",
             "change": f"{fdiff:+.2f}円" if fdiff is not None else "",
             "change_pct": f"{fdiff / fp * 100:+.2f}%" if fdiff is not None else "",
@@ -282,7 +324,7 @@ def build():
     if jv is not None:
         jdiff = jv - jp if jp is not None else None
         indicators.append({
-            "key": "jgb10", "name": "長期金利(10年)", "date": jd,
+            "key": "jgb10", "name": "長期金利(10年)", "date": jd, "time": None, "asof": "終値",
             "value": f"{jv:.3f}%",
             "change": f"{jdiff:+.3f}%" if jdiff is not None else "", "change_pct": "",
             "dir": direction(jdiff, 0.0005), "per": "前の日から",
@@ -294,7 +336,7 @@ def build():
     if wv is not None:
         wdiff = wv - wp if wp else None
         indicators.append({
-            "key": "wti", "name": "原油(WTI)", "date": wd,
+            "key": "wti", "name": "原油(WTI)", "date": wti_date or wd, "time": wti_time,
             "value": f"{wv:.2f}ドル",
             "change": f"{wdiff:+.2f}ドル" if wdiff is not None else "",
             "change_pct": f"{wdiff / wp * 100:+.2f}%" if wdiff is not None else "",
@@ -307,7 +349,7 @@ def build():
     if vv is not None:
         vdiff = vv - vp if vp is not None else None
         indicators.append({
-            "key": "vi", "name": "日経平均VI", "date": vd,
+            "key": "vi", "name": "日経平均VI", "date": vd, "time": None, "asof": "終値",
             "value": f"{vv:.1f}",
             "change": f"{vdiff:+.1f}" if vdiff is not None else "", "change_pct": "",
             "dir": direction(vdiff, 0.05), "per": "前の日から",
@@ -328,7 +370,7 @@ def build():
     if hv is not None:
         hdiff = hv - hp if hp is not None else None
         indicators.append({
-            "key": "hyoka", "name": "信用評価損益率", "date": hd,
+            "key": "hyoka", "name": "信用評価損益率", "date": hd, "time": None, "asof": "時点(週1回)",
             "value": f"{hv:.1f}%",
             "change": f"{hdiff:+.1f}%" if hdiff is not None else "", "change_pct": "",
             "dir": direction(hdiff, 0.05), "per": "前の週から",
@@ -344,7 +386,7 @@ def build():
     if av is not None:
         adiff = av - ap if ap is not None else None
         indicators.append({
-            "key": "arbitrage", "name": "裁定買い残", "date": ad,
+            "key": "arbitrage", "name": "裁定買い残", "date": ad, "time": None, "asof": "時点",
             "value": f"{av / 100000:.2f}億株",
             "change": f"{adiff / 10:+,.0f}万株" if adiff is not None else "", "change_pct": "",
             "dir": direction(adiff, 0), "per": "前の日から",
@@ -357,6 +399,7 @@ def build():
     return {
         "generated_at": datetime.now(JST).strftime("%Y-%m-%dT%H:%M+09:00"),
         "market_date": nd,
+        "market_time": nk_time,
         "market_date_label": jdate(nd),
         "headline": headline,
         "comments": comments,

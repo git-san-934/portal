@@ -100,6 +100,13 @@
     svg.addEventListener("pointerleave", leave);
   }
 
+  // 「12/10 15:30の数字」。時刻のない数字(終値・週1回など)は「12/9 終値」のように出す
+  function asOf(r) {
+    if (r.time) return md(r.date) + " " + r.time + "の数字";
+    if (r.asof) return md(r.date) + " " + r.asof;
+    return md(r.date) + "の数字";
+  }
+
   function arrow(dir) {
     return dir === "up" ? "▲" : dir === "down" ? "▼" : dir === "flat" ? "→" : "";
   }
@@ -110,7 +117,7 @@
       var cls = r.dir === "up" ? "mt-up" : r.dir === "down" ? "mt-down" : "mt-flat";
       var word = r.dir === "up" ? "上がった" : r.dir === "down" ? "下がった" : r.dir === "flat" ? "ほぼ同じ" : "";
       h += "<tr><td><span class=\"nm\">" + esc(r.name) + "</span></td>" +
-        '<td class="num">' + esc(r.value) + '<span class="when">' + esc(md(r.date)) + "の数字</span></td>" +
+        '<td class="num">' + esc(r.value) + '<span class="when">' + esc(asOf(r)) + "</span></td>" +
         '<td class="num"><span class="' + cls + '">' + arrow(r.dir) + " " + esc(r.change) + "</span>" +
         (r.change_pct ? '<span class="when">' + esc(r.change_pct) + "</span>" : "") +
         '<span class="when">' + esc(r.per) + (word ? " " + word : "") + "</span></td></tr>";
@@ -130,7 +137,7 @@
     root.innerHTML =
       '<div class="mt-cover"><span class="mt-japan" aria-hidden="true">🗾</span>' +
       "<h2>今日の Japan</h2>" +
-      '<p class="mt-date">' + esc(longDate(d.market_date)) + "</p>" +
+      '<p class="mt-date">' + esc(longDate(d.market_date) + (d.market_time ? " " + d.market_time : "")) + "</p>" +
       '<p class="mt-headline">' + esc(d.headline) + "</p></div>" +
 
       '<section class="mt-sec"><h3>今日の株式市場</h3>' +
