@@ -105,11 +105,11 @@
   }
 
   function table(rows) {
-    var h = '<table class="mt-table"><thead><tr><th>なに?</th><th class="num">今日の数字</th><th class="num">前とくらべて</th></tr></thead><tbody>';
+    var h = '<table class="mt-table"><thead><tr><th>項目</th><th class="num">今日の数字</th><th class="num">前とくらべて</th></tr></thead><tbody>';
     rows.forEach(function (r) {
       var cls = r.dir === "up" ? "mt-up" : r.dir === "down" ? "mt-down" : "mt-flat";
       var word = r.dir === "up" ? "上がった" : r.dir === "down" ? "下がった" : r.dir === "flat" ? "ほぼ同じ" : "";
-      h += "<tr><td><span class=\"nm\">" + esc(r.name) + '</span><span class="easy">' + esc(r.easy) + "</span></td>" +
+      h += "<tr><td><span class=\"nm\">" + esc(r.name) + "</span></td>" +
         '<td class="num">' + esc(r.value) + '<span class="when">' + esc(md(r.date)) + "の数字</span></td>" +
         '<td class="num"><span class="' + cls + '">' + arrow(r.dir) + " " + esc(r.change) + "</span>" +
         (r.change_pct ? '<span class="when">' + esc(r.change_pct) + "</span>" : "") +
