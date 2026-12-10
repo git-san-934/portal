@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-10T12:47+09:00",
+ "updated_at": "2026-12-11T03:20+09:00",
  "latest_price_date": "2026-12-09",
  "rules": {
   "stop_buffer": 0.99,
   "rr": 3.0
  },
  "summary": {
-  "picks": 76,
+  "picks": 79,
   "with_data": 73,
   "avg_ret_pct": 1.13,
   "win_rate_pct": 58.9,
@@ -28,6 +28,45 @@
   "n_20d": 23
  },
  "rows": [
+  {
+   "date": "2026-12-11",
+   "dates": [
+    "2026-12-11"
+   ],
+   "price_date": "2026-12-10",
+   "code": "3321",
+   "name": "ミタチ産業",
+   "rank": 1,
+   "base": null,
+   "analysis_close": 1761,
+   "status": "株価データなし"
+  },
+  {
+   "date": "2026-12-11",
+   "dates": [
+    "2026-12-11"
+   ],
+   "price_date": "2026-12-10",
+   "code": "4097",
+   "name": "高圧ガス工業",
+   "rank": 2,
+   "base": null,
+   "analysis_close": 1302,
+   "status": "株価データなし"
+  },
+  {
+   "date": "2026-12-11",
+   "dates": [
+    "2026-12-11"
+   ],
+   "price_date": "2026-12-10",
+   "code": "1762",
+   "name": "高松コンストラクショングループ",
+   "rank": 3,
+   "base": null,
+   "analysis_close": 4350,
+   "status": "株価データなし"
+  },
   {
    "date": "2026-12-10",
    "dates": [
