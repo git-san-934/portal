@@ -163,6 +163,9 @@ footer { margin-top: 2.5rem; text-align: center; font-size: 0.8rem; color: var(-
 .chart-svg .tick { fill: var(--text-sub); font-size: 15px; }
 .chart-svg .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
 .chart-svg .ma { fill: none; stroke: var(--text-sub); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart-svg .vol { fill: var(--accent); opacity: 0.45; }
+.chart-svg .vol-w { opacity: 0.22; }
+.chart-svg .vol-last { opacity: 0.95; }
 .chart-svg .dot { fill: var(--accent); stroke: var(--card-bg); stroke-width: 1.5; }
 .chart-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.75rem; color: var(--text-sub); margin-top: 0.2rem; }
 .chart-legend .lg-line::before, .chart-legend .lg-ma::before {
@@ -170,3 +173,7 @@ footer { margin-top: 2.5rem; text-align: center; font-size: 0.8rem; color: var(-
 }
 .chart-legend .lg-line::before { border-top: 2px solid var(--accent); }
 .chart-legend .lg-ma::before { border-top: 2px dashed var(--text-sub); }
+.chart-legend .lg-vol::before {
+  content: ""; display: inline-block; width: 0.5em; height: 0.8em; vertical-align: middle; margin-right: 0.3em;
+  background: var(--accent); opacity: 0.6;
+}
