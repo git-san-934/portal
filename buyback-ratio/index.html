@@ -67,6 +67,8 @@
     .reload-btn:disabled { opacity: 0.6; cursor: wait; }
     .refresh-btn { background: var(--card-bg); color: var(--accent); }
     .refresh-note { font-size: 0.8rem; }
+    #growth-link a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    #growth-link a:hover { text-decoration: underline; }
     .dl { display: inline-block; margin-top: 0.75rem; color: var(--accent); }
   </style>
 </head>
@@ -88,6 +90,7 @@
     <section class="panel">
       <h2 id="title"></h2>
       <p class="note" id="desc"></p>
+      <p class="note" id="growth-link" hidden><a href="growth.html">→ 時価総額300億円以下・自社株買い3期連続・3期連続増収の49社の年足チャート（最高PER・最低PERの線つき、最低PER線より割安な順）</a></p>
       <div class="tools">
         <input type="search" id="q" placeholder="銘柄名・コードで絞り込み" aria-label="銘柄名・コードで絞り込み" />
         <label id="flag-wrap" hidden><input type="checkbox" id="flag" /> <span id="flag-label"></span></label>
@@ -197,6 +200,7 @@
     document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.id === id));
     $("title").textContent = cur.name;
     $("desc").textContent = cur.desc;
+    $("growth-link").hidden = id !== "cap";
     try { history.replaceState(null, "", "?tab=" + id); } catch (e) {}
     render();
   }
