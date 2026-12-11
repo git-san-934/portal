@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自社株買い×増収の小型株 PERバンドチャート</title>
+  <meta name="description" content="時価総額300億円以下で3期連続の自社株買いと増収を続ける会社の年足チャートに、過去10年の最高PER・最低PERの株価を重ねたページ" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <style>
+    :root {
+      --bg: #f7f5f0; --card-bg: #ffffff; --text: #23201b; --text-sub: #6b645a;
+      --border: #e5e0d6; --accent: #c8502d; --accent-text: #ffffff; --grid: #eeeae2;
+      --price: #257de0; --hi: #f47230; --lo: #00a888; --up: #1d7a3a; --down: #c0392b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1a17; --card-bg: #262320; --text: #f0ece4; --text-sub: #a89f92;
+        --border: #38342e; --accent: #e0662f; --accent-text: #1c1a17; --grid: #33302b;
+        --price: #338ced; --hi: #e76624; --lo: #00b894; --up: #5cc47e; --down: #f07a6a;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      -webkit-font-smoothing: antialiased; padding: 1rem 0.75rem 3rem;
+    }
+    .wrap { max-width: 56rem; margin: 0 auto; }
+    header { margin-bottom: 1rem; }
+    header a.back { color: var(--text-sub); font-size: 0.9rem; text-decoration: none; }
+    h1 { font-size: 1.4rem; margin-top: 0.25rem; }
+    .note { color: var(--text-sub); font-size: 0.88rem; margin-top: 0.4rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: var(--text-sub); margin: 0.75rem 0; }
+    .legend span::before { content: ""; display: inline-block; width: 1.6rem; height: 0; vertical-align: middle; margin-right: 0.35rem; border-top: 2px solid; }
+    .legend .lp::before { border-color: var(--price); }
+    .legend .lh::before { border-color: var(--hi); border-top-style: dotted; border-top-width: 3px; }
+    .legend .ll::before { border-color: var(--lo); border-top-style: dotted; border-top-width: 3px; }
+    .tools { display: flex; gap: 0.6rem; align-items: center; margin: 0.5rem 0 1rem; }
+    .tools input { flex: 1 1 12rem; padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); font-size: 0.95rem; }
+    .count { font-size: 0.85rem; color: var(--text-sub); }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem 0.75rem 0.4rem; margin-bottom: 0.9rem; }
+    .card h2 { font-size: 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; }
+    .card h2 .rank { color: var(--text-sub); font-weight: 400; font-size: 0.85rem; }
+    .card h2 a { color: var(--text); text-decoration: none; }
+    .card h2 a:hover { color: var(--accent); }
+    .dev { font-size: 0.9rem; font-weight: 600; }
+    .dev.below { color: var(--down); } .dev.above { color: var(--up); }
+    .meta { font-size: 0.8rem; color: var(--text-sub); }
+    .warn { font-size: 0.78rem; color: var(--text-sub); margin-top: 0.15rem; }
+    svg { width: 100%; height: auto; display: block; margin-top: 0.3rem; overflow: visible; }
+    svg text { fill: var(--text-sub); font-size: 11px; }
+    svg .grid { stroke: var(--grid); stroke-width: 1; }
+    svg .price { fill: none; stroke: var(--price); stroke-width: 2; }
+    svg .dot { fill: var(--price); stroke: var(--card-bg); stroke-width: 2; }
+    svg .now { fill: var(--text); stroke: var(--card-bg); stroke-width: 2; }
+    svg .hi { fill: none; stroke: var(--hi); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+    svg .lo { fill: none; stroke: var(--lo); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+    svg .lbl { fill: var(--text); font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="back" href="./?tab=cap">← 自社株買い比率</a>
+      <h1>自社株買い×増収の小型株 PERバンドチャート</h1>
+      <p class="note" id="cond"></p>
+      <p class="note">並び順は「現在の株価が最低PERの線（直近期のEPS×過去10年の最低PER）より何%下にあるか」の順です。マイナスが大きいほど、過去10年で最も低い評価よりさらに安い水準です。</p>
+      <div class="legend"><span class="lp">株価（年末終値・右端は現在値）</span><span class="lh">EPS×最高PER</span><span class="ll">EPS×最低PER</span></div>
+      <p class="note">出典：年末株価は IRBANK の年間値上がり率から逆算（倍率が小数2桁に丸められているため1〜3%程度の誤差）、PER の最高値・最低値は IRBANK の年度別 PER、EPS は有価証券報告書（株式分割調整済み）、現在値は東証株価データベース。投資の判断材料の一つとしてご覧ください。</p>
+    </header>
+    <div class="tools">
+      <input type="search" id="q" placeholder="銘柄名・コードで絞り込み" aria-label="銘柄名・コードで絞り込み" />
+      <span class="count" id="count"></span>
+    </div>
+    <div id="list"><p class="note">読み込み中...</p></div>
+  </div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const yen = (v) => Math.round(v).toLocaleString("ja-JP");
+  const W = 820, H = 250, L = 52, R = 78, T = 12, B = 26;
+  const X0 = Date.UTC(2016, 5, 1), X1 = Date.UTC(2027, 1, 1);
+  const t = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  const xs = (s) => L + (t(s) - X0) / (X1 - X0) * (W - L - R);
+  let rows = [];
+
+  function niceMax(v) {
+    const p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+  }
+
+  function chart(r) {
+    const prices = r.p.map((x) => x[1]);
+    const pmax = Math.max(...prices);
+    const bandHi = r.b.map((x) => x[1]).filter((v) => v != null);
+    const bandLo = r.b.map((x) => x[2]).filter((v) => v != null);
+    // 最高PERの線が極端に高い会社でも株価が潰れないよう、上限は株価の最高値の1.8倍まで
+    const top = niceMax(Math.max(pmax * 1.15, Math.min(Math.max(...bandHi, ...bandLo, 0) * 1.05, pmax * 1.8)));
+    const ys = (v) => T + (1 - v / top) * (H - T - B);
+    const cid = "c" + r.c;
+    const x0 = t(r.p[0][0]) - 200 * 864e5;
+    let g = `<defs><clipPath id="${cid}"><rect x="${L - 4}" y="${T - 4}" width="${W - L - R + 8}" height="${H - T - B + 8}"/></clipPath></defs>`;
+    for (let i = 0; i <= 4; i++) {
+      const v = top * i / 4, y = ys(v);
+      g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${yen(v)}</text>`;
+    }
+    for (let y = 2016; y <= 2025; y++) {
+      const x = xs(y + "-12-31");
+      g += `<text x="${x}" y="${H - 6}" text-anchor="middle">${String(y).slice(2)}末</text>`;
+    }
+    const segs = (k) => {
+      const out = []; let cur = [];
+      r.b.forEach((x) => {
+        if (t(x[0]) < x0) return;
+        if (x[k] == null) { if (cur.length) out.push(cur); cur = []; return; }
+        cur.push(`${xs(x[0]).toFixed(1)},${ys(x[k]).toFixed(1)}`);
+      });
+      if (cur.length) out.push(cur);
+      return out.map((s) => s.length > 1 ? `M${s.join("L")}` : "").join("");
+    };
+    g += `<g clip-path="url(#${cid})">`;
+    g += `<path class="hi" d="${segs(1)}"><title>EPS×最高PER ${r.hi}倍</title></path>`;
+    g += `<path class="lo" d="${segs(2)}"><title>EPS×最低PER ${r.lo}倍</title></path></g>`;
+    g += `<path class="price" d="M${r.p.map((x) => `${xs(x[0]).toFixed(1)},${ys(x[1]).toFixed(1)}`).join("L")}"/>`;
+    r.p.forEach((x, i) => {
+      const last = i === r.p.length - 1;
+      g += `<circle class="${last ? "now" : "dot"}" cx="${xs(x[0])}" cy="${ys(x[1])}" r="${last ? 5 : 3.5}"><title>${last ? "現在" : x[0].slice(0, 4) + "年末"} ${yen(x[1])}円</title></circle>`;
+    });
+    const lx = xs(r.p[r.p.length - 1][0]) + 9;
+    g += `<text class="lbl" x="${lx}" y="${ys(r.cur) + 4}">現在 ${yen(r.cur)}円</text>`;
+    const lastB = r.b[r.b.length - 1];
+    if (lastB[2] != null && lastB[2] <= top && Math.abs(ys(lastB[2]) - ys(r.cur)) > 13) g += `<text x="${lx}" y="${ys(lastB[2]) + 4}" style="fill:var(--lo)">${yen(lastB[2])}円</text>`;
+    if (lastB[1] != null && lastB[1] <= top && Math.abs(ys(lastB[1]) - ys(r.cur)) > 13) g += `<text x="${lx}" y="${ys(lastB[1]) + 4}" style="fill:var(--hi)">${yen(lastB[1])}円</text>`;
+    const clipped = Math.max(...bandHi, ...bandLo, 0) > top;
+    return { svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(r.n)}の年足チャート">${g}</svg>`, clipped };
+  }
+
+  function render() {
+    const q = $("q").value.trim();
+    const list = rows.filter((r) => !q || r.c.includes(q) || r.n.includes(q));
+    $("count").textContent = list.length + "社";
+    $("list").innerHTML = list.map((r) => {
+      const c = chart(r);
+      const per = r.eps > 0 ? (r.cur / r.eps).toFixed(1) + "倍" : "—";
+      const dev = r.dev == null ? `<span class="dev">直近EPSが赤字</span>`
+        : `<span class="dev ${r.dev < 0 ? "below" : "above"}">最低PER線から ${r.dev >= 0 ? "+" : ""}${(r.dev * 100).toFixed(1)}%</span>`;
+      const warns = (r.note || []).slice();
+      if (c.clipped) warns.push("PERの線の一部は枠外");
+      return `<section class="card">
+        <h2><span class="rank">${r.rank}位</span><a href="https://finance.yahoo.co.jp/quote/${r.c}.T/chart" target="_blank" rel="noopener">${r.c} ${esc(r.n)}</a>${dev}</h2>
+        <p class="meta">時価総額 約${Math.round(r.mc)}億円・現在PER ${per}・過去10年のPER ${r.lo}〜${r.hi}倍・最低PER線 ${r.line == null ? "—" : yen(r.line) + "円"}</p>
+        ${warns.length ? `<p class="warn">※${warns.map(esc).join("／")}</p>` : ""}
+        ${c.svg}
+      </section>`;
+    }).join("");
+  }
+
+  fetch("data/growth_charts.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
+    $("cond").textContent = "対象：" + d.cond + "の" + d.rows.length + "社（" + d.updated + "時点）。";
+    rows = d.rows.map((r, i) => Object.assign(r, { rank: i + 1 }));
+    render();
+  }).catch(() => { $("list").innerHTML = '<p class="note">データを読み込めませんでした。</p>'; });
+  $("q").addEventListener("input", render);
+})();
+</script>
+</body>
+</html>
