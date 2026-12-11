@@ -399,5 +399,10 @@
   "price_date": "2026-12-10",
   "passed": [],
   "pattern_hits": 75
+ },
+ {
+  "price_date": "2026-12-11",
+  "passed": [],
+  "pattern_hits": 73
  }
 ]
