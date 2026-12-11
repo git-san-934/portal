@@ -29,13 +29,17 @@
   }
 
   // 1本の折れ線グラフ(上=高い、右=新しい)。指で触ると、その日の値が出る
-  function lineChart(el, chart, fmt, unitWord) {
+  // extras: 点線で重ねる線 [{values, label, cls}](日経平均の PER20倍・14倍など)
+  function lineChart(el, chart, fmt, unitWord, extras) {
     var dates = chart.dates, vals = chart.values, n = vals.length;
     if (n < 2) { el.innerHTML = ""; return; }
-    var W = 340, H = 190, L = 6, R = 50, T = 22, B = 22;
-    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-    var step = niceStep(max - min || 1, 4);
-    var y0 = Math.floor(min / step) * step, y1 = Math.ceil(max / step) * step;
+    extras = (extras || []).filter(function (e) { return e.values && e.values.length === n; });
+    var W = 340, H = extras.length ? 230 : 190, L = 6, R = 50, T = 22, B = 22;
+    var all = vals.concat.apply(vals, extras.map(function (e) { return e.values; }));
+    var max = Math.max.apply(null, vals);
+    var lo = Math.min.apply(null, all), hi0 = Math.max.apply(null, all);
+    var step = niceStep(hi0 - lo || 1, extras.length ? 5 : 4);
+    var y0 = Math.floor(lo / step) * step, y1 = Math.ceil(hi0 / step) * step;
     var x = function (i) { return L + (W - L - R) * i / (n - 1); };
     var y = function (v) { return T + (H - T - B) * (1 - (v - y0) / (y1 - y0)); };
     var dec = step < 1 ? 1 : 0;
@@ -59,6 +63,12 @@
       }
     }
     var pts = vals.map(function (v, i) { return x(i).toFixed(1) + "," + y(v).toFixed(1); });
+    // 点線(名前は左はし、線の上に)
+    extras.forEach(function (e) {
+      var ep = e.values.map(function (v, i) { return x(i).toFixed(1) + "," + y(v).toFixed(1); });
+      s += '<path class="extra ' + e.cls + '" d="M' + ep.join(" L") + '"/>';
+      s += '<text class="mark extra-label ' + e.cls + '" x="' + (L + 2) + '" y="' + (y(e.values[0]) - 5) + '">' + esc(e.label) + "</text>";
+    });
     s += '<path class="area" d="M' + x(0) + "," + y(y0) + " L" + pts.join(" L") + " L" + x(n - 1) + "," + y(y0) + ' Z"/>';
     s += '<path class="line" d="M' + pts.join(" L") + '"/>';
     // いちばん高い日・今日に目じるし
@@ -87,7 +97,9 @@
       hdot.setAttribute("cx", x(i)); hdot.setAttribute("cy", y(vals[i]));
       tip.hidden = false;
       hair.setAttribute("visibility", "visible"); hdot.setAttribute("visibility", "visible");
-      tip.textContent = md(dates[i]) + "  " + fmt(vals[i]);
+      tip.textContent = md(dates[i]) + "  " + fmt(vals[i]) + extras.map(function (e) {
+        return "\n" + e.label + " " + fmt(e.values[i]);
+      }).join("");
       var left = x(i) * r.width / W;
       tip.style.left = Math.max(50, Math.min(r.width - 50, left)) + "px";
     }
@@ -130,6 +142,28 @@
     return '<ul class="mt-summary">' + items.map(function (c) { return "<li>" + esc(c.text) + "</li>"; }).join("") + "</ul>";
   }
 
+  // 日経平均に重ねる「PER20倍・14倍なら日経平均はいくら」の点線
+  function perExtras(c) {
+    var out = [];
+    if (c.per20) out.push({ values: c.per20, label: "PER20倍", cls: "per20" });
+    if (c.per14) out.push({ values: c.per14, label: "PER14倍", cls: "per14" });
+    return out;
+  }
+  function perLegend(c) {
+    if (!c.per20 && !c.per14) return "";
+    function item(key, cls, name, word) {
+      var v = c[key];
+      if (!v) return "";
+      return '<li><span class="sw ' + cls + '"></span><b>' + name + " " +
+        Math.round(v[v.length - 1]).toLocaleString("ja-JP") + "円</b> … " + word + "</li>";
+    }
+    return '<ul class="mt-legend">' +
+      item("per20", "per20", "PER20倍", "これより上は割高の目安") +
+      item("per14", "per14", "PER14倍", "これより下は割安の目安") +
+      "</ul>" +
+      '<p class="mt-how">PER は「株の値段が、会社の1年のもうけの何倍か」。点線は、もうけが今のままで PER が20倍・14倍なら日経平均はいくらか、です。</p>';
+  }
+
   function render(d) {
     var stock = d.comments.filter(function (c) { return c.topic !== "usdjpy"; });
     var fx = d.comments.filter(function (c) { return c.topic === "usdjpy"; });
@@ -143,6 +177,7 @@
       '<section class="mt-sec"><h3>今日の株式市場</h3>' +
       '<p class="mt-sub">日経平均株価の1年の動き(右はしが今日)</p>' +
       '<div class="mt-chart" id="mt-nk"></div>' +
+      perLegend(d.charts.nikkei) +
       '<p class="mt-how">線が上にあるほど株が高い。グラフを指でなぞると、その日の値が出ます。</p>' +
       table(d.indicators) +
       "<h4 style=\"margin-top:.9rem;font-size:1rem\">まとめ</h4>" + list(stock) + "</section>" +
@@ -157,7 +192,7 @@
       "<details><summary>データの出どころ</summary>" + d.sources.map(esc).join("<br>") + "</details></div>";
 
     lineChart(document.getElementById("mt-nk"), d.charts.nikkei,
-      function (v) { return Math.round(v).toLocaleString("ja-JP") + "円"; }, "日経平均株価");
+      function (v) { return Math.round(v).toLocaleString("ja-JP") + "円"; }, "日経平均株価", perExtras(d.charts.nikkei));
     lineChart(document.getElementById("mt-fx"), d.charts.usdjpy,
       function (v) { return v.toFixed(2) + "円"; }, "ドル円");
   }
