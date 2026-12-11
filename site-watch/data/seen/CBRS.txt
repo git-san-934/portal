@@ -110,6 +110,7 @@ https://inference-docs.cerebras.ai/integrations/dify
 https://inference-docs.cerebras.ai/integrations/docker
 https://inference-docs.cerebras.ai/integrations/elevenlabs
 https://inference-docs.cerebras.ai/integrations/exa
+https://inference-docs.cerebras.ai/integrations/flowise
 https://inference-docs.cerebras.ai/integrations/flutterflow
 https://inference-docs.cerebras.ai/integrations/foundry
 https://inference-docs.cerebras.ai/integrations/helicone
@@ -144,6 +145,7 @@ https://inference-docs.cerebras.ai/llms.txt
 https://inference-docs.cerebras.ai/models/choose-a-model
 https://inference-docs.cerebras.ai/models/choose-a-model?assistant=Which+model+should+I+use%3F
 https://inference-docs.cerebras.ai/models/gemma-4-31b
+https://inference-docs.cerebras.ai/models/inkling-2-small
 https://inference-docs.cerebras.ai/models/openai-oss
 https://inference-docs.cerebras.ai/models/overview
 https://inference-docs.cerebras.ai/models/qwen-3.8-27b
@@ -157,6 +159,7 @@ https://inference-docs.cerebras.ai/support/error
 https://inference-docs.cerebras.ai/support/preview-releases
 https://inference-docs.cerebras.ai/support/pricing
 https://inference-docs.cerebras.ai/support/rate-limits
+https://inference-docs.cerebras.ai/support/status
 https://inference.cerebras.ai/
 https://investors.cerebras.ai/
 https://investors.cerebras.ai/board-member/andrew-feldman
@@ -378,6 +381,7 @@ https://www.cerebras.ai/author/sarah-su
 https://www.cerebras.ai/author/sebastian-duerr
 https://www.cerebras.ai/author/sherif-cherfa
 https://www.cerebras.ai/author/snehakhanvilkar
+https://www.cerebras.ai/author/solar-rezaei
 https://www.cerebras.ai/author/tinhoang
 https://www.cerebras.ai/author/urmi-banerjee
 https://www.cerebras.ai/author/william-ryan
@@ -500,6 +504,7 @@ https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on
 https://www.cerebras.ai/blog/how-we-fine-tuned-llama2-70b-to-pass-the-us-medical-license-exam-in-a-week
 https://www.cerebras.ai/blog/humanizing-digital-technology-with-norby
 https://www.cerebras.ai/blog/if-youre-doing-pharma-and-life-sciences-research-without-cerebras-system-youre-doing-it-wrong
+https://www.cerebras.ai/blog/inkling-2
 https://www.cerebras.ai/blog/innovative-ai-projects-land-in-edinburgh
 https://www.cerebras.ai/blog/integrating-llms-and-software-engineering-for-self-refining-copy-creation
 https://www.cerebras.ai/blog/introducing-cerebras-code
