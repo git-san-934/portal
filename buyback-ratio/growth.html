@@ -10,13 +10,13 @@
     :root {
       --bg: #f7f5f0; --card-bg: #ffffff; --text: #23201b; --text-sub: #6b645a;
       --border: #e5e0d6; --accent: #c8502d; --accent-text: #ffffff; --grid: #eeeae2;
-      --price: #257de0; --hi: #f47230; --lo: #00a888; --up: #1d7a3a; --down: #c0392b;
+      --price: #257de0; --hi: #f47230; --lo: #00a888; --bar: #b9b2a6; --up: #1d7a3a; --down: #c0392b;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #1c1a17; --card-bg: #262320; --text: #f0ece4; --text-sub: #a89f92;
         --border: #38342e; --accent: #e0662f; --accent-text: #1c1a17; --grid: #33302b;
-        --price: #338ced; --hi: #e76624; --lo: #00b894; --up: #5cc47e; --down: #f07a6a;
+        --price: #338ced; --hi: #e76624; --lo: #00b894; --bar: #5a544b; --up: #5cc47e; --down: #f07a6a;
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,6 +35,7 @@
     .legend .lp::before { border-color: var(--price); }
     .legend .lh::before { border-color: var(--hi); border-top-style: dotted; border-top-width: 3px; }
     .legend .ll::before { border-color: var(--lo); border-top-style: dotted; border-top-width: 3px; }
+    .legend .lb::before { width: 0.8rem; height: 0.8rem; border: 0; background: var(--bar); border-radius: 2px 2px 0 0; }
     .tools { display: flex; gap: 0.6rem; align-items: center; margin: 0.5rem 0 1rem; }
     .tools input { flex: 1 1 12rem; padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); font-size: 0.95rem; }
     .count { font-size: 0.85rem; color: var(--text-sub); }
@@ -56,6 +57,8 @@
     svg .hi { fill: none; stroke: var(--hi); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
     svg .lo { fill: none; stroke: var(--lo); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
     svg .lbl { fill: var(--text); font-size: 11px; }
+    svg .bar { fill: var(--bar); opacity: 0.75; }
+    svg .rax { fill: var(--text-sub); font-size: 10px; }
   </style>
 </head>
 <body>
@@ -65,8 +68,8 @@
       <h1>自社株買い×増収の小型株 PERバンドチャート</h1>
       <p class="note" id="cond"></p>
       <p class="note">並び順は「現在の株価が最低PERの線（直近期のEPS×過去10年の最低PER）より何%下にあるか」の順です。マイナスが大きいほど、過去10年で最も低い評価よりさらに安い水準です。</p>
-      <div class="legend"><span class="lp">株価（年末終値・右端は現在値）</span><span class="lh">EPS×最高PER</span><span class="ll">EPS×最低PER</span></div>
-      <p class="note">出典：年末株価は IRBANK の年間値上がり率から逆算（倍率が小数2桁に丸められているため1〜3%程度の誤差）、PER の最高値・最低値は IRBANK の年度別 PER、EPS は有価証券報告書（株式分割調整済み）、現在値は東証株価データベース。投資の判断材料の一つとしてご覧ください。</p>
+      <div class="legend"><span class="lp">株価（年末終値・右端は現在値）</span><span class="lh">EPS×最高PER</span><span class="ll">EPS×最低PER</span><span class="lb">自社株買い額（決算期ごと・右軸、億円）</span></div>
+      <p class="note">出典：年末株価は IRBANK の年間値上がり率から逆算（倍率が小数2桁に丸められているため1〜3%程度の誤差）、PER の最高値・最低値は IRBANK の年度別 PER、EPS は有価証券報告書（株式分割調整済み）、自社株買い額は有価証券報告書のキャッシュ・フロー計算書「自己株式の取得による支出」（決算期末の位置に表示）、現在値は東証株価データベース。投資の判断材料の一つとしてご覧ください。</p>
     </header>
     <div class="tools">
       <input type="search" id="q" placeholder="銘柄名・コードで絞り込み" aria-label="銘柄名・コードで絞り込み" />
@@ -79,7 +82,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const yen = (v) => Math.round(v).toLocaleString("ja-JP");
-  const W = 820, H = 250, L = 52, R = 78, T = 12, B = 26;
+  const W = 820, H = 262, L = 52, R = 130, T = 24, B = 26;
   const X0 = Date.UTC(2016, 5, 1), X1 = Date.UTC(2027, 1, 1);
   const t = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
   const xs = (s) => L + (t(s) - X0) / (X1 - X0) * (W - L - R);
@@ -104,6 +107,23 @@
     for (let i = 0; i <= 4; i++) {
       const v = top * i / 4, y = ys(v);
       g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${yen(v)}</text>`;
+    }
+    // 自社株買い額の棒（右軸）。株価とは別の目盛り
+    const kmax = Math.max(...(r.k || []).map((x) => x[1]), 0);
+    if (kmax > 0) {
+      const ktop = niceMax(kmax * 1.1);
+      const yk = (v) => T + (1 - v / ktop) * (H - T - B);
+      const bw = (W - L - R) / 11 * 0.42;
+      r.k.forEach((x) => {
+        if (!x[1] || t(x[0]) < X0) return;
+        const cx = xs(x[0]);
+        g += `<rect class="bar" x="${(cx - bw / 2).toFixed(1)}" y="${yk(x[1]).toFixed(1)}" width="${bw.toFixed(1)}" height="${(H - B - yk(x[1])).toFixed(1)}" rx="2"><title>${x[0].slice(0, 7)}期 自社株買い ${x[1].toLocaleString("ja-JP", { maximumFractionDigits: 2 })}億円</title></rect>`;
+      });
+      for (let i = 0; i <= 4; i++) {
+        const v = ktop * i / 4;
+        g += `<text class="rax" x="${W - 4}" y="${yk(v) + 4}" text-anchor="end">${v.toLocaleString("ja-JP", { maximumFractionDigits: Number.isInteger(v) ? 0 : 2 })}</text>`;
+      }
+      g += `<text class="rax" x="${W - 4}" y="${T - 14}" text-anchor="end">億円</text>`;
     }
     for (let y = 2016; y <= 2025; y++) {
       const x = xs(y + "-12-31");
