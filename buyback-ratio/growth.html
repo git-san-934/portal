@@ -168,7 +168,7 @@
       const warns = (r.note || []).slice();
       if (c.clipped) warns.push("PERの線の一部は枠外");
       return `<section class="card">
-        <h2><span class="rank">${r.rank}位</span><a href="https://finance.yahoo.co.jp/quote/${r.c}.T/chart" target="_blank" rel="noopener">${r.c} ${esc(r.n)}</a>${dev}</h2>
+        <h2><span class="rank">${r.rank}位</span><a href="https://finance.yahoo.co.jp/quote/${r.c}.T/chart?frm=mnthly&trm=10y&term=10y&scl=stndrd&styl=cndl" target="_blank" rel="noopener">${r.c} ${esc(r.n)}</a>${dev}</h2>
         <p class="meta">時価総額 約${Math.round(r.mc)}億円・現在PER ${per}・過去10年のPER ${r.lo}〜${r.hi}倍・最低PER線 ${r.line == null ? "—" : yen(r.line) + "円"}</p>
         ${warns.length ? `<p class="warn">※${warns.map(esc).join("／")}</p>` : ""}
         ${c.svg}
