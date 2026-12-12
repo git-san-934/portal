@@ -59,6 +59,8 @@
     svg .lbl { fill: var(--text); font-size: 11px; }
     svg .bar { fill: var(--bar); opacity: 0.75; }
     svg .rax { fill: var(--text-sub); font-size: 10px; }
+    svg .dps { fill: var(--text); font-size: 10.5px; }
+    svg .dps-h { fill: var(--text-sub); font-size: 10px; }
   </style>
 </head>
 <body>
@@ -69,7 +71,8 @@
       <p class="note" id="cond"></p>
       <p class="note">並び順は「現在の株価が最低PERの線（直近期のEPS×過去10年の最低PER）より何%下にあるか」の順です。マイナスが大きいほど、過去10年で最も低い評価よりさらに安い水準です。</p>
       <div class="legend"><span class="lp">株価（年末終値・右端は現在値）</span><span class="lh">EPS×最高PER</span><span class="ll">EPS×最低PER</span><span class="lb">自社株買い額（決算期ごと・右軸、億円）</span></div>
-      <p class="note">出典：年末株価は IRBANK の年間値上がり率から逆算（倍率が小数2桁に丸められているため1〜3%程度の誤差）、PER の最高値・最低値は IRBANK の年度別 PER、EPS は有価証券報告書（株式分割調整済み）、自社株買い額は有価証券報告書のキャッシュ・フロー計算書「自己株式の取得による支出」（決算期末の位置に表示）、現在値は東証株価データベース。投資の判断材料の一つとしてご覧ください。</p>
+      <p class="note">横軸の下の数字は、決算期ごとの1株配当（円、株式分割調整後）です。</p>
+      <p class="note">出典：年末株価は IRBANK の年間値上がり率から逆算（倍率が小数2桁に丸められているため1〜3%程度の誤差）、PER の最高値・最低値は IRBANK の年度別 PER、EPS は有価証券報告書（株式分割調整済み）、1株配当と自社株買い額は有価証券報告書（自社株買い額はキャッシュ・フロー計算書「自己株式の取得による支出」、どちらも決算期末の位置に表示）、現在値は東証株価データベース。投資の判断材料の一つとしてご覧ください。</p>
     </header>
     <div class="tools">
       <input type="search" id="q" placeholder="銘柄名・コードで絞り込み" aria-label="銘柄名・コードで絞り込み" />
@@ -82,7 +85,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const yen = (v) => Math.round(v).toLocaleString("ja-JP");
-  const W = 820, H = 262, L = 52, R = 130, T = 24, B = 26;
+  const W = 820, H = 282, L = 52, R = 130, T = 24, B = 46;
   const X0 = Date.UTC(2016, 5, 1), X1 = Date.UTC(2027, 1, 1);
   const t = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
   const xs = (s) => L + (t(s) - X0) / (X1 - X0) * (W - L - R);
@@ -127,8 +130,15 @@
     }
     for (let y = 2016; y <= 2025; y++) {
       const x = xs(y + "-12-31");
-      g += `<text x="${x}" y="${H - 6}" text-anchor="middle">${String(y).slice(2)}末</text>`;
+      g += `<text x="${x}" y="${H - B + 16}" text-anchor="middle">${String(y).slice(2)}末</text>`;
     }
+    // 1株配当（決算期ごと、円）を横軸の目盛りの下に並べる
+    g += `<text class="dps-h" x="${L - 6}" y="${H - 6}" text-anchor="end">1株配当</text>`;
+    (r.dps || []).forEach((x) => {
+      if (t(x[0]) < X0) return;
+      const v = x[1] == null ? "—" : x[1].toLocaleString("ja-JP", { maximumFractionDigits: 2 });
+      g += `<text class="dps" x="${xs(x[0])}" y="${H - 6}" text-anchor="middle"><title>${x[0].slice(0, 7)}期 1株配当 ${v}円</title>${v}</text>`;
+    });
     const segs = (k) => {
       const out = []; let cur = [];
       r.b.forEach((x) => {
