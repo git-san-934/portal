@@ -127,6 +127,31 @@ def with_latest(rows, latest):
     return rows, d, t
 
 
+PER_LINES = (20, 14)  # 日経平均のグラフに点線で重ねる PER の倍率
+
+
+def per_lines(nk):
+    """日経平均のグラフに重ねる「PER が N 倍なら日経平均はいくら」の線。
+
+    1株あたり利益(EPS) = 終値 ÷ PER(加重平均。無い日は指数ベース)を日ごとに出し、× N 倍する。
+    PER がまだ出ていない日(Yahoo で先に取れた今日の分など)は、いちばん新しい EPS を使う。
+    """
+    per = read_json(PER_DAILY) or {}
+    eps = {}
+    for r in per.get("rows", []):
+        p = r.get("weighted") or r.get("index_based")
+        if r.get("close") and p:
+            eps[r["date"]] = float(r["close"]) / float(p)
+    if not eps:
+        return {}
+    first = eps[min(eps)]
+    last, series = None, []
+    for d, _ in nk:
+        last = eps.get(d, last)
+        series.append(last if last is not None else first)
+    return {f"per{n}": [round(e * n) for e in series] for n in PER_LINES}
+
+
 # ---------------------------------------------------------------- 言葉づくり
 
 
@@ -394,6 +419,7 @@ def build():
         })
 
     nk_chart = {"dates": [d for d, _ in nk], "values": [v for _, v in nk]}
+    nk_chart.update(per_lines(nk))
     fx_chart = {"dates": [d for d, _ in fx], "values": [v for _, v in fx]}
 
     return {
@@ -407,6 +433,7 @@ def build():
         "charts": {"nikkei": nk_chart, "usdjpy": fx_chart},
         "sources": [
             "日経平均: 日経平均PER アプリ(日経平均プロフィル)・Yahoo Finance",
+            "PER20倍・14倍の線: 日経平均プロフィルの PER(加重平均)から 1株あたり利益 = 終値 ÷ PER を出し、×20・×14 した値",
             f"ドル円: {fx_src}",
             "長期金利: 財務省 国債金利情報(日銀統計の新着)",
             "原油(WTI): Yahoo Finance",
