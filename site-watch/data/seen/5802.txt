@@ -1138,6 +1138,11 @@ https://sumitomoelectric.com/jp/id/project/v28/05
 https://sumitomoelectric.com/jp/id/project/v28/06
 https://sumitomoelectric.com/jp/id/project/v28/07
 https://sumitomoelectric.com/jp/id/project/v29/01
+https://sumitomoelectric.com/jp/id/project/v29/02
+https://sumitomoelectric.com/jp/id/project/v29/03
+https://sumitomoelectric.com/jp/id/project/v29/04
+https://sumitomoelectric.com/jp/id/project/v29/05
+https://sumitomoelectric.com/jp/id/project/v29/06
 https://sumitomoelectric.com/jp/id/styles/sp2203
 https://sumitomoelectric.com/jp/id/styles/sp2206
 https://sumitomoelectric.com/jp/id/styles/sp2207
@@ -2437,6 +2442,7 @@ https://sumitomoelectric.com/jp/press/2026/11/prs139
 https://sumitomoelectric.com/jp/press/2026/11/prs140
 https://sumitomoelectric.com/jp/press/2026/12/prs144
 https://sumitomoelectric.com/jp/press/2026/12/prs145
+https://sumitomoelectric.com/jp/press/2026/12/prs146
 https://sumitomoelectric.com/jp/privacy/index2
 https://sumitomoelectric.com/jp/privacy/mynumber
 https://sumitomoelectric.com/jp/products/air-springs
@@ -4234,6 +4240,8 @@ https://sumitomoelectric.com/jp/sites/japan/files/2026-11/download_documents/yuu
 https://sumitomoelectric.com/jp/sites/japan/files/2026-12/download_documents/prs142.pdf
 https://sumitomoelectric.com/jp/sites/japan/files/2026-12/download_documents/prs144_0.pdf
 https://sumitomoelectric.com/jp/sites/japan/files/2026-12/download_documents/prs145.pdf
+https://sumitomoelectric.com/jp/sites/japan/files/2026-12/download_documents/prs146.pdf
+https://sumitomoelectric.com/jp/sites/japan/files/2026-12/download_documents/prs147.pdf
 https://sumitomoelectric.com/jp/smp
 https://sumitomoelectric.com/jp/sustainability
 https://sumitomoelectric.com/jp/sustainability/csr
@@ -4797,6 +4805,7 @@ https://sumitomoelectric.com/press/2026/11/prs051
 https://sumitomoelectric.com/press/2026/11/prs052
 https://sumitomoelectric.com/press/2026/11/prs053
 https://sumitomoelectric.com/press/2026/11/prs054
+https://sumitomoelectric.com/press/2026/12/prs055
 https://sumitomoelectric.com/product/optical-fibers/special-contents-reduced-diameter-fibers
 https://sumitomoelectric.com/products/10g-epon
 https://sumitomoelectric.com/products/FlexBeamGuidE

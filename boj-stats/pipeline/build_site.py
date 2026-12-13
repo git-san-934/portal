@@ -217,6 +217,36 @@ def _kokko_page():
     }
 
 
+def _cgpi_page():
+    with open(os.path.join(ROOT, "data", "cgpi.json"), encoding="utf-8") as f:
+        c = json.load(f)
+    latest = c.get("latest")
+    if not latest:
+        return None
+    idx, tot = c["idx"], c["idx"][c["total"]]
+    y, m = int(latest[:4]), int(latest[5:])
+    ly = f"{y - 1}-{m:02d}"
+    sw = sum(g["weight"] for g in c["groups"])
+    rows = [{"name": "国内企業物価指数 総平均(2020年=100)", "lines": [
+        {"label": "", "value": _num(tot.get(latest), 1), "unit": "", "change": _yoy(tot.get(latest), tot.get(ly)), "change_label": "前年比"}]}]
+    contrib = []
+    for g in c["groups"]:
+        s = idx.get(g["code"], {})
+        v, p = s.get(latest), s.get(ly)
+        if v is None or p is None or not tot.get(ly):
+            continue
+        contrib.append((g["weight"] * (v - p) / (sw * tot[ly]) * 100, g["name"], v, p))
+    contrib.sort(key=lambda x: -abs(x[0]))
+    for k, name, v, p in contrib[:5]:
+        rows.append({"name": f"{name}(寄与度 {'+' if k >= 0 else '-'}{abs(k):.2f}%pt)", "lines": [
+            {"label": "", "value": _num(v, 1), "unit": "", "change": _yoy(v, p), "change_label": "前年比"}]})
+    return {
+        "key": "cgpi", "href": "cgpi.html", "title": "企業物価指数の内訳(類別の前年比・寄与度・指数)の推移",
+        "updated": c.get("updated"), "obs": f"{y}年{m}月分",
+        "note": "寄与度の大きい5類別。寄与度は総平均の前年比への寄与", "rows": rows,
+    }
+
+
 def _trade_page():
     with open(os.path.join(ROOT, "data", "trade_by_country.json"), encoding="utf-8") as f:
         t = json.load(f)
@@ -243,7 +273,7 @@ def _trade_page():
 
 def page_summaries():
     out = []
-    for f in (_tankan_page, _kokko_page, _trade_page):
+    for f in (_tankan_page, _kokko_page, _cgpi_page, _trade_page):
         try:
             p = f()
         except (OSError, ValueError, KeyError, TypeError) as e:

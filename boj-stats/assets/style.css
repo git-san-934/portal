@@ -249,3 +249,34 @@ details.day:not([open]) > summary.day-title { margin-bottom: 0; }
 .kk-table tr.kk-top td { font-weight: 600; }
 .kk-table td.kk-neg { color: var(--text-sub); }
 .range.kk-range { margin: 0.5rem 0 0.6rem; }
+
+/* 企業物価指数の内訳(cgpi.html) */
+.cg-select { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; margin: 0.2rem 0 0.2rem; }
+.cg-select select { font: inherit; padding: 0.3rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: var(--card-bg); color: var(--text); max-width: 14rem; }
+.cg-table td.cg-name a { font-weight: 600; }
+.cg-table td.cg-name .sub { display: inline-block; margin-right: 0.6rem; }
+.cg-table td.cg-name a { display: block; }
+.cg-table { font-size: 0.82rem; }
+.cg-table th.num { white-space: normal; text-align: right; }
+.cg-table td.cg-name .sub { font-size: 0.72rem; white-space: nowrap; }
+.cg-table td.cg-yoy { min-width: 4.2rem; }
+.cg-v { display: block; }
+.cg-track { position: relative; display: block; height: 6px; margin-top: 0.25rem; background: var(--border); border-radius: 3px; }
+.cg-track::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--text-sub); }
+.cg-bar { position: absolute; top: 0; bottom: 0; right: 50%; border-radius: 3px; }
+.cg-bar.pos { left: 50%; right: auto; background: #c0392b; }
+.cg-bar.neg { background: #1a5fb4; }
+@media (prefers-color-scheme: dark) { .cg-bar.pos { background: #ff8a7a; } .cg-bar.neg { background: #8ab8ff; } }
+.cg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+@media (min-width: 640px) { .cg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .cg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cg-card { all: unset; box-sizing: border-box; cursor: pointer; display: block; padding: 0.45rem 0.5rem 0.3rem; border: 1px solid var(--border); border-radius: 8px; background: var(--card-bg); }
+.cg-card:hover, .cg-card:focus-visible { border-color: var(--accent); }
+.cg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.3rem; font-size: 0.78rem; }
+.cg-t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cg-n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cg-spark svg { display: block; width: 100%; height: 64px; margin-top: 0.2rem; }
+.cg-spark .cg-line { fill: none; stroke: var(--s1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.cg-spark .cg-tot { fill: none; stroke: var(--s-other); stroke-width: 1.2; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.cg-spark .cg-ref { stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cg-x { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-sub); }

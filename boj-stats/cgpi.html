@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>企業物価指数の内訳 - 日銀統計の新着</title>
+  <meta name="description" content="国内企業物価指数(日本銀行)の類別(飲食料品・石油・化学・鉄鋼・電気機器など23項目)の指数・前年比・寄与度をグラフで表示" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <link rel="stylesheet" href="assets/style.css?v=20261210c" />
+</head>
+<body>
+  <div class="wrap">
+    <p class="back"><a href="./">← 日銀統計の新着</a></p>
+    <header>
+      <h1>企業物価指数の内訳 <span class="title-date" id="title-date"></span></h1>
+      <p class="intro">国内企業物価指数は、企業どうしで取引されるモノ(国内で生産し国内に出荷するもの)の値段の動きです。日本銀行が約1,500品目の価格を調べ、23の「類別」(飲食料品、石油・石炭製品、鉄鋼、電気機器など)にまとめて毎月公表しています。どの類別が全体(総平均)の値上がり・値下がりを動かしているかを、グラフにしました。公表があると自動で取り込みます。</p>
+      <p class="updated" id="status">読み込み中...</p>
+    </header>
+
+    <section class="panel">
+      <h2 class="panel-title">最新月のようす <span class="code" id="sum-month"></span></h2>
+      <ul class="kk-summary" id="summary"></ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">前年比は何で動いたか <span class="code">総平均の前年比への寄与度(%ポイント)</span></h2>
+      <p class="note sub">棒の色の部分を足すと、黒い点の総平均の前年比(%)になります。上に伸びる部分はその類別が全体を押し上げた分、下に伸びる部分は押し下げた分です。寄与度は類別の値上がり率に、取引額の大きさ(ウエイト)を掛けたものです。</p>
+      <nav class="filters range kk-range" id="con-range" aria-label="表示する期間"></nav>
+      <div class="legend" id="con-legend"></div>
+      <div class="chart tchart" id="con-chart"></div>
+      <p class="note sub">23の類別を7つにまとめています。機械類 = はん用・生産用・業務用機器、電子部品・デバイス、電気機器、情報通信機器、輸送用機器。その他 = 繊維、木材・木製品、パルプ・紙、窯業・土石、その他工業製品、鉱産物、スクラップ類。寄与度は2020年基準のウエイトで計算できる2021年1月からです。</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">23の類別の一覧 <span class="code" id="tbl-month"></span></h2>
+      <p class="note sub">寄与度の大きい順(押し上げ → 押し下げ)。類別の名前を押すと、下の「くわしく見る」にその推移を出します。ウエイトは総平均を1000としたときの取引額の割合です。</p>
+      <div class="kk-table-wrap"><table class="vals cg-table" id="table"></table></div>
+    </section>
+
+    <section class="panel" id="detail-panel">
+      <h2 class="panel-title">くわしく見る</h2>
+      <label class="cg-select">類別 <select id="pick"></select></label>
+      <nav class="filters range kk-range" id="det-range" aria-label="表示する期間"></nav>
+      <h3 class="chart-head">指数 <span class="code">2020年=100</span></h3>
+      <div class="legend" id="det-legend"></div>
+      <div class="chart tchart" id="det-chart"></div>
+      <h3 class="chart-head">前年比 <span class="code">%</span></h3>
+      <div class="legend" id="yoy-legend"></div>
+      <div class="chart tchart" id="yoy-chart"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">類別ごとの推移</h2>
+      <p class="note sub">23の類別を同じ形の小さなグラフで並べます。青い線が類別、灰色の点線は総平均、うすい横線は指数100(2020年平均)・前年比0%の位置です。縦の目盛りはグラフごとに違います。グラフを押すと「くわしく見る」に大きく出します。</p>
+      <nav class="filters" id="sm-kind" aria-label="指数・前年比"></nav>
+      <nav class="filters range kk-range" id="sm-range" aria-label="表示する期間"></nav>
+      <div class="cg-grid" id="grid"></div>
+    </section>
+
+    <footer>
+      <p>出典: <a href="https://www.stat-search.boj.or.jp/" target="_blank" rel="noopener">日本銀行 時系列統計データ検索サイト</a>の「企業物価指数」(DB PR01、国内企業物価指数 2020年基準、月次、1960年1月〜)。ウエイトは日本銀行「<a href="https://www.boj.or.jp/statistics/pi/cgpi_2020/index.htm" target="_blank" rel="noopener">2020年基準 企業物価指数</a>」のウエイト表。</p>
+      <p>※前年比はこのページで指数(小数第1位)から計算しているため、日本銀行の公表値と0.1%ずれることがあります。寄与度も同じ指数とウエイトからの計算で、合計は総平均の前年比と四捨五入の範囲でずれます。2019年以前の指数は過去の基準の指数をつないだもの(接続指数)です。直近の3か月ほどは翌月以降の公表で改定されることがあります。</p>
+    </footer>
+  </div>
+  <script src="assets/linechart.js?v=20261124d"></script>
+  <script src="assets/cgpi.js?v=20261210c"></script>
+</body>
+</html>

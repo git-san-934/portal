@@ -25,7 +25,10 @@ https://inference-docs.cerebras.ai/dedicated/predicted-outputs
 https://inference-docs.cerebras.ai/integrations
 https://inference-docs.cerebras.ai/models/choose-a-model
 https://inference-docs.cerebras.ai/quickstart
+https://inference-docs.cerebras.ai/resources/designing-for-cerebras
 https://inference-docs.cerebras.ai/resources/openai
+https://inference-docs.cerebras.ai/support/change-log
+https://inference-docs.cerebras.ai/support/error
 https://inference-docs.cerebras.ai/support/rate-limits
 https://investors.cerebras.ai/
 https://investors.cerebras.ai/corporate-governance/board-of-directors
@@ -74,6 +77,7 @@ https://www.cerebras.ai/author/ker-lee-yap
 https://www.cerebras.ai/author/michael-james
 https://www.cerebras.ai/author/sarah-chieng
 https://www.cerebras.ai/author/snehakhanvilkar
+https://www.cerebras.ai/author/solar-rezaei
 https://www.cerebras.ai/author/tinhoang
 https://www.cerebras.ai/blog
 https://www.cerebras.ai/blog/100x-defect-tolerance-how-cerebras-solved-the-yield-problem
@@ -113,6 +117,7 @@ https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale
 https://www.cerebras.ai/blog/how-we-built-our-knowledge-base
 https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras
 https://www.cerebras.ai/blog/humanizing-digital-technology-with-norby
+https://www.cerebras.ai/blog/inkling-2
 https://www.cerebras.ai/blog/introducing-cerebras-cs-4
 https://www.cerebras.ai/blog/introducing-multi-lora-on-cerebras-inference
 https://www.cerebras.ai/blog/jais2
