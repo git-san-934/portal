@@ -45,22 +45,30 @@
   function dnum(iso) { var p = iso.split("-").map(Number); return Date.UTC(p[0], p[1] - 1, p[2]) / 864e5; }
   function yen(v) { return Number(v).toLocaleString("ja-JP", { maximumFractionDigits: 1 }); }
 
+  function volText(v) {
+    return v >= 1e8 ? (v / 1e8).toFixed(1) + "億株" : v >= 1e4 ? Math.round(v / 1e4).toLocaleString("ja-JP") + "万株" : Math.round(v) + "株";
+  }
+
   function drawChart(box, c) {
     var pts = c.close || [];
     if (pts.length < 2) { box.textContent = "チャートのデータがありません"; return; }
-    var W = 600, H = 220, L = 8, R = 72, T = 14, B = 26;
+    var vols = (c.volume || []).filter(function (q) { return q[1] > 0; });
+    var hasVol = vols.length > 1;
+    // 上段が終値、下段が出来高(データがあるときだけ)
+    var W = 600, L = 8, R = 72, T = 14, B = 26, PH = 180, GAP = 10, VH = hasVol ? 64 : 0;
+    var PB = T + PH, VT = PB + GAP, VB = VT + VH, H = (hasVol ? VB : PB) + B;
     var x0 = dnum(pts[0][0]), x1 = dnum(pts[pts.length - 1][0]);
     var vals = pts.map(function (q) { return q[1]; }).concat((c.ma40w || []).map(function (q) { return q[1]; }));
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || 1;
     lo -= pad; hi += pad;
     function X(d) { return L + (dnum(d) - x0) / (x1 - x0 || 1) * (W - L - R); }
-    function Y(v) { return T + (hi - v) / (hi - lo) * (H - T - B); }
+    function Y(v) { return T + (hi - v) / (hi - lo) * (PB - T); }
     function path(list) {
       return list.filter(function (q) { var n = dnum(q[0]); return n >= x0 && n <= x1; })
         .map(function (q, i) { return (i ? "L" : "M") + X(q[0]).toFixed(1) + " " + Y(q[1]).toFixed(1); }).join("");
     }
     var s = svg("svg", { viewBox: "0 0 " + W + " " + H, class: "chart-svg", role: "img",
-      "aria-label": "過去1年の終値チャート" });
+      "aria-label": hasVol ? "過去1年の終値と出来高のチャート" : "過去1年の終値チャート" });
     // 横線と価格目盛り(右側)
     for (var i = 0; i <= 3; i++) {
       var v = lo + pad + (hi - lo - 2 * pad) * i / 3, y = Y(v);
@@ -72,12 +80,26 @@
     while (m.getTime() / 864e5 <= x1) {
       if (m.getUTCMonth() % 3 === 0) {
         var iso = m.toISOString().slice(0, 10), x = X(iso);
-        s.appendChild(svg("line", { x1: x, x2: x, y1: T, y2: H - B, class: "grid" }));
+        s.appendChild(svg("line", { x1: x, x2: x, y1: T, y2: hasVol ? VB : PB, class: "grid" }));
         var mt = svg("text", { x: x, y: H - 6, class: "tick", "text-anchor": "middle" });
         mt.textContent = (m.getUTCMonth() === 0 ? m.getUTCFullYear() + "/" : "") + (m.getUTCMonth() + 1) + "月";
         s.appendChild(mt);
       }
       m = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + 1, 1));
+    }
+    // 出来高の棒(下段)。週次の目安("w")は薄く、分析日の棒は濃くする
+    if (hasVol) {
+      var vmax = Math.max.apply(null, vols.map(function (q) { return q[1]; }));
+      s.appendChild(svg("line", { x1: L, x2: W - R, y1: VB, y2: VB, class: "grid" }));
+      var vt = svg("text", { x: W - R + 6, y: VT + 10, class: "tick" }); vt.textContent = volText(vmax); s.appendChild(vt);
+      var bw = Math.max(1, (W - L - R) / pts.length * 0.7);
+      var lastDay = pts[pts.length - 1][0];
+      vols.forEach(function (q) {
+        var n = dnum(q[0]); if (n < x0 || n > x1) return;
+        var h = q[1] / vmax * VH, cls = "vol" + (q[2] === "w" ? " vol-w" : "") + (q[0] === lastDay ? " vol-last" : "");
+        s.appendChild(svg("rect", { x: (X(q[0]) - bw / 2).toFixed(1), y: (VB - h).toFixed(1),
+          width: bw.toFixed(1), height: Math.max(0.5, h).toFixed(1), class: cls }));
+      });
     }
     if (c.ma40w && c.ma40w.length > 1) s.appendChild(svg("path", { d: path(c.ma40w), class: "ma" }));
     s.appendChild(svg("path", { d: path(pts), class: "line" }));
@@ -91,6 +113,7 @@
     var leg = el("p", "chart-legend");
     leg.appendChild(el("span", "lg-line", "終値"));
     if (c.ma40w && c.ma40w.length > 1) leg.appendChild(el("span", "lg-ma", "40週線(200日線の目安)"));
+    if (hasVol) leg.appendChild(el("span", "lg-vol", "出来高(下段。薄い棒は週の合計÷5の目安)"));
     leg.appendChild(el("span", null, "1年の高値 " + yen(mx) + "円・安値 " + yen(mn) + "円・1年で " +
       (chg >= 0 ? "+" : "−") + Math.abs(chg).toFixed(0) + "%"));
     box.appendChild(leg);
