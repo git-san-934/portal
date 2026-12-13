@@ -208,7 +208,7 @@ def main():
         have.add(day)
         read += 1
 
-    if read == 0 and not prev.get("stocks"):
+    if read == 0 and not prev.get("dates"):
         log("信用取引残高を1日分も読めませんでした")
         return 1
 
