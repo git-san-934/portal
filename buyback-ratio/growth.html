@@ -62,6 +62,11 @@
     svg .rax { fill: var(--text); font-size: 20px; }
     svg .dps { fill: var(--text); font-size: 20px; }
     svg .dps-h { fill: var(--text-sub); font-size: 15px; }
+    .mg { display: grid; grid-template-columns: auto auto 1fr; gap: 0.15rem 1rem; align-items: baseline; margin: 0.2rem 0 0 0.3rem; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "YuGothic", "Meiryo", sans-serif; }
+    .mg .h { color: var(--text-sub); font-size: 0.95rem; }
+    .mg .v { font-size: 1.15rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+    .mg .d { color: var(--text-sub); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    .mg .asof { grid-column: 1 / -1; color: var(--text-sub); font-size: 0.78rem; }
   </style>
 </head>
 <body>
@@ -72,7 +77,7 @@
       <p class="note" id="cond"></p>
       <p class="note">並び順は「現在の株価が最低PERの線（直近期のEPS×過去10年の最低PER）より何%下にあるか」の順です。マイナスが大きいほど、過去10年で最も低い評価よりさらに安い水準です。</p>
       <div class="legend"><span class="lp">株価（年末終値・右端は現在値）</span><span class="lh">EPS×最高PER</span><span class="ll">EPS×最低PER</span><span class="lb">自社株買い額（決算期ごと・右軸、億円）</span></div>
-      <p class="note">横軸の下の数字は、決算期ごとの1株配当（円、株式分割調整後）です。</p>
+      <p class="note">横軸の下の数字は、決算期ごとの1株配当（円、株式分割調整後）です。その下は信用取引の買い残・売り残（東証「銘柄別信用取引残高」の直近値、株数）と、約1か月前からの増減です。</p>
       <p class="note">出典：年末株価は IRBANK の年間値上がり率から逆算（倍率が小数2桁に丸められているため1〜3%程度の誤差）、PER の最高値・最低値は IRBANK の年度別 PER、EPS は有価証券報告書（株式分割調整済み）、1株配当と自社株買い額は有価証券報告書（自社株買い額はキャッシュ・フロー計算書「自己株式の取得による支出」、どちらも決算期末の位置に表示）、現在値は東証株価データベース。投資の判断材料の一つとしてご覧ください。</p>
     </header>
     <div class="tools">
@@ -167,6 +172,22 @@
     return { svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(r.n)}の年足チャート">${g}</svg>`, clipped };
   }
 
+  let margin = null;
+  const num = (v) => v.toLocaleString("ja-JP");
+  const diff = (v) => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toLocaleString("ja-JP");
+  function marginRows(code) {
+    const h = margin && margin.stocks && margin.stocks[code];
+    if (!h || !h.length) return margin ? `<div class="mg"><span class="asof">信用残：データなし</span></div>` : "";
+    const last = h[h.length - 1];
+    // 約1か月前 = 最新日の30日前以前で最も新しい日
+    const t = Date.parse(last.date) - 30 * 864e5;
+    const prev = h.filter((e) => Date.parse(e.date) <= t).pop() || h[0];
+    const row = (label, key) => `<span class="h">${label}</span><span class="v">${num(last[key])}株</span>` +
+      `<span class="d">${prev === last ? "" : `${prev.date.slice(5).replace("-", "/")}から ${diff(last[key] - prev[key])}株`}</span>`;
+    const ratio = last.sell_shares > 0 ? `貸借倍率 ${(last.buy_shares / last.sell_shares).toFixed(2)}倍・` : "";
+    return `<div class="mg">${row("信用買い残", "buy_shares")}${row("信用売り残", "sell_shares")}<span class="asof">${ratio}${last.date.replace(/-/g, "/")}時点</span></div>`;
+  }
+
   function render() {
     const q = $("q").value.trim();
     const list = rows.filter((r) => !q || r.c.includes(q) || r.n.includes(q));
@@ -183,6 +204,7 @@
         <p class="meta">時価総額 約${Math.round(r.mc)}億円・現在PER ${per}・過去10年のPER ${r.lo}〜${r.hi}倍・最低PER線 ${r.line == null ? "—" : yen(r.line) + "円"}</p>
         ${warns.length ? `<p class="warn">※${warns.map(esc).join("／")}</p>` : ""}
         ${c.svg}
+        ${marginRows(r.c)}
       </section>`;
     }).join("");
   }
@@ -191,6 +213,9 @@
     $("cond").textContent = "対象：" + d.cond + "の" + d.rows.length + "社（" + d.updated + "時点）。";
     rows = d.rows.map((r, i) => Object.assign(r, { rank: i + 1 }));
     render();
+    // 信用取引残高は GitHub Actions が平日に更新する別ファイル。無くてもチャートは出す
+    fetch("data/growth_margin.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))
+      .then((m) => { if (m) { margin = m; render(); } }).catch(() => {});
   }).catch(() => { $("list").innerHTML = '<p class="note">データを読み込めませんでした。</p>'; });
   $("q").addEventListener("input", render);
 })();

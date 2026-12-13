@@ -13,6 +13,8 @@ PDF は1銘柄につき「株数 Shs.」と「金額 Val.」の2行で、どち�
 (銘柄リストに新しい日本株が加わったときは、載っている日付をすべて読み直す)。
 
 GitHub Actions(.github/workflows/update-holdings-margin.yml)から平日の夕方に実行する。
+`--codes-json PATH --out PATH` を付けると、持ち株の代わりに PATH の rows[].c(4桁コード)の銘柄を読み、
+指定の場所に書き出す(自社株買い×増収の49社チャート buyback-ratio/data/growth_margin.json 用)。
 ファイルを1つも読めなかったときは margin.json を上書きせずに終了コード1で終わる。
 """
 
@@ -32,6 +34,12 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 LIST_PATH = DATA_DIR / "holdings.json"
 CHECK_PATH = DATA_DIR / "check.json"
 OUT_PATH = DATA_DIR / "margin.json"
+
+# --codes-json / --out(上の説明を参照)
+_args = sys.argv[1:]
+CODES_JSON = Path(_args[_args.index("--codes-json") + 1]).resolve() if "--codes-json" in _args else None
+if "--out" in _args:
+    OUT_PATH = Path(_args[_args.index("--out") + 1]).resolve()
 
 JPX = "https://www.jpx.co.jp"
 INDEX_URL = f"{JPX}/markets/statistics-equities/margin/01.html"
@@ -68,6 +76,8 @@ def get(url, retries=3):
 
 def load_codes():
     """日本株のコード(4桁)。米国株など currency が JPY 以外のものは除く"""
+    if CODES_JSON:
+        return [r["c"] for r in json.loads(CODES_JSON.read_text(encoding="utf-8"))["rows"]]
     path = LIST_PATH if LIST_PATH.exists() else CHECK_PATH
     stocks = json.loads(path.read_text(encoding="utf-8"))["stocks"]
     return [s["code"] for s in stocks if (s.get("currency") or "JPY") == "JPY"]
@@ -134,7 +144,7 @@ def parse(pdf_bytes, codes):
             continue
         if r[1] in want:
             found.setdefault(want[r[1]], {})["shares" if r[3] == "株数" else "value"] = v
-    log(f"  基準日 {asof} / {total} 行中 {bad} 行は合計が合わず読み飛ばし / 持ち株 {len(found)} 銘柄")
+    log(f"  基準日 {asof} / {total} 行中 {bad} 行は合計が合わず読み飛ばし / 対象 {len(found)} 銘柄")
     if total == 0 or bad > total * 0.2:
         log("---- 1ページ目の文字(形式確認用) ----")
         log(text[:3000])

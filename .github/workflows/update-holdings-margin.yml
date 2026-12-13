@@ -11,6 +11,7 @@ on:
       - holdings/scripts/fetch_margin.py
       - holdings/scripts/requirements-margin.txt
       - holdings/data/holdings.json
+      - buyback-ratio/data/growth_charts.json
       - .github/workflows/update-holdings-margin.yml
   pull_request:
     paths:
@@ -37,6 +38,9 @@ jobs:
       - run: pip install -r holdings/scripts/requirements-margin.txt
       - name: 信用取引残高を取得
         run: python holdings/scripts/fetch_margin.py
+      # 自社株買い×増収の49社チャート(buyback-ratio/growth.html)用
+      - name: 49社の信用取引残高を取得
+        run: python holdings/scripts/fetch_margin.py --codes-json buyback-ratio/data/growth_charts.json --out buyback-ratio/data/growth_margin.json
       # PR では取得できるかの確認だけ行い、コミット・デプロイはしない
       - name: margin.json をコミット
         id: commit
@@ -44,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add holdings/data/margin.json
+          git add holdings/data/margin.json buyback-ratio/data/growth_margin.json
           if git diff --cached --quiet; then
             echo "変更なし"
             exit 0
