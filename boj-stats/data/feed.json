@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-14T20:03+09:00",
- "report_date": "2026-12-14",
+ "generated_at": "2026-12-15T00:37+09:00",
+ "report_date": "2026-12-15",
  "days": [
   {
    "date": "2026-12-14",
@@ -15946,18 +15946,6 @@
      "time": "17:00"
     }
    ]
-  },
-  {
-   "date": "2026-09-15",
-   "items": [
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/intl_finance/cooperate/coop260915a.pdf",
-     "name": "日・マレーシア間の第三次二国間通貨スワップ契約の署名",
-     "url": "https://www.boj.or.jp/intl_finance/cooperate/coop260915a.pdf",
-     "time": "15:00"
-    }
-   ]
   }
  ],
  "categories": [
@@ -18458,7 +18446,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-14T20:03+09:00",
+  "checked_at": "2026-12-15T00:37+09:00",
   "counts": {
    "new": 0,
    "unchanged": 134,
