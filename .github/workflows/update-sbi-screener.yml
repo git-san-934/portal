@@ -1,0 +1,62 @@
+name: SBIスクリーナー データ取り込み
+
+# sbi-screener/inbox/ に CSV がアップロードされたら、JSON に変換して sbi-screener/data/ を更新する。
+# 変換後は inbox から CSV を消し、Pages を再デプロイする。
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sbi-screener/inbox/**"
+  pull_request:
+    paths:
+      - sbi-screener/scripts/build.py
+      - .github/workflows/update-sbi-screener.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write # 変換した JSON をコミットする
+  actions: write # 更新後に Pages のデプロイを起動する
+
+concurrency:
+  group: sbi-screener
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      # 自動再実行(Re-run)のときも最初の実行時点の古いコミットではなく、ブランチの最新から始める
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name != 'pull_request' && github.ref || '' }}
+          fetch-depth: 20 # アップロードされた時刻(コミット時刻)を読むため
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # PR では、いまの latest.csv を変換し直せるかだけ確かめる(コミットしない)
+      - name: 変換の確認
+        if: github.event_name == 'pull_request'
+        run: python sbi-screener/scripts/build.py sbi-screener/data/latest.csv --date 2000-01-03 --keep && git checkout -- sbi-screener/data && git clean -fdq sbi-screener/data
+      - name: CSV を JSON に変換
+        if: github.event_name != 'pull_request'
+        run: python sbi-screener/scripts/build.py
+      - name: コミット
+        id: commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A sbi-screener/inbox sbi-screener/data
+          if git diff --cached --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git commit -m "SBIスクリーナー データ更新 ($(cat summary.txt 2>/dev/null))"
+          bash .github/scripts/push-with-retry.sh main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # GITHUB_TOKEN での push では他のワークフローが動かないため、明示的に起動する
+      - name: Pages を再デプロイ
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/run-workflow-with-retry.sh deploy.yml main
