@@ -156,7 +156,7 @@
   }
 
   // buyback-ratio/growth.html と同じチャートに、1株あたり純資産(BPS)の線を足したもの
-  function chart(r) {
+  function chart(r, pre = "") {
     const prices = r.p.map((x) => x[1]);
     const pmax = Math.max(...prices);
     const bandHi = r.b.map((x) => x[1]).filter((v) => v != null);
@@ -165,7 +165,7 @@
     const top = niceMax(Math.max(pmax * 1.15, ...bpsV.map((v) => v * 1.05),
       Math.min(Math.max(...bandHi, ...bandLo, 0) * 1.05, Math.max(pmax, ...bpsV) * 1.8)));
     const ys = (v) => T + (1 - v / top) * (H - T - B);
-    const cid = "c" + r.c;
+    const cid = "c" + pre + r.c;
     const x0 = Math.min(t(r.p[0][0]), t((r.bps && r.bps[0] || r.p[0])[0])) - 200 * 864e5;
     let g = `<defs><clipPath id="${cid}"><rect x="${L - 4}" y="${T - 4}" width="${W - L - R + 8}" height="${H - T - B + 8}"/></clipPath></defs>`;
     for (let i = 0; i <= 4; i++) {
@@ -254,24 +254,34 @@
       `<span>${mark(c)} C 減配${x.dc == null ? "?" : x.dc}回・純資産${x.bk == null ? "?" : x.bk}期連続増</span></p>`;
   }
 
-  function renderTop() {
-    const byC = new Map(D.rows.map((x) => [x.c, x]));
-    if (!D.charts.length) { $("top").innerHTML = '<p class="note">条件に合う銘柄がありませんでした。</p>'; return; }
-    $("top").innerHTML = D.charts.map((r, i) => {
-      const x = byC.get(r.c);
-      const c = chart(r);
-      const dev = r.dev == null ? "" : `<span class="dev ${r.dev < 0 ? "below" : "above"}">最低PER線から ${r.dev >= 0 ? "+" : ""}${(r.dev * 100).toFixed(1)}%</span>`;
-      const warns = (r.note || []).slice();
-      if (c.clipped) warns.push("PERの線の一部は枠外");
-      return `<section class="card">
-        <h3><span class="rank">${i + 1}位</span><a href="${QUOTE(r.c)}" target="_blank" rel="noopener">${r.c} ${esc(r.n)}</a>${dev}</h3>
-        <p class="meta">株価 ${yen(x.price)}円（${x.pdate.slice(5).replace("-", "/")}${x.psrc === "終値" ? "終値" : "SBI"}）・PBR ${fx(x.pbr)}倍・PER ${fx(x.per, 1)}倍・自己資本比率 ${pct(x.er)}・配当利回り ${x.dy == null ? "—" : fx(x.dy) + "%"}・時価総額 約${x.mc == null ? "—" : Math.round(x.mc)}億円${r.hi != null ? `・過去10年のPER ${r.lo}〜${r.hi}倍` : ""}</p>
-        ${checks(x)}
+  // r = チャート用データ、x = ふるいに残った銘柄の今の数字(無ければ null)、then = 選ばれた日の数字(履歴のとき)
+  function card(r, x, label, pre, then) {
+    const c = chart(r, pre);
+    const dev = r.dev == null ? "" : `<span class="dev ${r.dev < 0 ? "below" : "above"}">最低PER線から ${r.dev >= 0 ? "+" : ""}${(r.dev * 100).toFixed(1)}%</span>`;
+    const warns = (r.note || []).slice();
+    if (c.clipped) warns.push("PERの線の一部は枠外");
+    if (r.stale) warns.push("今のデータに無いため、前に作ったチャートのまま");
+    const pd = (r.pdate || (r.p.length ? r.p[r.p.length - 1][0] : "")).slice(5).replace("-", "/");
+    const meta = x
+      ? `株価 ${yen(x.price)}円（${x.pdate.slice(5).replace("-", "/")}${x.psrc === "終値" ? "終値" : "SBI"}）・PBR ${fx(x.pbr)}倍・PER ${fx(x.per, 1)}倍・自己資本比率 ${pct(x.er)}・配当利回り ${x.dy == null ? "—" : fx(x.dy) + "%"}・時価総額 約${x.mc == null ? "—" : Math.round(x.mc)}億円`
+      : `株価 ${yen(r.cur)}円（${pd}）・時価総額 約${r.mc == null ? "—" : Math.round(r.mc)}億円・今は基準から外れています`;
+    const since = then ? `<p class="chk"><span>選ばれた日の株価 ${yen(then.price)}円 → 今 ${yen(r.cur)}円（${chg(then.price, r.cur)}）</span><span>選ばれた日：PBR ${fx(then.pbr)}倍・お金+株 ${then.cov == null ? "—" : fx(then.cov) + "倍"}・チェック ${then.score}/3</span></p>` : "";
+    return `<section class="card">
+        <h3><span class="rank">${label}</span><a href="${QUOTE(r.c)}" target="_blank" rel="noopener">${r.c} ${esc(r.n)}</a>${dev}</h3>
+        <p class="meta">${meta}${r.hi != null ? `・過去10年のPER ${r.lo}〜${r.hi}倍` : ""}</p>
+        ${since}${x ? checks(x) : ""}
         ${warns.length ? `<p class="warn">※${warns.map(esc).join("／")}</p>` : ""}
         ${c.svg}
         ${marginRows(r.margin)}
       </section>`;
-    }).join("");
+  }
+  const chg = (a, b) => { const v = b / a - 1; return `<span class="${v >= 0 ? "ok" : "ng"}">${v >= 0 ? "+" : ""}${(v * 100).toFixed(1)}%</span>`; };
+
+  function renderTop() {
+    const byC = new Map(D.rows.map((x) => [x.c, x]));
+    const cs = D.top.filter((c) => D.chart_by_code[c]);
+    if (!cs.length) { $("top").innerHTML = '<p class="note">条件に合う銘柄がありませんでした。</p>'; return; }
+    $("top").innerHTML = cs.map((c, i) => card(D.chart_by_code[c], byC.get(c), `${i + 1}位`, "t")).join("");
   }
 
   function renderCands() {
@@ -294,19 +304,33 @@
   function renderHist() {
     const es = (H_ && H_.entries) || [];
     if (!es.length) { $("hist").innerHTML = '<p class="note">まだ履歴がありません。</p>'; return; }
-    const row = (x, i, label) => `<tr><td class="left">${label || i + 1 + "位"}</td>
+    const CH = D.chart_by_code || {};
+    const byC = new Map(D.rows.map((x) => [x.c, x]));
+    const now = (c) => (CH[c] ? CH[c].cur : byC.has(c) ? byC.get(c).price : null);
+    const row = (x, label) => `<tr><td class="left">${label}</td>
       <td class="left"><a href="${QUOTE(x.c)}" target="_blank" rel="noopener">${x.c} ${esc(x.n)}</a></td>
       <td>${yen(x.price)}</td><td>${fx(x.pbr)}</td><td>${fx(x.per, 1)}</td><td>${pct(x.er)}</td>
       <td>${x.cov == null ? "—" : fx(x.cov) + "倍"}</td><td>${x.score}/3</td>
-      <td>${x.c in nowPrice ? chg(x.price, nowPrice[x.c]) : "—"}</td></tr>`;
-    const nowPrice = Object.fromEntries((D ? D.rows : []).map((x) => [x.c, x.price]));
-    const chg = (a, b) => { const v = b / a - 1; return `<span class="${v >= 0 ? "ok" : "ng"}">${v >= 0 ? "+" : ""}${(v * 100).toFixed(1)}%</span>`; };
-    $("hist").innerHTML = es.map((e, i) => `<details class="hist"${i === 0 ? " open" : ""}>
+      <td>${now(x.c) == null ? "—" : chg(x.price, now(x.c))}</td></tr>`;
+    $("hist").innerHTML = es.map((e, i) => `<details class="hist" data-i="${i}"${i === 0 ? " open" : ""}>
       <summary><b>${e.date.replace(/-/g, "/")}</b>${e.top.map((x) => esc(x.n)).join("・")}</summary>
       <div class="scroll"><table><thead><tr><th class="left"></th><th class="left">銘柄</th><th>株価</th><th>PBR</th><th>PER</th><th>自己資本比率</th><th>お金+株 ÷会社の値段</th><th>チェック</th><th>今の株価まで</th></tr></thead>
-      <tbody>${e.top.map((x, j) => row(x, j)).join("")}${e.next.map((x) => row(x, 0, "次点")).join("")}</tbody></table>
-      <p class="note" style="padding:0 0.75rem 0.5rem">ふるいに残ったのは${e.n_pass}銘柄・${e.run_at}に選択（${esc(e.price_src)}）。「今の株価まで」は今回のふるいに残った銘柄だけ表示。</p></div>
+      <tbody>${e.top.map((x, j) => row(x, j + 1 + "位")).join("")}${e.next.map((x) => row(x, "次点")).join("")}</tbody></table>
+      <p class="note" style="padding:0 0.75rem 0.5rem">ふるいに残ったのは${e.n_pass}銘柄・${e.run_at}に選択（${esc(e.price_src)}）。表の数字は選んだ日の値、チャートは最新のデータです。</p></div>
+      <div class="hist-charts" style="padding:0 0.5rem"></div>
     </details>`).join("");
+    // チャートは開いたときに描く(履歴が増えても重くならないように)
+    const draw = (d) => {
+      const box = d.querySelector(".hist-charts");
+      if (box.dataset.done) return;
+      box.dataset.done = "1";
+      const e = es[+d.dataset.i];
+      box.innerHTML = e.top.filter((x) => CH[x.c]).map((x, j) => card(CH[x.c], byC.get(x.c) || null, `${e.date.slice(5).replace("-", "/")}の${j + 1}位`, "h" + d.dataset.i + "_", x)).join("");
+    };
+    document.querySelectorAll("details.hist").forEach((d) => {
+      if (d.open) draw(d);
+      d.addEventListener("toggle", () => { if (d.open) draw(d); });
+    });
   }
 
   function load() {
