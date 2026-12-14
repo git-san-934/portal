@@ -38,6 +38,7 @@ on:
       - "今日の3銘柄 その後の成績を更新" # update-daily-picks-performance.yml
       - "持ち株の信用取引残高更新" # update-holdings-margin.yml
       - "持ち株データ更新" # update-holdings.yml
+      - "SBIスクリーナー データ取り込み" # update-sbi-screener.yml
       - "3倍ブル見張り台データ更新" # update-lev3watch.yml
       - "米国3倍ブル下落率データ更新" # update-lev3x.yml
       - "今日の株式市場まとめ更新" # update-market-today.yml

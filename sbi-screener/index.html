@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SBIスクリーナー 共通データ</title>
+  <meta name="theme-color" content="#f7f5f0" />
+  <style>
+    :root { --bg:#f7f5f0; --card:#fff; --text:#23201b; --sub:#6b645a; --border:#e5e0d6; --accent:#c8502d; --up:#c8302d; --down:#2d6bc8; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#1c1a17; --card:#262320; --text:#f0ece4; --sub:#a89f92; --border:#38342e; --accent:#e0662f; --up:#ff7a66; --down:#6fa8ff; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.6; padding:1.25rem 1rem 3rem; }
+    .wrap { max-width: 72rem; margin: 0 auto; }
+    a { color: var(--accent); }
+    h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+    .back { font-size:.9rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem 1.1rem; margin:1rem 0; }
+    .status { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; align-items:baseline; }
+    .status b { font-size:1.25rem; }
+    .stale { color: var(--up); font-weight: 600; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:.55rem 1rem; border-radius:8px; font-weight:600; margin:.25rem .5rem .25rem 0; }
+    .btn.sub { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+    ol { margin:.5rem 0 0; padding-left:1.4rem; }
+    .tools { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; }
+    input, select { font:inherit; padding:.4rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--text); }
+    .tbl { overflow:auto; max-height:70vh; border:1px solid var(--border); border-radius:8px; background:var(--card); }
+    table { border-collapse:collapse; font-size:.85rem; white-space:nowrap; width:100%; }
+    th, td { padding:.35rem .55rem; border-bottom:1px solid var(--border); text-align:right; }
+    th { position:sticky; top:0; background:var(--card); cursor:pointer; user-select:none; font-weight:600; }
+    td:nth-child(-n+3), th:nth-child(-n+3) { text-align:left; }
+    .up { color:var(--up); } .down { color:var(--down); }
+    code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.85rem; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:.6rem .8rem; overflow:auto; }
+    .muted { color:var(--sub); font-size:.85rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← アプリ一覧へ</a>
+  <h1>SBIスクリーナー 共通データ</h1>
+  <p class="muted">SBI証券のスクリーナーで書き出した CSV を、ポータルのどのアプリからも使える形にしたものです。</p>
+
+  <section class="card">
+    <div class="status" id="status">読み込み中…</div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin:0">毎日の更新のしかた</h2>
+    <ol>
+      <li>SBI証券のスクリーナーで条件を開き、CSV をダウンロードする(ファイル名は変えなくて大丈夫)</li>
+      <li>下の「CSV をアップロード」を押し、開いた GitHub の画面にファイルをドラッグして「Commit changes」</li>
+      <li>1〜2分で自動的に変換され、このページと各アプリに反映されます</li>
+    </ol>
+    <p style="margin:.75rem 0 0">
+      <a class="btn" href="https://github.com/git-san-934/portal/upload/main/sbi-screener/inbox" target="_blank" rel="noopener">CSV をアップロード</a>
+      <a class="btn sub" href="https://github.com/git-san-934/portal/actions/workflows/update-sbi-screener.yml" target="_blank" rel="noopener">取り込みの進み具合</a>
+      <a class="btn sub" href="data/latest.csv" download>元の CSV</a>
+    </p>
+  </section>
+
+  <section>
+    <div class="tools">
+      <input id="q" type="search" placeholder="コード・銘柄名で絞り込み" />
+      <select id="mkt"><option value="">すべての市場</option></select>
+      <span class="muted" id="shown"></span>
+    </div>
+    <div class="tbl"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="muted">見出しを押すと並べ替えます。表示は先頭300件まで。</p>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin:0">アプリから使うとき</h2>
+    <pre>&lt;script src="https://git-san-934.github.io/portal/sbi-screener/sbi-screener.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  SbiScreener.load().then(function (sbi) {
+    console.log(sbi.asOf, sbi.get("7203"));  // データの日付と、1銘柄のデータ
+  });
+&lt;/script&gt;</pre>
+    <p class="muted">JSON を直接読むなら <a href="data/latest.json">data/latest.json</a>(最新)、<a href="data/index.json">data/index.json</a>(日付の一覧)、data/history/日付.json(過去分)。</p>
+  </section>
+</div>
+
+<script src="sbi-screener.js"></script>
+<script>
+(function () {
+  var SHOW = ["code","name","market","price","chg_pct","per","pbr","roe","earn_yield","eps","bps","value","value_avg","margin_buy","margin_sell","margin_ratio","fy_month"];
+  var LABEL = { code:"コード", name:"銘柄名", market:"市場", price:"株価", chg_pct:"前日比%", per:"PER", pbr:"PBR", roe:"ROE%", earn_yield:"益回り%",
+    eps:"EPS", bps:"BPS", value:"売買代金(千円)", value_avg:"平均売買代金", margin_buy:"信用買残", margin_sell:"信用売残", margin_ratio:"信用倍率", fy_month:"決算月" };
+  var data, cols, sortKey = "value", sortDir = -1;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 2 });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+
+  function render() {
+    var q = $("q").value.trim().toLowerCase(), m = $("mkt").value;
+    var rows = data.rows.filter(function (r) {
+      return (!m || r.market === m) && (!q || r.code.toLowerCase().indexOf(q) >= 0 || (r.name || "").toLowerCase().indexOf(q) >= 0);
+    });
+    rows.sort(function (a, b) {
+      var x = a[sortKey], y = b[sortKey];
+      if (x == null) return 1; if (y == null) return -1;
+      return (x < y ? -1 : x > y ? 1 : 0) * sortDir;
+    });
+    $("shown").textContent = rows.length + " 銘柄";
+    $("tbl").tHead.innerHTML = "<tr>" + cols.map(function (k) {
+      return '<th data-k="' + k + '">' + esc(LABEL[k] || k) + (k === sortKey ? (sortDir > 0 ? " ▲" : " ▼") : "") + "</th>";
+    }).join("") + "</tr>";
+    $("tbl").tBodies[0].innerHTML = rows.slice(0, 300).map(function (r) {
+      return "<tr>" + cols.map(function (k) {
+        var v = r[k];
+        if (v == null) return "<td>-</td>";
+        if (typeof v !== "number") return "<td>" + esc(v) + "</td>";
+        var cls = k === "chg_pct" ? (v > 0 ? "up" : v < 0 ? "down" : "") : "";
+        return '<td class="' + cls + '">' + (k === "chg_pct" && v > 0 ? "+" : "") + fmt.format(v) + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+  }
+
+  $("tbl").addEventListener("click", function (e) {
+    var k = e.target.closest("th") && e.target.closest("th").dataset.k;
+    if (!k) return;
+    if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = (k === "code" || k === "name" || k === "market") ? 1 : -1; }
+    render();
+  });
+  $("q").addEventListener("input", render);
+  $("mkt").addEventListener("change", render);
+
+  SbiScreener.load().then(function (d) {
+    data = d;
+    cols = SHOW.filter(function (k) { return d.cols.indexOf(k) >= 0; })
+      .concat(d.cols.filter(function (k) { return SHOW.indexOf(k) < 0 && k !== "chg" && k !== "extra"; }));
+    var days = Math.round((Date.now() - new Date(d.asOf + "T15:30:00+09:00")) / 864e5);
+    $("status").innerHTML = "<span>データの日付 <b>" + esc(d.asOf) + "</b></span>" +
+      "<span>" + d.count + " 銘柄</span><span class='muted'>取り込み " + esc(d.uploadedAt || "") + "</span>" +
+      (days >= 3 ? "<span class='stale'>" + days + "日前のデータです</span>" : "");
+    Array.from(new Set(d.rows.map(function (r) { return r.market; }))).forEach(function (m) {
+      var o = document.createElement("option"); o.value = o.textContent = m; $("mkt").appendChild(o);
+    });
+    render();
+  }).catch(function (e) { $("status").textContent = e.message; });
+})();
+</script>
+</body>
+</html>
