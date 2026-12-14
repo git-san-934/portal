@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: "3.12"
       # PR では、いまの latest.csv を変換し直せるかだけ確かめる(コミットしない)
-      - name: 変換の確認
+      - name: 変換の確認(latest.csv を読み直せるか)
         if: github.event_name == 'pull_request'
         run: python sbi-screener/scripts/build.py sbi-screener/data/latest.csv --date 2000-01-03 --keep && git checkout -- sbi-screener/data && git clean -fdq sbi-screener/data
       - name: CSV を JSON に変換

@@ -6,9 +6,13 @@
 
 出力(sbi-screener/data/):
   latest.json            いちばん新しい日のデータ(アプリはふつうこれを読む)
-  latest.csv             その元の CSV(UTF-8。Excel などでそのまま開ける)
-  history/YYYY-MM-DD.json  日ごとのデータ(同じ日に2回入れたら後のほうで上書き)
+                         その日に入れなかった項目は、7日以内の前の日の値で補う(field_as_of に項目ごとの日付)
+  latest.csv             latest.json の全項目を1つにまとめた CSV(UTF-8。Excel でそのまま開ける)
+  history/YYYY-MM-DD.json  日ごとのデータ
   index.json             history にある日付の一覧
+
+項目の違う CSV(株価指標・信用残・時価総額など)を何種類入れても、銘柄コードで1つの表にまとまる。
+同じ日に同じ項目を2回入れたら、後から入れたほうの値になる(空欄では上書きしない)。
 
 データの日付は次の順に決める:
   1. --date の指定
@@ -63,14 +67,14 @@ SKIP = ("株価(円)",)  # 現在値と同じ値なので捨てる
 
 FIELDS_JA = {
     "code": "銘柄コード", "name": "銘柄名", "market": "市場(東P/東S/東G など)",
-    "price": "現在値(円)", "chg": "前日比(円)", "chg_pct": "前日比(%)",
+    "price": "現在値(円)", "chg": "前日比(円)", "chg_pct": "騰落率(%)",
     "per": "PER(倍)", "pbr": "PBR(倍)", "bps": "BPS(円)", "eps": "EPS(円)",
     "value": "日中売買代金(千円)", "value_avg": "平均売買代金(千円)",
     "margin_buy": "信用買い残(株)", "margin_sell": "信用売り残(株)",
-    "margin_ratio": "信用倍率(買い残÷売り残)", "fy_month": "決算月",
-    "roe": "ROE(%)。列が無いときは EPS÷BPS で計算",
-    "earn_yield": "益利回り(%)= EPS÷株価",
-    "mcap": "時価総額", "div_yield": "配当利回り(%)", "volume": "出来高(株)",
+    "margin_ratio": "信用倍率", "fy_month": "決算月",
+    "roe": "ROE(%)",
+    "earn_yield": "益利回り(%)",
+    "mcap": "時価総額(百万円)", "div_yield": "配当利回り(%)", "volume": "出来高(株)",
     "equity_ratio": "自己資本比率(%)", "sector": "業種",
 }
 
@@ -107,15 +111,21 @@ def read_text(path: Path) -> str:
 
 def convert(text: str) -> tuple[list[dict], list[str]]:
     rows = list(csv.reader(io.StringIO(text)))
-    head_i = next((i for i, r in enumerate(rows) if r and r[0].strip().strip('"') == "コード"), None)
+    head_i = next((i for i, r in enumerate(rows) if r and r[0].strip().strip('"') in ("コード", FIELDS_JA["code"])), None)
     if head_i is None:
         raise SystemExit("見出し行(「コード」で始まる行)が見つかりません")
     header = [h.strip() for h in rows[head_i]]
-    mapping: list[tuple[int, str, str] | None] = []
+    mapping: list[tuple[str, str] | None] = []
     used = set()
+    # latest.csv(このスクリプトが書き出したもの)の見出しも読めるようにする
+    kinds = {k: ("str" if kind == "str" else "num") for _, k, kind in COLUMNS}
+    by_label = {v: k for k, v in FIELDS_JA.items()}
     for h in header:
         hit = None
-        if not h.startswith(SKIP):
+        if h in by_label and by_label[h] not in used:
+            hit = (by_label[h], kinds.get(by_label[h], "num"))
+            used.add(hit[0])
+        elif not h.startswith(SKIP):
             for ja, key, kind in COLUMNS:
                 if h.startswith(ja) and key not in used:
                     hit = (key, kind)
@@ -145,14 +155,6 @@ def convert(text: str) -> tuple[list[dict], list[str]]:
                 d["chg"], d["chg_pct"] = parse_chg(cell)
             else:
                 d[key] = num(cell)
-        # 計算で出せるもの
-        eps, bps, price = d.get("eps"), d.get("bps"), d.get("price")
-        if d.get("roe") is None and eps is not None and bps:
-            d["roe"] = round(eps / bps * 100, 2)
-        if eps is not None and price:
-            d["earn_yield"] = round(eps / price * 100, 2)
-        if d.get("margin_ratio") is None and d.get("margin_buy") is not None and d.get("margin_sell"):
-            d["margin_ratio"] = round(d["margin_buy"] / d["margin_sell"], 2)
         if extra:
             d["extra"] = extra
         out.append(d)
@@ -188,49 +190,171 @@ def prev_weekday(d: dt.date) -> dt.date:
     return d
 
 
-def build(path: Path, date: str | None, label: str | None = None) -> str:
-    text = read_text(path)
-    rows, unknown = convert(text)
-    cols: list[str] = []
-    for r in rows:
-        for k in r:
-            if k not in cols:
-                cols.append(k)
-    t = commit_time(path)
-    if not date:
-        date = date_from_name(path.name)
-    if not date:
-        d = t.date()
-        if t.hour < 9:  # 寄り付き前に入れたものは前の平日の終値とみなす
-            d = prev_weekday(d)
-        while d.weekday() >= 5:  # 土日に入れたものは金曜のデータ
-            d -= dt.timedelta(days=1)
-        date = d.isoformat()
+DERIVED = ("roe", "earn_yield", "margin_ratio")
+CARRY_DAYS = 7  # その日の CSV に無い項目は、この日数さかのぼって前の日の値で埋める
+DAILY = ("price", "chg", "chg_pct", "value")  # その日だけの値なので前の日から補わない
+
+
+def derive(d: dict, given: set):
+    """計算で出せる項目を足す。CSV に同じ列があればそちらを使う"""
+    eps, bps, price = d.get("eps"), d.get("bps"), d.get("price")
+    if "roe" not in given:
+        d["roe"] = round(eps / bps * 100, 2) if eps is not None and bps else None
+    if "earn_yield" not in given:
+        d["earn_yield"] = round(eps / price * 100, 2) if eps is not None and price else None
+    if "margin_ratio" not in given:
+        mb, ms = d.get("margin_buy"), d.get("margin_sell")
+        d["margin_ratio"] = round(mb / ms, 2) if mb is not None and ms else None
+
+
+def load_doc(path: Path) -> dict | None:
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def doc_rows(doc: dict) -> dict[str, dict]:
+    cols = doc["cols"]
+    return {str(r[0]): dict(zip(cols, r)) for r in doc["rows"]}
+
+
+def doc_given(doc: dict) -> set:
+    """その日の CSV に実際にあった列(計算で足した列は除く)"""
+    if "sources" in doc:
+        return {c for s in doc["sources"] for c in s["cols"]}
+    return set(doc["cols"]) - set(DERIVED)  # 最初の形式(sources が無い)
+
+
+def order_cols(keys) -> list[str]:
+    known = [k for _, k, _ in COLUMNS]
+    pos = {k: i for i, k in enumerate(known[:5] + ["chg_pct"] + known[5:] + list(DERIVED))}
+    return sorted(keys, key=lambda k: (pos.get(k, 999), k))
+
+
+def make_doc(date: str, rows: dict[str, dict], sources: list, extra_meta: dict | None = None) -> dict:
+    keys = set()
+    for r in rows.values():
+        keys.update(r)
+    cols = order_cols(keys - {"extra"}) + (["extra"] if "extra" in keys else [])
     doc = {
         "as_of": date,
-        "uploaded_at": t.strftime("%Y-%m-%d %H:%M"),
+        "uploaded_at": max((s["uploaded_at"] for s in sources), default=""),
         "source": "SBI証券 スクリーナー(手動で書き出したCSV)",
-        "source_file": label or path.name,
         "count": len(rows),
+        "sources": sources,
         "fields": {k: FIELDS_JA.get(k, k) for k in cols},
         # 容量を減らすため列ごとの配列にしている。cols[i] が rows[n][i] の名前。
         # 読むときは sbi-screener.js の SbiScreener.load() を使うと {code:…, name:…} の形に戻る
         "cols": cols,
-        "rows": [[r.get(k) for k in cols] for r in rows],
+        "rows": [[rows[c].get(k) for k in cols] for c in sorted(rows)],
     }
-    if unknown:
-        doc["extra_columns"] = unknown
+    if extra_meta:
+        doc.update(extra_meta)
+    return doc
+
+
+def dump(path: Path, doc: dict):
+    path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def resolve_date(path: Path, date: str | None, t: dt.datetime) -> str:
+    if date:
+        return date
+    date = date_from_name(path.name)
+    if date:
+        return date
+    d = t.date()
+    if t.hour < 9:  # 寄り付き前に入れたものは前の平日の終値とみなす
+        d = prev_weekday(d)
+    while d.weekday() >= 5:  # 土日に入れたものは金曜のデータ
+        d -= dt.timedelta(days=1)
+    return d.isoformat()
+
+
+def build(path: Path, date: str | None, label: str | None = None, at: str | None = None) -> str:
+    """CSV 1つを、その日のデータに重ねる。項目の違う CSV を何種類入れても、銘柄コードで1つにまとまる"""
+    text = read_text(path)
+    new_rows, unknown = convert(text)
+    t = dt.datetime.fromisoformat(at).replace(tzinfo=JST) if at else commit_time(path)
+    date = resolve_date(path, date, t)
+    name = label or path.name
+    # この CSV に実際にあった列(計算で足す roe などは、CSV に同じ列があったときだけ含まれる)
+    src_given = set()
+    for r in new_rows:
+        src_given.update(r)
+    src_given.discard("extra")
+
     HIST.mkdir(parents=True, exist_ok=True)
-    body = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
-    (HIST / f"{date}.json").write_text(body + "\n", encoding="utf-8")
-    dates = sorted(p.stem for p in HIST.glob("*.json"))
-    if date == dates[-1]:  # 古い日付を後から入れたときは latest を書き換えない
-        (DATA / "latest.json").write_text(body + "\n", encoding="utf-8")
-        (DATA / "latest.csv").write_text(text.lstrip("﻿"), encoding="utf-8-sig")
-    (DATA / "index.json").write_text(json.dumps(
-        {"latest": dates[-1], "dates": dates}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{path.name}: {len(rows)} 銘柄 → {date}" + (f"(未登録の列: {', '.join(unknown)})" if unknown else ""))
+    hp = HIST / f"{date}.json"
+    old = load_doc(hp)
+    rows: dict[str, dict] = doc_rows(old) if old else {}
+    sources = list(old.get("sources", [])) if old else []
+    if old and "sources" not in old:  # 最初の形式から移す
+        sources = [{"file": old.get("source_file", "?"), "uploaded_at": old.get("uploaded_at", ""),
+                    "count": old.get("count", 0), "cols": sorted(doc_given(old))}]
+    for r in new_rows:
+        cur = rows.setdefault(str(r["code"]), {})
+        for k, v in r.items():
+            if k == "extra":
+                cur.setdefault("extra", {}).update(v)
+            elif v is not None or k not in cur:  # 後から入れた CSV が優先。空欄で上書きはしない
+                cur[k] = v
+    sources = [s for s in sources if s["file"] != name or set(s["cols"]) != src_given]
+    sources.append({"file": name, "uploaded_at": t.strftime("%Y-%m-%d %H:%M"),
+                    "count": len(new_rows), "cols": order_cols(src_given)})
+    given = {c for s in sources for c in s["cols"]}
+    for r in rows.values():
+        derive(r, given)
+    doc = make_doc(date, rows, sources)
+    if unknown:
+        doc["extra_columns"] = sorted(set(old.get("extra_columns", []) if old else []) | set(unknown))
+    dump(hp, doc)
+    print(f"{name}: {len(new_rows)} 銘柄・{len(src_given)} 項目 → {date}(この日は {len(rows)} 銘柄・{len(doc['cols'])} 項目)"
+          + (f"(未登録の列: {', '.join(unknown)})" if unknown else ""))
     return date
+
+
+def write_latest():
+    """いちばん新しい日のデータに、その日に入れなかった項目を前の日から補って latest.json にする"""
+    dates = sorted(p.stem for p in HIST.glob("*.json"))
+    if not dates:
+        return
+    latest = dates[-1]
+    doc = load_doc(HIST / f"{latest}.json")
+    rows = doc_rows(doc)
+    given = doc_given(doc)
+    field_as_of = {c: latest for c in given}
+    limit = (dt.date.fromisoformat(latest) - dt.timedelta(days=CARRY_DAYS)).isoformat()
+    for d in reversed(dates[:-1]):
+        if d < limit:
+            break
+        prev = load_doc(HIST / f"{d}.json")
+        missing = doc_given(prev) - set(field_as_of) - set(DERIVED) - set(DAILY)  # 計算で出す項目は補わずに計算し直す
+        if not missing:
+            continue
+        prow = doc_rows(prev)
+        for code, r in rows.items():
+            p = prow.get(code)
+            if p:
+                for k in missing:
+                    r[k] = p.get(k)
+        for k in missing:
+            field_as_of[k] = d
+    given = set(field_as_of)
+    for r in rows.values():
+        derive(r, given)
+    out = make_doc(latest, rows, doc["sources"], {"field_as_of": dict(sorted(field_as_of.items()))})
+    dump(DATA / "latest.json", out)
+    # 全項目をまとめた CSV(Excel でそのまま開ける)
+    cols = [c for c in out["cols"] if c != "extra"]
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow([FIELDS_JA.get(c, c) for c in cols])
+    for row in out["rows"]:
+        w.writerow(["" if v is None else v for v in row[:len(cols)]])
+    (DATA / "latest.csv").write_text(buf.getvalue(), encoding="utf-8-sig")
+    (DATA / "index.json").write_text(json.dumps(
+        {"latest": latest, "dates": dates}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def main():
@@ -238,6 +362,7 @@ def main():
     ap.add_argument("csv", nargs="*", type=Path)
     ap.add_argument("--date")
     ap.add_argument("--name", help="記録する元ファイル名")
+    ap.add_argument("--at", help="アップロード時刻として記録する日本時間(例 2026-12-14T13:05)")
     ap.add_argument("--keep", action="store_true", help="inbox のファイルを消さない")
     a = ap.parse_args()
     files = a.csv or sorted(p for p in INBOX.iterdir() if p.suffix.lower() in (".csv", ".txt"))
@@ -246,9 +371,10 @@ def main():
         return
     done = []
     for f in files:
-        done.append(build(f, a.date, a.name))
+        done.append(build(f, a.date, a.name, a.at))
         if not a.keep and f.parent.resolve() == INBOX.resolve():
             f.unlink()
+    write_latest()
     Path("summary.txt").write_text(", ".join(sorted(set(done))), encoding="utf-8")
 
 
