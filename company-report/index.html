@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>企業分析レポート</title>
+  <meta name="description" content="銘柄を入れて「作成指示」を押すと、投資本 PART5 の8項目で企業分析レポートを作り、シクリカルバリュー株の考え方で3銘柄を選ぶページ" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <style>
+    :root {
+      --bg: #f7f5f0; --card-bg: #ffffff; --text: #23201b; --text-sub: #6b645a; --head: #f1ede5;
+      --border: #e5e0d6; --accent: #c8502d; --accent-text: #ffffff; --grid: #eeeae2;
+      --price: #257de0; --hi: #f47230; --lo: #00a888; --bps: #8a5cc8; --tgt: #c8502d; --eps: #9bb7d6; --epsn: #e39a8c; --bar: #b9b2a6; --up: #1d7a3a; --down: #c0392b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1a17; --card-bg: #262320; --text: #f0ece4; --text-sub: #a89f92; --head: #2e2a26;
+        --border: #38342e; --accent: #e0662f; --accent-text: #1c1a17; --grid: #33302b;
+        --price: #338ced; --hi: #e76624; --lo: #00b894; --bps: #b08ae8; --tgt: #e0662f; --eps: #3e5f82; --epsn: #8a4a40; --bar: #5a544b; --up: #5cc47e; --down: #f07a6a;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      -webkit-font-smoothing: antialiased; padding: 1rem 0.75rem 3rem;
+    }
+    .wrap { max-width: 56rem; margin: 0 auto; }
+    header { margin-bottom: 1rem; }
+    header a.back { color: var(--text-sub); font-size: 0.9rem; text-decoration: none; }
+    h1 { font-size: 1.4rem; margin-top: 0.25rem; }
+    h2.sec { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; }
+    .intro { margin-top: 0.4rem; font-size: 0.95rem; }
+    .note { color: var(--text-sub); font-size: 0.88rem; margin-top: 0.4rem; }
+    .refresh { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+    .reload-btn, .refresh-btn {
+      border: 1px solid var(--accent); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.9rem;
+      cursor: pointer; text-decoration: none; font-family: inherit;
+    }
+    .reload-btn { background: var(--accent); color: var(--accent-text); }
+    .reload-btn:disabled { opacity: 0.6; cursor: wait; }
+    .refresh-btn { background: var(--card-bg); color: var(--accent); }
+    .steps { margin: 0.5rem 0 0 1.2rem; font-size: 0.9rem; }
+    .steps li { margin: 0.15rem 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: var(--text-sub); margin: 0.75rem 0; }
+    .legend span::before { content: ""; display: inline-block; width: 1.6rem; height: 0; vertical-align: middle; margin-right: 0.35rem; border-top: 2px solid; }
+    .legend .lp::before { border-color: var(--price); }
+    .legend .lh::before { border-color: var(--hi); border-top-style: dotted; border-top-width: 3px; }
+    .legend .ll::before { border-color: var(--lo); border-top-style: dotted; border-top-width: 3px; }
+    .legend .lv::before { border-color: var(--bps); border-top-style: dashed; }
+    .legend .lb::before { width: 0.8rem; height: 0.8rem; border: 0; background: var(--bar); border-radius: 2px 2px 0 0; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem 0.75rem 0.4rem; margin-bottom: 0.9rem; }
+    .card h3 { font-size: 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; }
+    .card h3 .rank { color: var(--text-sub); font-weight: 400; font-size: 0.85rem; }
+    .card h3 a { color: var(--text); text-decoration: none; }
+    .card h3 a:hover { color: var(--accent); }
+    .dev { font-size: 0.9rem; font-weight: 600; }
+    .dev.below { color: var(--down); } .dev.above { color: var(--up); }
+    .meta { font-size: 0.8rem; color: var(--text-sub); }
+    .chk { font-size: 0.85rem; margin-top: 0.2rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+    .ok { color: var(--up); } .ng { color: var(--down); }
+    .warn { font-size: 0.78rem; color: var(--text-sub); margin-top: 0.15rem; }
+    svg { width: 100%; height: auto; display: block; margin-top: 0.3rem; overflow: visible; }
+    svg text { fill: var(--text-sub); font-size: 11px; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "YuGothic", "Meiryo", sans-serif; }
+    svg .xax { fill: var(--text); font-size: 20px; }
+    svg .grid { stroke: var(--grid); stroke-width: 1; }
+    svg .price { fill: none; stroke: var(--price); stroke-width: 2; }
+    svg .dot { fill: var(--price); stroke: var(--card-bg); stroke-width: 2; }
+    svg .now { fill: var(--text); stroke: var(--card-bg); stroke-width: 2; }
+    svg .hi { fill: none; stroke: var(--hi); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+    svg .lo { fill: none; stroke: var(--lo); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+    svg .bpsl { fill: none; stroke: var(--bps); stroke-width: 2; stroke-dasharray: 8 5; }
+    svg .lbl { fill: var(--text); font-size: 11px; }
+    svg .bar { fill: var(--bar); opacity: 0.75; }
+    svg .rax { fill: var(--text); font-size: 20px; }
+    svg .dps { fill: var(--text); font-size: 20px; }
+    svg .dps-h { fill: var(--text-sub); font-size: 15px; }
+    .mg { display: grid; grid-template-columns: auto auto 1fr; gap: 0.15rem 1rem; align-items: baseline; margin: 0.2rem 0 0 0.3rem; }
+    .mg .h { color: var(--text-sub); font-size: 0.95rem; }
+    .mg .v { font-size: 1.15rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+    .mg .d { color: var(--text-sub); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    .mg .asof { grid-column: 1 / -1; color: var(--text-sub); font-size: 0.78rem; }
+    .scroll { overflow-x: auto; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 0.3rem 0.45rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    th { background: var(--head); font-weight: 600; white-space: normal; vertical-align: bottom; line-height: 1.3; }
+    th.left, td.left { text-align: left; }
+    td a { color: var(--accent); text-decoration: none; }
+    tr.out td { color: var(--text-sub); }
+    tr.top td { font-weight: 600; }
+    .hist { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 0.6rem; }
+    .hist summary { cursor: pointer; padding: 0.55rem 0.75rem; font-size: 0.92rem; }
+    .hist summary b { margin-right: 0.6rem; }
+    .hist .scroll { border: 0; border-top: 1px solid var(--border); border-radius: 0 0 12px 12px; }
+    .tools { display: flex; gap: 0.6rem; align-items: center; margin: 0.5rem 0; flex-wrap: wrap; font-size: 0.85rem; }
+      .legend .lt::before { border-color: var(--tgt); border-top-style: dashed; }
+    .legend .le::before { width: 0.8rem; height: 0.8rem; border: 0; background: var(--eps); border-radius: 2px 2px 0 0; }
+    .legend .ln::before { width: 0.8rem; height: 0.8rem; border: 0; background: var(--epsn); border-radius: 0 0 2px 2px; }
+    svg .tgt { fill: none; stroke: var(--tgt); stroke-width: 2; stroke-dasharray: 8 5; }
+    svg .ebar { fill: var(--eps); }
+    svg .ebar.neg { fill: var(--epsn); }
+    svg .zero { stroke: var(--text-sub); stroke-width: 1; }
+    .catch { font-size: 0.92rem; margin-top: 0.25rem; font-weight: 600; }
+    .story { font-size: 0.9rem; margin-top: 0.35rem; }
+    .why { margin-top: 0.4rem; font-size: 0.88rem; }
+    .why h4 { font-size: 0.88rem; margin-top: 0.45rem; }
+    .why ul { margin: 0.15rem 0 0 1.2rem; }
+    .why li { margin: 0.1rem 0; }
+    details.more { margin-top: 0.45rem; font-size: 0.86rem; }
+    details.more summary { cursor: pointer; color: var(--accent); }
+    .cl { margin-top: 0.3rem; }
+    .cl td, .cl th { white-space: normal; text-align: left; }
+    .cl td.m { text-align: center; width: 2rem; font-weight: 700; }
+    .m-o { color: var(--up); } .m-x { color: var(--down); } .m-t { color: #b8860b; }
+    .src { margin: 0.2rem 0 0 1.2rem; }
+    .src a { color: var(--accent); }
+    .sum { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem 0.75rem; font-size: 0.9rem; margin-bottom: 0.9rem; }
+  </style>
+  <style>
+    .ask { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem; margin-top: 0.8rem; }
+    .ask form { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .ask input[type=text] { flex: 1 1 14rem; font: inherit; padding: 0.45rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }
+    .ask .hit { font-size: 0.85rem; color: var(--text-sub); margin-top: 0.35rem; min-height: 1.2em; }
+    .ask .ng { color: var(--down); }
+    .rlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
+    .rlist a { display: block; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem 0.75rem; color: var(--text); text-decoration: none; font-size: 0.88rem; }
+    .rlist a:hover, .rlist a.cur { border-color: var(--accent); }
+    .rlist b { font-size: 0.98rem; }
+    .grades { font-family: ui-monospace, monospace; letter-spacing: 0.15em; color: var(--accent); }
+    .tag { display: inline-block; font-size: 0.75rem; border: 1px solid var(--border); border-radius: 999px; padding: 0 0.45rem; margin-left: 0.3rem; color: var(--text-sub); }
+    .tag.go { border-color: var(--up); color: var(--up); }
+    #report .card { padding: 0.8rem 0.9rem; }
+    #report h3.r { font-size: 1.02rem; margin-bottom: 0.3rem; }
+    #report p { font-size: 0.92rem; margin: 0.3rem 0; white-space: pre-wrap; }
+    #report ul { margin: 0.2rem 0 0.2rem 1.2rem; font-size: 0.9rem; }
+    #report .scroll { margin-top: 0.3rem; }
+    #report td.wrap, #report th.wrap { white-space: normal; text-align: left; }
+    .gr { font-weight: 700; font-size: 1.05rem; text-align: center !important; }
+    .gA, .gB { color: var(--up); } .gD, .gE { color: var(--down); } .gC { color: #b8860b; }
+    .bars text { font-size: 12px; }
+    svg.bars { max-width: 26rem; }
+    #report td:first-child, #report th:first-child { text-align: left; white-space: normal; }
+    .bars .b1 { fill: var(--price); } .bars .b2 { fill: var(--hi); } .bars .b3 { fill: var(--lo); } .bars .neg { fill: var(--epsn); }
+    .vbox { display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 0.4rem 0; }
+    .vbox div { flex: 1 1 9rem; background: var(--head); border-radius: 10px; padding: 0.45rem 0.6rem; }
+    .vbox span { display: block; font-size: 0.78rem; color: var(--text-sub); }
+    .vbox b { font-size: 1.15rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="back" href="../">← アプリ一覧</a>
+      <h1>企業分析レポート</h1>
+      <p class="intro">銘柄（証券コードか会社名）を入れて「作成指示」を押すと、投資本 PART5「企業分析レポートの書き方」の8項目（会社名・沿革と事業内容・業績推移・財務諸表の要約・財務指標・企業価値・投資判断・総括）でレポートを作り、このページに足していきます。書いたレポートの中から、<b>シクリカルバリュー株投資</b>の考え方で3銘柄を選び、資産バリュー株選出と同じチャートで並べます。</p>
+      <div class="ask">
+        <form id="ask">
+          <input type="text" id="code" list="names" placeholder="例: 5949 または ユニプレス（スペース区切りで複数も可）" autocomplete="off" />
+          <button type="submit" class="reload-btn">作成指示</button>
+        </form>
+        <datalist id="names"></datalist>
+        <p class="hit" id="hit"></p>
+        <p class="refresh"><a class="refresh-btn" id="ask-cyc" target="_blank" rel="noopener">シクリカルバリュー株選出の3銘柄のレポートを作る</a></p>
+        <p class="note">「作成指示」を押すと GitHub の画面が開くので「Create」を押してください（GitHub へのログインが必要です）。Claude が数字を読み、最新の決算資料を Web で調べて書くので、1社あたり5〜10分でこのページに出ます。出たら「最新データを読み込む」を押してください。</p>
+      </div>
+      <p class="note" id="status">読み込み中...</p>
+      <p class="refresh"><button type="button" class="reload-btn" id="reload">最新データを読み込む</button></p>
+      <details class="note" style="margin-top:0.6rem">
+        <summary>3銘柄はどうやって選んでいるの？</summary>
+        <ol class="steps">
+          <li>レポートの最後で、シクリカルバリュー株のチェックリスト（業界・赤字と黒字のくり返し・黒字に戻る根拠・値段と出口）で確かめ、景気の波で赤字と黒字をくり返す会社でなければ「対象外」として外します。</li>
+          <li>残った会社を「候補と判断した会社」→「機械のふるい（昔からある業種・10年で赤字1回以上と黒字3回以上・いまのEPSが10年の最高の1/3以下）に残る会社」→ A いま赤字・B 戻れば2倍以上・C 自己資本比率40%以上 の合格数 → チェックリストの ○ の数 → 目標までの余地、の順に並べ、上から3社を選びます。</li>
+          <li>株価は毎回いまの値で計算し直します（平日の取引終了後に自動で作り直し）。目標株価の目安は「10年の最高EPS × PER 8倍」です。勉強用の分析で、買うおすすめではありません。</li>
+        </ol>
+      </details>
+    </header>
+
+    <h2 class="sec">レポートから選んだ3銘柄（シクリカルバリュー）</h2>
+    <div id="sum"></div>
+    <div class="legend"><span class="lp">株価（年末終値・右端は現在値）</span><span class="lt">目標株価の目安（10年の最高EPS×PER8倍）</span><span class="le">1株利益 EPS（黒字・右軸、円）</span><span class="ln">EPS（赤字）</span></div>
+    <div id="top"><p class="note">読み込み中...</p></div>
+
+    <h2 class="sec">レポートを書いた会社の順位</h2>
+    <div class="scroll"><table><thead><tr>
+      <th>順位</th><th class="left">銘柄</th><th class="left">業種</th><th class="left">判断</th><th>ふるい</th><th>株価</th><th>目標の目安</th><th>目標÷株価</th>
+      <th>A 赤字</th><th>B 2倍</th><th>C 体力</th><th>チェック○</th><th>レポート</th>
+    </tr></thead><tbody id="cands"></tbody></table></div>
+
+    <h2 class="sec">レポート一覧</h2>
+    <p class="note">A〜Eは7項目の評価（収益力から見た割安性・資産から見た割安性・成長性・財務健全性・収益性・事業素質・株主重視姿勢の順）。</p>
+    <div class="rlist" id="rlist"><p class="note">読み込み中...</p></div>
+
+    <div id="report"></div>
+  </div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const yen = (v) => Math.round(v).toLocaleString("ja-JP");
+  const pct = (v, d = 0) => (v == null ? "—" : (v * 100).toFixed(d) + "%");
+  const fx = (v, d = 2) => (v == null ? "—" : Number(v).toFixed(d));
+  const oku = (v) => (v == null ? "—" : Number(v).toLocaleString("ja-JP", { maximumFractionDigits: 1 }));
+  const mark = (b) => (b ? '<span class="ok">○</span>' : '<span class="ng">×</span>');
+  const QUOTE = (c) => `https://finance.yahoo.co.jp/quote/${c}.T/chart?frm=mnthly&trm=10y&term=10y&scl=stndrd&styl=cndl`;
+  const REPO = "https://github.com/git-san-934/portal/issues/new?";
+  let IDX = { reports: [] }, PK = null, SBI = null;
+  // ---- 年足チャートとカード(シクリカルバリュー株選出 cyclical-value/index.html と同じ。資産バリュー株選出と同じ形)
+  const W = 820, H = 320, L = 72, R = 150, T = 34, B = 74;
+  const X0 = Date.UTC(2016, 5, 1), X1 = Date.UTC(2027, 1, 1);
+  const t = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  const xs = (s) => L + (t(s) - X0) / (X1 - X0) * (W - L - R);
+
+  function niceMax(v) {
+    if (!(v > 0)) return 1;
+    const p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+  }
+
+  // 資産バリュー株選出と同じ年足チャート。棒は自社株買いのかわりに決算期ごとの EPS(赤字は下向き)、
+  // 線は目標株価の目安(10年の最高EPS×PER8倍)
+  function chart(r, pre = "") {
+    const prices = r.p.map((x) => x[1]);
+    const pmax = Math.max(...prices);
+    const top = niceMax(Math.max(pmax * 1.15, r.target ? Math.min(r.target * 1.08, pmax * 4) : 0));
+    const ys = (v) => T + (1 - v / top) * (H - T - B);
+    const cid = "c" + pre + r.c;
+    let g = `<defs><clipPath id="${cid}"><rect x="${L - 4}" y="${T - 4}" width="${W - L - R + 8}" height="${H - T - B + 8}"/></clipPath></defs>`;
+    for (let i = 0; i <= 4; i++) {
+      const v = top * i / 4, y = ys(v);
+      g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${yen(v)}</text>`;
+    }
+    // EPS の棒(右軸)。0 の線を真ん中より下に置き、赤字は下向きに描く
+    const ev = (r.eps || []).filter((x) => x[1] != null && t(x[0]) >= X0);
+    if (ev.length) {
+      const emax = Math.max(...ev.map((x) => x[1]), 0), emin = Math.min(...ev.map((x) => x[1]), 0);
+      const step = niceMax(Math.max(emax, -emin, 1) / 2);
+      const hi = Math.max(step, Math.ceil(emax / step) * step), lo = Math.min(0, Math.floor(emin / step) * step);
+      const ye = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+      const bw = (W - L - R) / 11 * 0.42;
+      ev.forEach((x) => {
+        const cx = xs(x[0]), y0 = ye(0), y1 = ye(x[1]);
+        g += `<rect class="ebar${x[1] < 0 ? " neg" : ""}" x="${(cx - bw / 2).toFixed(1)}" y="${Math.min(y0, y1).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(Math.abs(y1 - y0), 1).toFixed(1)}" rx="2"><title>${x[0].slice(0, 7)}期 EPS ${x[1].toLocaleString("ja-JP")}円</title></rect>`;
+      });
+      g += `<line class="zero" x1="${L}" x2="${W - R}" y1="${ye(0)}" y2="${ye(0)}"/>`;
+      for (let v = lo; v <= hi + 1e-9; v += step) {
+        g += `<text class="rax" x="${W - 4}" y="${ye(v) + 7}" text-anchor="end">${v.toLocaleString("ja-JP", { maximumFractionDigits: 1 })}</text>`;
+      }
+      g += `<text class="rax" x="${W - 4}" y="${T - 14}" text-anchor="end">EPS円</text>`;
+    }
+    for (let y = 2016; y <= 2025; y++) {
+      g += `<text class="xax" x="${xs(y + "-12-31")}" y="${H - B + 26}" text-anchor="middle">${String(y).slice(2)}末</text>`;
+    }
+    g += `<text class="dps-h" x="${L - 6}" y="${H - 10}" text-anchor="end">配当(円)</text>`;
+    (r.dps || []).forEach((x) => {
+      if (t(x[0]) < X0) return;
+      const v = x[1] == null ? "—" : x[1].toLocaleString("ja-JP", { maximumFractionDigits: 2 });
+      g += `<text class="dps" x="${xs(x[0])}" y="${H - 8}" text-anchor="middle"><title>${x[0].slice(0, 7)}期 1株配当 ${v}円</title>${v}</text>`;
+    });
+    g += `<g clip-path="url(#${cid})">`;
+    if (r.target && r.target <= top) {
+      g += `<line class="tgt" x1="${L}" x2="${W - R}" y1="${ys(r.target)}" y2="${ys(r.target)}"><title>目標株価の目安 ${yen(r.target)}円</title></line>`;
+    }
+    g += `</g>`;
+    if (r.p.length > 1) g += `<path class="price" d="M${r.p.map((x) => `${xs(x[0]).toFixed(1)},${ys(x[1]).toFixed(1)}`).join("L")}"/>`;
+    r.p.forEach((x, i) => {
+      const last = i === r.p.length - 1;
+      g += `<circle class="${last ? "now" : "dot"}" cx="${xs(x[0])}" cy="${ys(x[1])}" r="${last ? 5 : 3.5}"><title>${last ? "現在" : x[0].slice(0, 4) + "年末"} ${yen(x[1])}円</title></circle>`;
+    });
+    const lx = xs(r.p[r.p.length - 1][0]) + 9;
+    g += `<text class="lbl" x="${lx}" y="${ys(r.cur) + 4}">現在 ${yen(r.cur)}円</text>`;
+    if (r.target && r.target <= top && Math.abs(ys(r.target) - ys(r.cur)) > 13) {
+      g += `<text x="${lx}" y="${ys(r.target) + 4}" style="fill:var(--tgt)">目標 ${yen(r.target)}円</text>`;
+    }
+    const clipped = r.target && r.target > top;
+    return { svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(r.n)}の年足チャート">${g}</svg>`, clipped };
+  }
+
+  const num = (v) => (v == null ? "—" : v.toLocaleString("ja-JP"));
+  const diff = (v) => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toLocaleString("ja-JP");
+  function marginRows(m) {
+    if (!m) return `<div class="mg"><span class="asof">信用残：データなし</span></div>`;
+    const row = (label, k, pk) => `<span class="h">${label}</span><span class="v">${num(m[k])}株</span>` +
+      `<span class="d">${m.prev_date && m[k] != null && m[pk] != null ? `${m.prev_date.slice(5).replace("-", "/")}から ${diff(m[k] - m[pk])}株` : ""}</span>`;
+    const ratio = m.sell > 0 && m.buy != null ? `信用倍率 ${(m.buy / m.sell).toFixed(2)}倍・` : "";
+    return `<div class="mg">${row("信用買い残", "buy", "prev_buy")}${row("信用売り残", "sell", "prev_sell")}<span class="asof">${ratio}${m.date.replace(/-/g, "/")}時点（SBIスクリーナー）</span></div>`;
+  }
+  const chg = (a, b) => { const v = b / a - 1; return `<span class="${v >= 0 ? "ok" : "ng"}">${v >= 0 ? "+" : ""}${(v * 100).toFixed(1)}%</span>`; };
+  const mk = (m) => `<td class="m ${m === "○" ? "m-o" : m === "×" ? "m-x" : "m-t"}">${esc(m)}</td>`;
+  const list = (a) => `<ul>${(a || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
+
+  // r = チャート用データ、x = picks.json の銘柄(選んだ日の数字と理由)、full = 理由やチェックリストも出すか
+  function card(r, x, label, pre, full) {
+    const c = chart(r, pre);
+    const up = r.target ? r.target / r.cur - 1 : null;
+    const dev = up == null ? "" : `<span class="dev ${up > 0 ? "above" : "below"}">目標まで ${up >= 0 ? "+" : ""}${(up * 100).toFixed(0)}%</span>`;
+    const warns = (r.note || []).slice();
+    if (c.clipped) warns.push("目標の線は枠外");
+    if (r.stale) warns.push("今のデータに無いため、前に作ったチャートのまま");
+    const pd = (r.pdate || (r.p.length ? r.p[r.p.length - 1][0] : "")).slice(5).replace("-", "/");
+    const meta = `株価 ${yen(r.cur)}円（${pd}）・時価総額 約${r.mc == null ? "—" : yen(r.mc)}億円` +
+      (r.psr != null ? `・PSR ${fx(r.psr)}倍（今期売上予想 ${yen(r.sales)}億円）` : "") +
+      `・10年の最高EPS ${r.eps_max == null ? "—" : r.eps_max}円` + (r.per_lo != null ? `・過去の黒字の年のPER ${r.per_lo}〜${r.per_hi}倍` : "");
+    const since = x ? `<p class="chk"><span>選んだ日の株価 ${yen(x.price)}円 → 今 ${yen(r.cur)}円（${chg(x.price, r.cur)}）</span>${x.sec ? `<span>${esc(x.sec)}</span>` : ""}</p>` : "";
+    let more = "";
+    if (x && full) {
+      more = `<p class="catch">${esc(x.catch)}</p><p class="story">${esc(x.story)}</p>
+        <div class="why"><h4>黒字に戻る根拠</h4>${list(x.reasons)}<h4>気をつけること</h4>${list(x.risks)}<h4>売る条件（買う前に決めておく）</h4>${list(x.sell)}</div>
+        <details class="more"><summary>本のチェックリストで確かめた結果</summary>
+          <div class="scroll cl"><table><thead><tr><th>項目</th><th>質問</th><th>結果</th><th>メモ</th></tr></thead><tbody>
+          ${(x.checks || []).map((k) => `<tr><td>${esc(k[0])}</td><td>${esc(k[1])}</td>${mk(k[2])}<td>${esc(k[3])}</td></tr>`).join("")}
+          </tbody></table></div></details>
+        <details class="more"><summary>調べた資料</summary><ul class="src">${(x.sources || []).map((s) => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ul></details>`;
+    }
+    return `<section class="card">
+        <h3><span class="rank">${label}</span><a href="${QUOTE(r.c)}" target="_blank" rel="noopener">${r.c} ${esc(r.n)}</a>${dev}</h3>
+        <p class="meta">${meta}</p>
+        ${since}${more}
+        ${warns.length ? `<p class="warn">※${warns.map(esc).join("／")}</p>` : ""}
+        ${c.svg}
+        ${marginRows(r.margin)}
+      </section>`;
+  }
+
+  // ---------------------------------------------------------------- 作成指示
+  // 「作成指示」: レポート作成依頼の Issue を作る画面を開く。所有者が作ると Actions がレポートを作る
+  // (.github/workflows/request-company-report.yml → update-company-report.yml)
+  const issueUrl = (codes) => REPO + new URLSearchParams({
+    title: "企業分析レポートを作成: " + codes.join(" "),
+    body: "企業分析レポートの「作成指示」から作成。\n\nこのまま「Create」(または「Submit new issue」)を押すと、Claude が上の銘柄の企業分析レポートを作ってページに足します(1社5〜10分)。反映後にページの「最新データを読み込む」を押してください。",
+  });
+  function resolve(text) {
+    const out = [], bad = [];
+    text.split(/[\s,、，]+/).filter(Boolean).forEach((w) => {
+      const z = w.normalize("NFKC").toUpperCase().replace(/\.T$/, "");
+      if (/^[0-9][0-9A-Z]{3}$/.test(z)) { out.push(z); return; }
+      const hit = SBI && SBI.find((r) => String(r[1]).normalize("NFKC").includes(w.normalize("NFKC")));
+      if (hit) out.push(String(hit[0])); else bad.push(w);
+    });
+    return { codes: [...new Set(out)], bad };
+  }
+  const nameOf = (c) => { const r = SBI && SBI.find((x) => String(x[0]) === c); return r ? r[1] : null; };
+  $("code").addEventListener("input", () => {
+    const { codes, bad } = resolve($("code").value);
+    $("hit").innerHTML = codes.map((c) => `${c} ${esc(nameOf(c) || "（名前不明）")}`).join("・") + (bad.length ? ` <span class="ng">見つからない: ${bad.map(esc).join("・")}</span>` : "");
+  });
+  $("ask").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const { codes, bad } = resolve($("code").value);
+    if (!codes.length || bad.length) { $("hit").innerHTML = '<span class="ng">証券コード（4けた）か、SBIスクリーナーにある会社名を入れてください。</span>'; return; }
+    window.open(issueUrl(codes), "_blank", "noopener");
+  });
+
+  // ---------------------------------------------------------------- 3銘柄
+  function renderTop() {
+    if (!PK || !PK.top || !PK.top.length) { $("top").innerHTML = '<p class="note">まだレポートがありません。上の「作成指示」でレポートを作ると、ここに3銘柄が出ます。</p>'; $("sum").innerHTML = ""; return; }
+    const CH = PK.chart_by_code || {};
+    const h = (PK.history || [])[0];
+    $("sum").innerHTML = `<p class="sum"><b>${PK.updated} に選び直しました。</b>レポートを書いた ${PK.rows.length}社 の中から、シクリカルバリュー株の考え方で上位3社です。${h ? `いまの3銘柄になったのは ${h.date.replace(/-/g, "/")}。` : ""}理由・気をつけること・売る条件は各社のレポートの「シクリカルバリューで見ると」から載せています。</p>`;
+    Promise.all(PK.top.map((c) => getRep(c))).then((reps) => {
+      $("top").innerHTML = PK.top.map((c, i) => {
+        const r = CH[c], rep = reps[i], row = PK.rows.find((x) => x.c === c) || {};
+        if (!r) return "";
+        const cy = (rep && rep.writeup && rep.writeup.cyclical) || {};
+        const x = { price: row.price, sec: row.sec, catch: row.catch, story: cy.why || "", reasons: cy.reasons, risks: cy.risks, sell: cy.sell, checks: cy.checks, sources: (rep && rep.writeup && rep.writeup.sources) || [] };
+        x.price = (h && h.codes.includes(c)) ? h.prices[h.codes.indexOf(c)] : row.price;
+        return card(r, x, `${i + 1}`, "t", true).replace("</h3>", `<a class="tag go" href="#${c}">レポートを読む</a></h3>`);
+      }).join("");
+    });
+  }
+  function renderCands() {
+    const rows = (PK && PK.rows) || [];
+    $("cands").innerHTML = rows.map((x) => `<tr class="${PK.top.includes(x.c) ? "top" : ""}">
+      <td>${x.rank}</td><td class="left"><a href="${QUOTE(x.c)}" target="_blank" rel="noopener">${x.c} ${esc(x.n)}</a></td>
+      <td class="left">${esc(x.sec || "—")}</td><td class="left">${esc(x.verdict)}</td><td>${mark(x.screen)}</td>
+      <td>${yen(x.price)}</td><td>${x.target ? yen(x.target) : "—"}</td><td>${fx(x.up)}倍</td>
+      <td>${mark(x.chk[0])}</td><td>${mark(x.chk[1])}</td><td>${mark(x.chk[2])}</td><td>${x.ok}/${x.n_checks}</td>
+      <td><a href="#${x.c}">読む</a></td></tr>`).join("") || '<tr><td colspan="13" class="left">まだありません（「対象外」の会社はここに出ません）</td></tr>';
+  }
+  function renderList() {
+    const rs = IDX.reports || [];
+    const cur = location.hash.slice(1);
+    $("rlist").innerHTML = rs.length ? rs.map((x) => `<a href="#${x.c}" class="${x.c === cur ? "cur" : ""}">
+      <b>${x.c} ${esc(x.n)}</b>${x.verdict && x.verdict.includes("候補") ? '<span class="tag go">シクリカル候補</span>' : ""}<br />
+      <span class="meta">${esc(x.sector || "")}・${x.date.replace(/-/g, "/")}</span><br />
+      <span class="grades">${(x.ratings || []).join("") || "—"}</span><br />${esc(x.catch || "")}</a>`).join("") : '<p class="note">まだレポートがありません。</p>';
+  }
+
+  // ---------------------------------------------------------------- 1社のレポート
+  const cache = {};
+  const getRep = (c) => cache[c] || (cache[c] = fetch(`data/reports/${c}.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  const ul = (a) => (a && a.length ? `<ul>${a.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : '<p class="note">—</p>');
+  const tbl = (head, rows, wrapCols = []) => `<div class="scroll"><table><thead><tr>${head.map((h, i) => `<th class="${wrapCols.includes(i) ? "wrap" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v, i) => `<td class="${wrapCols.includes(i) ? "wrap" : ""}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const sec = (no, title, body) => `<section class="card"><h3 class="r">${no}. ${esc(title)}</h3>${body}</section>`;
+
+  // 棒グラフ(売上高と利益は大きさがちがうので、本のとおり別々のグラフにする)
+  function bars(title, years, series) {
+    const Wb = 400, Hb = 200, Lb = 54, Tb = 26, Bb = 28;
+    const vals = series.flatMap((s) => s.v).filter((v) => v != null);
+    if (!vals.length) return "";
+    const max = Math.max(...vals, 0), min = Math.min(...vals, 0);
+    const span = (max - min) || 1, ys = (v) => Tb + (max - v) / span * (Hb - Tb - Bb);
+    const gw = (Wb - Lb - 8) / years.length, bw = gw * 0.7 / series.length;
+    let g = `<text x="${Lb}" y="14" style="fill:var(--text)">${esc(title)}（億円）</text>`;
+    [max, (max + min) / 2, min].forEach((v) => { g += `<line class="grid" x1="${Lb}" x2="${Wb - 8}" y1="${ys(v)}" y2="${ys(v)}"/><text x="${Lb - 4}" y="${ys(v) + 4}" text-anchor="end">${oku(Math.round(v))}</text>`; });
+    years.forEach((y, i) => {
+      g += `<text x="${Lb + gw * i + gw / 2}" y="${Hb - 8}" text-anchor="middle">${esc(y)}</text>`;
+      series.forEach((s, j) => {
+        const v = s.v[i]; if (v == null) return;
+        const x = Lb + gw * i + gw * 0.15 + bw * j, y0 = ys(0), y1 = ys(v);
+        g += `<rect class="${v < 0 ? "neg" : s.cls}" x="${x.toFixed(1)}" y="${Math.min(y0, y1).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(Math.abs(y1 - y0), 1).toFixed(1)}" rx="2"><title>${esc(y)} ${esc(s.name)} ${oku(v)}億円</title></rect>`;
+      });
+    });
+    const lg = series.map((s) => `<span style="margin-right:0.8rem"><span style="display:inline-block;width:0.7rem;height:0.7rem;border-radius:2px;background:var(--${s.cls === "b1" ? "price" : s.cls === "b2" ? "hi" : "lo"})"></span> ${esc(s.name)}</span>`).join("");
+    return `<div style="flex:1 1 20rem"><svg class="bars" viewBox="0 0 ${Wb} ${Hb}">${g}</svg><p class="meta">${lg}</p></div>`;
+  }
+
+  function renderReport(rep) {
+    if (!rep) { $("report").innerHTML = ""; return; }
+    const d = rep.data, w = rep.writeup || {}, st = d.statements || {}, ten = d.ten || {};
+    const pl = st.pl, bs = st.bs, cf = st.cf;
+    const yl = (o) => o.years.map((y) => y.slice(2, 4) + "/" + y.slice(5));
+    const row = (o, k) => (o && o.rows[k]) || [];
+    let h = `<h2 class="sec" id="rep-top">企業分析レポート：${esc(rep.c)} ${esc(rep.n)}</h2>
+      <p class="note">${rep.made} 作成${rep.model ? `（${esc(rep.model)}）` : ""}。数字の表は有価証券報告書（銘柄スクリーニングのデータ）・SBIスクリーナー（${esc(d.price_date || "")}）・Yahoo Finance から機械で集め、文章と評価は Claude が最新の資料を調べて書いています。勉強用の分析で、買うおすすめではありません。</p>`;
+    if (!rep.writeup) h += `<p class="sum">文章はまだありません（数字だけ集めた状態です）。</p>`;
+    // 1 会社名
+    h += sec(1, "会社名", `<p><b>${esc(w.name || rep.n)}</b>（証券コード ${esc(rep.c)}・${esc(d.market || "")}・${esc(d.sector || "")}）</p>${w.catch ? `<p class="catch">${esc(w.catch)}</p>` : ""}
+      <div class="vbox"><div><span>株価</span><b>${d.price ? yen(d.price) + "円" : "—"}</b></div><div><span>時価総額</span><b>${oku(d.mc)}億円</b></div><div><span>PBR</span><b>${fx(d.pbr)}倍</b></div><div><span>PER</span><b>${d.per ? fx(d.per, 1) + "倍" : "—"}</b></div><div><span>筆頭株主</span><b style="font-size:0.9rem">${esc(d.top_holder || "—")}</b></div></div>`);
+    // 2 沿革と事業内容
+    h += sec(2, "沿革と事業内容", `${(w.history || []).length ? tbl(["年", "できごと"], w.history.map((x) => [esc(x[0]), esc(x[1])]), [1]) : ""}<p>${esc(w.business || "")}</p>${(w.segments || []).length ? tbl(["事業", "規模", "中身"], w.segments.map((x) => x.map(esc)), [2]) : ""}`);
+    // 3 業績推移
+    let g3 = "";
+    if (pl) g3 += bars("売上高", yl(pl), [{ name: "売上高", cls: "b1", v: row(pl, "sales") }]) + bars("利益", yl(pl), [{ name: "営業利益", cls: "b2", v: row(pl, "op") }, { name: "純利益", cls: "b3", v: row(pl, "net") }]);
+    const ey = (ten.years || []).map((y) => y.slice(2, 4) + "/" + y.slice(5));
+    const epsChart = (ten.eps || []).length ? bars("（参考）1株利益 EPS・円", ey, [{ name: "EPS（円）", cls: "b1", v: ten.eps }]).replace("（億円）", "") : "";
+    h += sec(3, "業績推移", `<div class="vbox" style="background:none">${g3}${epsChart}</div><p>${esc(w.performance || "")}</p>`);
+    // 4 財務諸表の要約
+    const stTable = (o, title, labels) => !o ? "" : `<h4 style="margin-top:0.5rem;font-size:0.9rem">${title}（億円）</h4>` + tbl(["", ...o.years.map((y) => y.slice(0, 7))], Object.entries(labels).filter(([k]) => o.rows[k]).map(([k, lab]) => [esc(lab), ...o.rows[k].map(oku)]));
+    const st4 = stTable(pl, "損益計算書", { sales: "売上高", gross: "売上総利益", op: "営業利益", pretax: "税引前利益", net: "純利益" }) +
+      stTable(bs, "貸借対照表", { assets: "総資産", cur_assets: "流動資産", cur_liab: "流動負債", cash: "現金", inventory: "在庫", receivables: "売掛金", debt: "有利子負債", equity: "純資産（株主資本）" }) +
+      stTable(cf, "キャッシュフロー計算書", { ocf: "営業CF", icf: "投資CF", fcf: "フリーCF", capex: "設備投資", buyback: "自社株買い", dividend: "配当" });
+    const tenT = (ten.years || []).length ? `<h4 style="margin-top:0.5rem;font-size:0.9rem">10期の1株データ（有価証券報告書）</h4>` + tbl(["", ...ten.years], [["EPS（円）", ...ten.eps.map((v) => fx(v, 1))], ["配当（円）", ...ten.dps.map((v) => fx(v, 1))], ["BPS（円）", ...ten.bps.map((v) => fx(v, 0))]]) : "";
+    const lastCf = `<p class="meta">直近の有報：営業CF ${oku(d.ocf)}億円・投資CF ${oku(d.icf)}億円・フリーCF ${oku(d.fcf)}億円・現金 ${oku(d.cash)}億円</p>`;
+    h += sec(4, "財務諸表の要約", `${st4 || '<p class="note">Yahoo Finance の財務諸表を取れなかったため、有報の数字だけです。</p>'}${tenT}${lastCf}<p>${esc(w.statements || "")}</p>`);
+    // 5 財務指標
+    const ind = w.indicators || {};
+    const indRows = [["健全性", ind.health], ["収益性", ind.profit], ["成長性", ind.growth]].flatMap(([k, a]) => (a || []).map((x) => [esc(k), esc(x[0]), esc(x[1]), esc(x[2])]));
+    h += sec(5, "財務指標", indRows.length ? tbl(["角度", "指標", "値", "ひとこと"], indRows, [3]) : `<p class="meta">自己資本比率 ${pct(d.er, 1)}・ROE ${pct(d.roe, 1)}・営業利益率 ${pct(d.op_margin, 1)}・売上成長率 ${pct(d.sales_growth, 1)}</p>`);
+    // 6 企業価値
+    const v = w.valuation || {};
+    h += sec(6, "企業価値", `<div class="vbox"><div><span>厳しめに見た価値</span><b>${oku(v.low)}億円</b></div><div><span>強気に見た価値</span><b>${oku(v.high)}億円</b></div><div><span>時価総額（いまの値段）</span><b>${oku(d.mc)}億円</b></div></div><p>${esc(v.method || "")}</p><p>${esc(v.comment || "")}</p>`);
+    // 7 投資判断
+    h += sec(7, "投資判断（A〜Eの5段階）", (w.ratings || []).length ? tbl(["項目", "評価", "ひとこと"], w.ratings.map((x) => [esc(x[0]), `<span class="gr g${esc(x[1])}">${esc(x[1])}</span>`, esc(x[2])]), [2]) : "" ) +
+      `<section class="card"><h3 class="r">強みと弱み</h3><h4 style="font-size:0.9rem">強み</h4>${ul(w.strengths)}<h4 style="font-size:0.9rem">弱み・心配な点</h4>${ul(w.weaknesses)}
+      ${(w.danger || []).length ? `<h4 style="font-size:0.9rem">本が教える「危ない会社」のサイン</h4>` + tbl(["サイン", "結果", "メモ"], w.danger.map((x) => [esc(x[0]), `<span class="${x[1] === "○" ? "m-o" : x[1] === "×" ? "m-x" : "m-t"}" style="font-weight:700">${esc(x[1])}</span>`, esc(x[2])]), [0, 2]) : ""}
+      ${(w.rivals || []).length ? `<h4 style="font-size:0.9rem">ライバルとくらべる</h4>` + tbl(["会社", "くらべたこと"], w.rivals.map((x) => x.map(esc)), [1]) : ""}</section>`;
+    // 8 総括
+    h += sec(8, "総括", `<p>${esc(w.summary || "")}</p>`);
+    // シクリカル
+    const cy = w.cyclical, cc = (d.cyclical || {}).calc;
+    if (cy || cc) {
+      h += `<section class="card"><h3 class="r">シクリカルバリューで見ると：${esc((cy && cy.verdict) || "—")}</h3>
+        ${cc ? `<p class="chk"><span>機械のふるい ${mark(cc.screen)}</span><span>A いま赤字 ${mark(cc.A)}</span><span>B 戻れば2倍以上 ${mark(cc.B)}（目標の目安 ${cc.target ? yen(cc.target) + "円" : "—"}・${fx(cc.up)}倍）</span><span>C 自己資本比率40%以上 ${mark(cc.C)}</span><span>10期で赤字 ${cc.loss}回・黒字 ${cc.profit}回</span></p>` : ""}
+        ${cy ? `<p>${esc(cy.why || "")}</p><div class="why"><h4>黒字に戻る根拠</h4>${ul(cy.reasons)}<h4>気をつけること</h4>${ul(cy.risks)}<h4>売る条件</h4>${ul(cy.sell)}</div>
+        ${(cy.checks || []).length ? `<details class="more"><summary>本のチェックリストで確かめた結果</summary>` + tbl(["項目", "質問", "結果", "メモ"], cy.checks.map((k) => [esc(k[0]), esc(k[1]), `<span class="${k[2] === "○" ? "m-o" : k[2] === "×" ? "m-x" : "m-t"}" style="font-weight:700">${esc(k[2])}</span>`, esc(k[3])]), [1, 3]) + `</details>` : ""}` : ""}</section>`;
+    }
+    if ((w.sources || []).length) h += `<section class="card"><h3 class="r">調べた資料</h3><ul class="src">${w.sources.map((s) => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ul></section>`;
+    h += `<p class="refresh"><a class="refresh-btn" href="${issueUrl([rep.c])}" target="_blank" rel="noopener">このレポートを書き直す</a><a class="refresh-btn" href="#">↑ 上にもどる</a></p>`;
+    $("report").innerHTML = h;
+  }
+  function route() {
+    const c = location.hash.slice(1);
+    renderList();
+    if (!/^[0-9][0-9A-Z]{3}$/.test(c)) { $("report").innerHTML = ""; return; }
+    getRep(c).then((rep) => { renderReport(rep); if (rep) $("rep-top").scrollIntoView(); else $("report").innerHTML = `<p class="note">${esc(c)} のレポートはまだありません。</p>`; });
+  }
+
+  function load() {
+    const btn = $("reload");
+    btn.disabled = true;
+    $("status").textContent = "読み込み中...";
+    Object.keys(cache).forEach((k) => delete cache[k]);
+    const get = (f, def) => fetch(f + "?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : def)).catch(() => def);
+    return Promise.all([get("data/index.json", { reports: [] }), get("data/picks.json", null), get("../cyclical-value/data/picks.json", null)]).then(([idx, pk, cp]) => {
+      IDX = idx; PK = pk;
+      $("status").textContent = `レポート ${(idx.reports || []).length}社${pk ? `・3銘柄とチャートは ${pk.updated} に作り直し（株価は ${pk.price_date}）` : ""}`;
+      const e = cp && (cp.entries || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+      if (e) { $("ask-cyc").href = issueUrl(e.picks.map((x) => x.c)); $("ask-cyc").textContent = `シクリカルバリュー株選出の3銘柄（${e.picks.map((x) => x.n).join("・")}）のレポートを作る`; }
+      else $("ask-cyc").style.display = "none";
+      renderTop(); renderCands(); route();
+    }).catch(() => { $("status").textContent = "データを読み込めませんでした。"; })
+      .finally(() => { btn.disabled = false; });
+  }
+  // 会社名から証券コードを探すため、SBIスクリーナー共通データの銘柄一覧を読む
+  fetch("../sbi-screener/data/latest.json", { cache: "no-store" }).then((r) => r.json()).then((d) => {
+    SBI = d.rows.map((r) => [r[0], r[1]]);
+    $("names").innerHTML = SBI.slice(0, 5000).map((r) => `<option value="${r[0]}">${esc(r[1])}</option>`).join("");
+  }).catch(() => {});
+
+  $("reload").addEventListener("click", load);
+  window.addEventListener("hashchange", route);
+  load();
+})();
+</script>
+</body>
+</html>

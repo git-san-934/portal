@@ -1,0 +1,50 @@
+name: 企業分析レポート 作成指示
+
+# 企業分析レポートのページで銘柄を入れて「作成指示」を押すと、作成依頼の Issue を作る画面が開く。
+# リポジトリ所有者がその Issue を作ったときだけ、レポート作成(update-company-report.yml)を起動する。
+# Issue は作成が終わったら update-company-report.yml がコメントして閉じる。
+# (ページから直接 Actions を動かすにはトークンが要るため、ほかのアプリの「今すぐ更新」と同じ仕組みにしている)
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write # 結果をコメントして Issue を閉じる
+  actions: write # レポート作成を起動する
+
+jobs:
+  request:
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      startsWith(github.event.issue.title, '企業分析レポートを作成')
+    runs-on: ubuntu-latest
+    steps:
+      - name: 証券コードを取り出す
+        id: codes
+        env:
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          # タイトル「企業分析レポートを作成: 5949 3315」から4けたのコードだけを取り出す(最大5社)
+          codes=$(printf '%s' "$TITLE" | grep -oE '\b[0-9][0-9A-Z]{3}\b' | head -n 5 | tr '\n' ' ' | sed 's/ *$//')
+          echo "codes=$codes" >> "$GITHUB_OUTPUT"
+      - name: レポート作成を起動
+        if: steps.codes.outputs.codes != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODES: ${{ steps.codes.outputs.codes }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh workflow run update-company-report.yml --repo "$GITHUB_REPOSITORY" --ref main -f codes="$CODES" -f issue="$NUMBER"
+      - name: 受け付けたことをコメント
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          CODES: ${{ steps.codes.outputs.codes }}
+          OK: ${{ job.status == 'success' && steps.codes.outputs.codes != '' }}
+        run: |
+          if [ "$OK" = "true" ]; then
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "${CODES} の企業分析レポートを作り始めました。1社5〜10分ほどでページに出ます。終わったらここにお知らせして閉じます。"
+          else
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "レポート作成を始められませんでした(タイトルに4けたの証券コードがあるか、Actions のログを確認してください)。"
+            gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason "not planned"
+          fi
