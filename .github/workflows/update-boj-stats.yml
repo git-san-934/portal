@@ -80,15 +80,14 @@ jobs:
           else
             git commit -m "日銀統計の新着 データ更新 ($(date +%F))"
           fi
-          git pull --rebase origin "${{ github.ref_name }}"
-          git push origin HEAD:"${{ github.ref_name }}"
+          bash .github/scripts/push-with-retry.sh "${{ github.ref_name }}"
           echo "changed=true" >> "$GITHUB_OUTPUT"
       # GITHUB_TOKEN での push では deploy.yml が自動で動かないため、明示的に起動する
       - name: GitHub Pages を再デプロイ
         if: steps.commit.outputs.changed == 'true' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy.yml --ref main
+        run: bash .github/scripts/run-workflow-with-retry.sh deploy.yml main
       # 取得の失敗や長く更新の無い系列は、ジョブを失敗にせず(メールは送らない)注釈と実行の要約に残す。
       # ページの「前回の取得」と、共有フォルダの日次ルーチンの報告でも分かる
       - name: 取得の失敗を記録する

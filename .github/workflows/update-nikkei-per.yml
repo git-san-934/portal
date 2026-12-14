@@ -40,7 +40,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      # 自動再実行(Re-run)のときも最初の実行時点の古いコミットではなく、ブランチの最新から始める
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name != 'pull_request' && github.ref || '' }}
       # 順番待ちしていた実行は、起動した時点の古い main を取り出す。前の実行がコミットしたデータと
       # ぶつからないように、最新の main から始める(PR では行わない)
       - name: 最新の main に合わせる
@@ -98,12 +101,11 @@ jobs:
             exit 0
           fi
           git commit -m "日経平均PER更新 ($(TZ=Asia/Tokyo date +%F))"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          bash .github/scripts/push-with-retry.sh main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       # GITHUB_TOKEN での push では deploy.yml が自動で動かないため、明示的に起動する
       - name: GitHub Pages を再デプロイ
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy.yml --ref main
+        run: bash .github/scripts/run-workflow-with-retry.sh deploy.yml main
