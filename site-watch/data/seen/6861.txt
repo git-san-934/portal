@@ -30016,6 +30016,7 @@ https://www.keyence.co.jp/support/parameter-sheet/login.jsp
 https://www.keyence.co.jp/support/privacy/
 https://www.keyence.co.jp/support/privacy/form/
 https://www.keyence.co.jp/support/product-security/
+https://www.keyence.co.jp/support/product-security/security-advisories.jsp
 https://www.keyence.co.jp/support/recoder/trus/
 https://www.keyence.co.jp/support/recoder/trus/doc/tr-h_w_203.jsp
 https://www.keyence.co.jp/support/recoder/trus/doc/tr-h_w_204.jsp
