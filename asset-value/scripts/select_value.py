@@ -10,6 +10,7 @@ SBIスクリーナーの CSV を取り込んだ直後と、ページの「今す
 - 自己資本比率・ネットキャッシュ・政策保有株・営業利益率・減配回数・純資産の連続増加・10期の推移:
   float-screen/data/screen.json(有価証券報告書)
 - チャートの年末株価: yfinance(Yahoo Finance)。取れなかったときは前回のチャートを残す
+  チャートは今回の3銘柄に加えて、履歴に残っている過去の3銘柄の分も毎回最新のデータで作り直す
 
 選び方(本「資産バリュー」のステップ1 + 優先順位):
 1. PBR 0.5倍以下・自己資本比率60%以上・PER 0〜12倍 で絞る
@@ -241,6 +242,20 @@ def margin_of(c, sbi, sbi_date):
     return m
 
 
+def quote(c, sbi, tse, sbi_date):
+    """ふるいに残らなかった銘柄(過去に選ばれた銘柄)の今の株価。"""
+    b = sbi.get(c)
+    if not b or not b.get("price") or not b.get("bps"):
+        return None
+    price, pdate = float(b["price"]), sbi_date
+    t = tse.get(c)
+    if t and t[0] >= sbi_date:
+        pdate, price = t[0], t[1]
+    k = price / float(b["price"])
+    return {"c": c, "n": b.get("name") or c, "price": round(price, 1), "pdate": pdate,
+            "mc": round(b["mcap"] * k / 100, 1) if b.get("mcap") else None}
+
+
 def pick(x):
     keys = ("c", "n", "price", "pbr", "per", "er", "cov", "dy", "score", "chk")
     return {k: x[k] for k in keys}
@@ -261,43 +276,59 @@ def main():
     dates = sorted({x["pdate"] for x in cands})
     price_date = dates[-1] if dates else sbi_date
 
-    monthly = fetch_year_prices([x["c"] for x in top])
-    prev_charts = {ch["c"]: ch for ch in prev.get("charts", [])}
-    charts = []
-    for x in top:
-        if x["c"] not in monthly and x["c"] in prev_charts and len(prev_charts[x["c"]]["p"]) > 1:
-            # 年末株価を取れなかったら前回のチャートに現在値だけ差し替える
-            ch = dict(prev_charts[x["c"]])
-            ch["p"] = [q for q in ch["p"][:-1]] + [[x["pdate"], x["price"]]]
-            ch["cur"] = x["price"]
-            ch["dev"] = round(x["price"] / ch["line"] - 1, 4) if ch.get("line") else None
-            ch["margin"] = margin_of(x["c"], sbi, sbi_date)
-            charts.append(ch)
-            continue
-        charts.append(build_chart(x, scr[x["c"]], monthly.get(x["c"], []), sbi[x["c"]]["bps"],
-                                  margin_of(x["c"], sbi, sbi_date)))
-
-    doc = {
-        "updated": NOW.strftime("%Y-%m-%d %H:%M"),
-        "price_date": price_date,
-        "price_src": "終値(東証株価データベース)" if any(x["psrc"] == "終値" for x in cands) else "SBI現在値",
-        "sbi_as_of": sbi_date, "sbi_uploaded": sbi_doc.get("uploaded_at"),
-        "screen_updated": screen.get("updated"), "fy_range": screen.get("fy_range"),
-        "cond": COND, "n_pass": len(cands), "n_ok": len(ok),
-        "top": [x["c"] for x in top], "next": [x["c"] for x in nxt],
-        "rows": cands, "charts": charts,
-    }
-    DATA.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
-    # 履歴: 株価の日付ごとに1件。同じ日にやり直したら上書きする
+    # 履歴: 株価の日付ごとに1件。同じ日にやり直したら上書きする(その日の数字は選んだときのまま残す)
     hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {"entries": []}
+    price_src = "終値(東証株価データベース)" if any(x["psrc"] == "終値" for x in cands) else "SBI現在値"
     entry = {
-        "date": price_date, "run_at": doc["updated"], "price_src": doc["price_src"],
+        "date": price_date, "run_at": NOW.strftime("%Y-%m-%d %H:%M"), "price_src": price_src,
         "n_pass": len(cands), "top": [pick(x) for x in top], "next": [pick(x) for x in nxt],
     }
     hist["entries"] = [e for e in hist["entries"] if e["date"] != price_date] + [entry]
     hist["entries"].sort(key=lambda e: e["date"], reverse=True)
+
+    # チャートは、今回の3銘柄と、これまでに選ばれた全銘柄の分を、毎回最新のデータで作り直す
+    by_c = {x["c"]: x for x in cands}
+    codes = [x["c"] for x in top]
+    for e in hist["entries"]:
+        for y in e["top"]:
+            if y["c"] not in codes:
+                codes.append(y["c"])
+    monthly = fetch_year_prices(codes)
+    prev_charts = {ch["c"]: ch for ch in prev.get("charts", [])}
+    prev_charts.update(prev.get("chart_by_code", {}))
+    charts = {}
+    for c in codes:
+        x = by_c.get(c) or quote(c, sbi, tse, sbi_date)
+        pc = prev_charts.get(c)
+        if x is None or c not in scr:
+            if pc:  # 今のデータに無い(上場廃止など)ときは前回のチャートを残す
+                charts[c] = dict(pc, stale=True)
+            continue
+        if c not in monthly and pc and len(pc["p"]) > 1:
+            # 年末株価を取れなかったら前回のチャートに現在値だけ差し替える
+            ch = dict(pc)
+            ch["p"] = [q for q in ch["p"][:-1]] + [[x["pdate"], x["price"]]]
+            ch["cur"] = x["price"]
+            ch["dev"] = round(x["price"] / ch["line"] - 1, 4) if ch.get("line") else None
+            ch["margin"] = margin_of(c, sbi, sbi_date)
+            ch.pop("stale", None)
+            charts[c] = ch
+            continue
+        charts[c] = build_chart(x, scr[c], monthly.get(c, []), sbi[c]["bps"], margin_of(c, sbi, sbi_date))
+        charts[c]["pdate"] = x["pdate"]
+
+    doc = {
+        "updated": entry["run_at"],
+        "price_date": price_date,
+        "price_src": price_src,
+        "sbi_as_of": sbi_date, "sbi_uploaded": sbi_doc.get("uploaded_at"),
+        "screen_updated": screen.get("updated"), "fy_range": screen.get("fy_range"),
+        "cond": COND, "n_pass": len(cands), "n_ok": len(ok),
+        "top": [x["c"] for x in top], "next": [x["c"] for x in nxt],
+        "rows": cands, "chart_by_code": charts,
+    }
+    DATA.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"株価 {price_date}: 条件に合う {len(cands)}銘柄(除外 {len(cands) - len(ok)})")

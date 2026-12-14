@@ -18,8 +18,8 @@
 
 | ファイル | 中身 |
 |---|---|
-| `data/latest.json` | 最新の結果。`rows` がふるいに残った全銘柄(チェック結果・除外理由つき)、`charts` が上位3銘柄のチャート |
-| `data/history.json` | 選ばれた3銘柄と次点3銘柄の履歴。株価の日付ごとに1件(同じ日に選び直したら上書き) |
+| `data/latest.json` | 最新の結果。`rows` がふるいに残った全銘柄(チェック結果・除外理由つき)、`chart_by_code` が今回の3銘柄と、履歴に残る過去の3銘柄すべてのチャート(毎回最新のデータで作り直す) |
+| `data/history.json` | 選ばれた3銘柄と次点3銘柄の履歴。株価の日付ごとに1件(同じ日に選び直したら上書き)。数字は選んだ日の値のまま残す |
 
 材料は `sbi-screener/data/latest.json`(株価・PBR・PER・BPS・時価総額・信用残)、tse-price-db の `data/latest.json`
 (SBI と同じ日以降の終値があれば差し替え)、`float-screen/data/screen.json`(有報の財務と10期の推移)、
