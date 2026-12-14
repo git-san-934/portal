@@ -34,7 +34,10 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      # 自動再実行(Re-run)のときも最初の実行時点の古いコミットではなく、ブランチの最新から始める
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name != 'pull_request' && github.ref || '' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -55,12 +58,11 @@ jobs:
           fi
           git commit -m "持ち株データ更新 ($(TZ=Asia/Tokyo date +%F))"
           # 他のデータ更新のコミットが先に入っていても push できるようにする
-          git pull --rebase origin main
-          git push origin HEAD:main
+          bash .github/scripts/push-with-retry.sh main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       # GITHUB_TOKEN での push では deploy.yml が自動で動かないため、明示的に起動する
       - name: GitHub Pages を再デプロイ
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy.yml --ref main
+        run: bash .github/scripts/run-workflow-with-retry.sh deploy.yml main

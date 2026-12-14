@@ -48,5 +48,4 @@ jobs:
           fi
           git commit -m "投資分析 新しい銘柄の有報データ ($(TZ=Asia/Tokyo date +%F))"
           BRANCH="${{ github.head_ref || github.ref_name }}"
-          git pull --rebase origin "$BRANCH"
-          git push origin HEAD:"$BRANCH"
+          bash .github/scripts/push-with-retry.sh "$BRANCH"
