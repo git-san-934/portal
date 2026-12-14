@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-14T19:49+09:00",
+ "updated_at": "2026-12-15T05:02+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -740,13 +740,6 @@
      "url": "https://www.fuji.co.jp/news/assets/pdf/20260717_nhk_marutto_notice.pdf",
      "source": "official",
      "first_seen": "2026-07-17T00:00+09:00"
-    },
-    {
-     "date": "2026-06-17",
-     "title": "お知らせ サステナビリティ IR 「SOMPOサステナビリティ・インデックス」 構成銘柄に初選定 [PDF:533.5KB] PDFファイルが新規ウィンドウで開きます",
-     "url": "https://www.fuji.co.jp/news/assets/pdf/2026_SOMPO_Sustainability_Index_J.pdf",
-     "source": "official",
-     "first_seen": "2026-06-17T00:00+09:00"
     }
    ]
   },
