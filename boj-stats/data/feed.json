@@ -1,16 +1,435 @@
 {
- "generated_at": "2026-12-14T09:09+09:00",
+ "generated_at": "2026-12-14T17:46+09:00",
  "report_date": "2026-12-14",
  "days": [
   {
    "date": "2026-12-14",
    "items": [
     {
+     "kind": "release",
+     "id": "ACM_TOTAL",
+     "name": "日銀 総資産（営業毎旬報告）",
+     "obs": "2026-12-10",
+     "value": "6,276,475",
+     "unit": "億円",
+     "change": "+0.03%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_JGB",
+     "name": "日銀保有 国債",
+     "obs": "2026-12-10",
+     "value": "5,068,198",
+     "unit": "億円",
+     "change": "+0.04%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_TBILL",
+     "name": "日銀保有 国庫短期証券",
+     "obs": "2026-12-10",
+     "value": "0",
+     "unit": "億円",
+     "change": null
+    },
+    {
+     "kind": "release",
+     "id": "ACM_ETF",
+     "name": "日銀保有 ETF（金銭の信託）",
+     "obs": "2026-12-10",
+     "value": "368,930",
+     "unit": "億円",
+     "change": "-0.03%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_REIT",
+     "name": "日銀保有 J-REIT（金銭の信託）",
+     "obs": "2026-12-10",
+     "value": "6,490",
+     "unit": "億円",
+     "change": "-0.03%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_CORP_BOND",
+     "name": "日銀保有 社債",
+     "obs": "2026-12-10",
+     "value": "7,628",
+     "unit": "億円",
+     "change": "-6.39%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_LOANS",
+     "name": "日銀 貸付金",
+     "obs": "2026-12-10",
+     "value": "684,162",
+     "unit": "億円",
+     "change": "-0.00%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_LSF",
+     "name": "日銀 貸出支援基金",
+     "obs": "2026-12-10",
+     "value": "356,645",
+     "unit": "億円",
+     "change": "+0.00%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_FX",
+     "name": "日銀 外国為替（資産）",
+     "obs": "2026-12-10",
+     "value": "121,835",
+     "unit": "億円",
+     "change": "+0.29%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_BANKNOTES",
+     "name": "発行銀行券",
+     "obs": "2026-12-10",
+     "value": "1,150,306",
+     "unit": "億円",
+     "change": "+0.56%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_CURRENT_DEP",
+     "name": "日銀当座預金（営業毎旬報告）",
+     "obs": "2026-12-10",
+     "value": "3,899,508",
+     "unit": "億円",
+     "change": "-4.46%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_OTHER_DEP",
+     "name": "日銀 その他預金（海外中銀等）",
+     "obs": "2026-12-10",
+     "value": "491,502",
+     "unit": "億円",
+     "change": "+5.02%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_GOV_DEP",
+     "name": "政府預金",
+     "obs": "2026-12-10",
+     "value": "147,044",
+     "unit": "億円",
+     "change": "+446.12%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_REPO",
+     "name": "日銀 売現先勘定",
+     "obs": "2026-12-10",
+     "value": "430,144",
+     "unit": "億円",
+     "change": "+8.41%"
+    },
+    {
+     "kind": "release",
+     "id": "ACM_PROVISIONS",
+     "name": "日銀 引当金勘定",
+     "obs": "2026-12-10",
+     "value": "109,566",
+     "unit": "億円",
+     "change": "+0.00%"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_CI_LEADING",
+     "name": "景気動向指数 CI 先行指数",
+     "obs": "2026-10",
+     "value": "117.3",
+     "unit": "（2020年=100）",
+     "change": "+0.34%"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_CI_COINCIDENT",
+     "name": "景気動向指数 CI 一致指数",
+     "obs": "2026-10",
+     "value": "119.2",
+     "unit": "（2020年=100）",
+     "change": "+0.34%"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_CI_LAGGING",
+     "name": "景気動向指数 CI 遅行指数",
+     "obs": "2026-10",
+     "value": "112",
+     "unit": "（2020年=100）",
+     "change": "-1.67%"
+    },
+    {
+     "kind": "signal",
+     "id": "ACM_ETF",
+     "name": "日銀保有 ETF（金銭の信託）",
+     "obs": "2026-12-10",
+     "type": "1年安値更新",
+     "dir": "低下",
+     "detail": "368,930億円"
+    },
+    {
+     "kind": "signal",
+     "id": "ACM_REIT",
+     "name": "日銀保有 J-REIT（金銭の信託）",
+     "obs": "2026-12-10",
+     "type": "1年安値更新",
+     "dir": "低下",
+     "detail": "6,490億円"
+    },
+    {
+     "kind": "signal",
+     "id": "ACM_CORP_BOND",
+     "name": "日銀保有 社債",
+     "obs": "2026-12-10",
+     "type": "1年安値更新",
+     "dir": "低下",
+     "detail": "7,628億円"
+    },
+    {
+     "kind": "signal",
+     "id": "ACM_FX",
+     "name": "日銀 外国為替（資産）",
+     "obs": "2026-12-10",
+     "type": "1年高値更新",
+     "dir": "上昇",
+     "detail": "121,835億円"
+    },
+    {
+     "kind": "signal",
+     "id": "ACM_CURRENT_DEP",
+     "name": "日銀当座預金（営業毎旬報告）",
+     "obs": "2026-12-10",
+     "type": "1年安値更新",
+     "dir": "低下",
+     "detail": "3,899,508億円"
+    },
+    {
+     "kind": "signal",
+     "id": "ACM_OTHER_DEP",
+     "name": "日銀 その他預金（海外中銀等）",
+     "obs": "2026-12-10",
+     "type": "トレンド転換",
+     "dir": "上昇",
+     "detail": "6期移動平均が18期移動平均を上抜け"
+    },
+    {
+     "kind": "signal",
+     "id": "ESTAT_CI_LAGGING",
+     "name": "景気動向指数 CI 遅行指数",
+     "obs": "2026-10",
+     "type": "急変",
+     "dir": "低下",
+     "detail": "-1.68%（z=-2.7）"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261210.xlsx",
+     "name": "日本銀行が保有する国債の銘柄別残高",
+     "url": "https://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261210.xlsx",
+     "time": "17:00"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/statistics/boj/other/acmai/release/2026/ac261210.htm",
+     "name": "営業毎旬報告（12月10日現在）",
+     "url": "https://www.boj.or.jp/statistics/boj/other/acmai/release/2026/ac261210.htm",
+     "time": "10:00"
+    },
+    {
      "kind": "news",
      "id": "https://www.boj.or.jp/statistics/tk/tankan12a.htm",
      "name": "短観（12月）＜概要、要旨＞",
      "url": "https://www.boj.or.jp/statistics/tk/tankan12a.htm",
      "time": "08:50"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00550320",
+     "name": "製造工業生産能力・稼働率指数",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00550320",
+     "org": "経済産業省",
+     "status": "更新",
+     "info": "",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-14",
+      "toukei": "00550320",
+      "name": "製造工業生産能力・稼働率指数",
+      "org": "経済産業省",
+      "period": "2026年10月",
+      "headline": "10月の製造工業の稼働率指数（季節調整済、2020年=100）は 104.6 で、9月の 104.8 からほぼ横ばいでした。",
+      "points": [
+       "稼働率指数は 6月 107.2、7月 107.7、8月 103.2、9月 104.8、10月 104.6 と推移しています。",
+       "10月の業種別では、生産用機械工業 121.5、汎用・業務用機械工業 119.7、輸送機械工業 109.7 が高い一方、化学工業 88.8、電子部品・デバイス工業 86.9、金属製品工業 87.1 は100を下回っています。",
+       "電子部品・デバイス工業は 6月 104.1 から 10月 86.9 まで下がっています。"
+      ],
+      "tables": [
+       {
+        "title": "業種別／月次／季節調整済指数（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040067191&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-14",
+      "about": "製造業の設備がどれだけ使われているか（稼働率）と、生産能力の大きさを業種別に指数にした統計です。",
+      "charts": [
+       {
+        "title": "製造工業の稼働率指数（季節調整済）",
+        "type": "line",
+        "unit": "2020年=100",
+        "labels": [
+         "2026-06",
+         "2026-07",
+         "2026-08",
+         "2026-09",
+         "2026-10"
+        ],
+        "series": [
+         {
+          "name": "製造工業",
+          "values": [
+           107.2,
+           107.7,
+           103.2,
+           104.8,
+           104.6
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00550300",
+     "name": "鉱工業生産・出荷・在庫指数",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00550300",
+     "org": "経済産業省",
+     "status": "新着",
+     "info": "https://www.meti.go.jp/statistics/tyo/iip/index.html",
+     "stats": [
+      {
+       "id": "ESTAT_IIP_PROD",
+       "name": "鉱工業指数 生産（季節調整済）",
+       "obs": "2026-10",
+       "value": "102.4",
+       "unit": "（2020年=100）",
+       "change": "-1.44%",
+       "fresh": false,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_IIP_SHIP",
+       "name": "鉱工業指数 出荷（季節調整済）",
+       "obs": "2026-10",
+       "value": "101.4",
+       "unit": "（2020年=100）",
+       "change": "+0.50%",
+       "fresh": false,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_IIP_INV",
+       "name": "鉱工業指数 在庫（季節調整済）",
+       "obs": "2026-10",
+       "value": "98.6",
+       "unit": "（2020年=100）",
+       "change": "-1.60%",
+       "fresh": false,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_IIP_INV_RATIO",
+       "name": "鉱工業指数 在庫率（季節調整済）",
+       "obs": "2026-10",
+       "value": "105.2",
+       "unit": "（2020年=100）",
+       "change": "-3.40%",
+       "fresh": false,
+       "signals": []
+      }
+     ],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00450151",
+     "name": "薬事工業生産動態統計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450151",
+     "org": "厚生労働省",
+     "status": "新着",
+     "info": "https://www.mhlw.go.jp/toukei/list/105-1.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-14",
+      "toukei": "00450151",
+      "name": "薬事工業生産動態統計調査",
+      "org": "厚生労働省",
+      "period": "2026年9月",
+      "headline": "9月の医薬品の生産・輸入金額は 1兆2,895億円でした。生産は 8,014億円（前年同月比 84.4%）、輸入は 4,881億円（同 104.4%）です。",
+      "points": [
+       "医薬品の合計 1,289,510,393千円のうち、腫瘍用薬が 202,800,114千円（構成比 15.7%）、生物学的製剤が 196,822,105千円（15.3%）、その他の代謝性医薬品が 179,603,381千円（13.9%）で…",
+       "医薬品の生産金額は前月比 106.3%、輸入金額は前月比 113.7% でした。生物学的製剤の輸入は前月比 408.0% と大きく増えています。",
+       "医療機器の生産・輸入金額は 514,513,900千円で、生産 202,489,742千円（前年同月比 85.4%）、輸入 312,024,158千円（同 102.0%）です。輸入が 60.6% を占めます。"
+      ],
+      "tables": [
+       {
+        "title": "第１表 医薬品薬効分類別生産・輸入金額（CSV）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545404&fileKind=1"
+       },
+       {
+        "title": "第２表 医療機器 生産・輸入金額（CSV）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545405&fileKind=1"
+       }
+      ],
+      "analyzed_on": "2026-12-14",
+      "about": "医薬品・医療機器・医薬部外品・再生医療等製品について、毎月の生産・輸入・出荷の金額を薬効分類や品目別に集計する統計です。",
+      "charts": [
+       {
+        "title": "医薬品の生産・輸入金額（2026年9月、上位の薬効分類）",
+        "type": "bar",
+        "unit": "千円",
+        "labels": [
+         "腫瘍用薬",
+         "生物学的製剤",
+         "その他の代謝性医薬品",
+         "中枢神経系用薬",
+         "循環器官用薬"
+        ],
+        "series": [
+         {
+          "name": "生産",
+          "values": [
+           99588240,
+           77314738,
+           127211479,
+           83096352,
+           54747558
+          ]
+         },
+         {
+          "name": "輸入",
+          "values": [
+           103211874,
+           119507367,
+           52391902,
+           19445964,
+           24175406
+          ]
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   },
@@ -1518,6 +1937,17 @@
     },
     {
      "kind": "estat",
+     "id": "estat:00100409",
+     "name": "国民経済計算",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00100409",
+     "org": "内閣府",
+     "status": "新着",
+     "info": "https://www.esri.cao.go.jp/jp/sna/menu.html",
+     "stats": [],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
      "id": "estat:00100001",
      "name": "景気ウォッチャー調査",
      "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00100001",
@@ -1858,32 +2288,38 @@
       {
        "id": "ESTAT_CI_LEADING",
        "name": "景気動向指数 CI 先行指数",
-       "obs": "2026-09",
-       "value": "116.5",
+       "obs": "2026-10",
+       "value": "117.3",
        "unit": "（2020年=100）",
-       "change": "-1.27%",
-       "fresh": false,
+       "change": "+0.34%",
+       "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_CI_COINCIDENT",
        "name": "景気動向指数 CI 一致指数",
-       "obs": "2026-09",
-       "value": "119.5",
+       "obs": "2026-10",
+       "value": "119.2",
        "unit": "（2020年=100）",
-       "change": "+0.59%",
-       "fresh": false,
+       "change": "+0.34%",
+       "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_CI_LAGGING",
        "name": "景気動向指数 CI 遅行指数",
-       "obs": "2026-09",
-       "value": "113.9",
+       "obs": "2026-10",
+       "value": "112",
        "unit": "（2020年=100）",
-       "change": "+1.52%",
-       "fresh": false,
-       "signals": []
+       "change": "-1.67%",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "急変",
+         "dir": "低下",
+         "detail": "-1.68%（z=-2.7）"
+        }
+       ]
       }
      ],
      "analysis": null
@@ -3532,36 +3968,36 @@
      "id": "ESTAT_IIP_PROD",
      "name": "鉱工業指数 生産（季節調整済）",
      "obs": "2026-10",
-     "value": "102.2",
+     "value": "102.4",
      "unit": "（2020年=100）",
-     "change": "-1.64%"
+     "change": "-1.44%"
     },
     {
      "kind": "release",
      "id": "ESTAT_IIP_SHIP",
      "name": "鉱工業指数 出荷（季節調整済）",
      "obs": "2026-10",
-     "value": "101.2",
+     "value": "101.4",
      "unit": "（2020年=100）",
-     "change": "+0.30%"
+     "change": "+0.50%"
     },
     {
      "kind": "release",
      "id": "ESTAT_IIP_INV",
      "name": "鉱工業指数 在庫（季節調整済）",
      "obs": "2026-10",
-     "value": "98.8",
+     "value": "98.6",
      "unit": "（2020年=100）",
-     "change": "-1.40%"
+     "change": "-1.60%"
     },
     {
      "kind": "release",
      "id": "ESTAT_IIP_INV_RATIO",
      "name": "鉱工業指数 在庫率（季節調整済）",
      "obs": "2026-10",
-     "value": "105.5",
+     "value": "105.2",
      "unit": "（2020年=100）",
-     "change": "-3.12%"
+     "change": "-3.40%"
     },
     {
      "kind": "news",
@@ -4080,9 +4516,9 @@
        "id": "ESTAT_IIP_PROD",
        "name": "鉱工業指数 生産（季節調整済）",
        "obs": "2026-10",
-       "value": "102.2",
+       "value": "102.4",
        "unit": "（2020年=100）",
-       "change": "-1.64%",
+       "change": "-1.44%",
        "fresh": true,
        "signals": []
       },
@@ -4090,9 +4526,9 @@
        "id": "ESTAT_IIP_SHIP",
        "name": "鉱工業指数 出荷（季節調整済）",
        "obs": "2026-10",
-       "value": "101.2",
+       "value": "101.4",
        "unit": "（2020年=100）",
-       "change": "+0.30%",
+       "change": "+0.50%",
        "fresh": true,
        "signals": []
       },
@@ -4100,9 +4536,9 @@
        "id": "ESTAT_IIP_INV",
        "name": "鉱工業指数 在庫（季節調整済）",
        "obs": "2026-10",
-       "value": "98.8",
+       "value": "98.6",
        "unit": "（2020年=100）",
-       "change": "-1.40%",
+       "change": "-1.60%",
        "fresh": true,
        "signals": []
       },
@@ -4110,9 +4546,9 @@
        "id": "ESTAT_IIP_INV_RATIO",
        "name": "鉱工業指数 在庫率（季節調整済）",
        "obs": "2026-10",
-       "value": "105.5",
+       "value": "105.2",
        "unit": "（2020年=100）",
-       "change": "-3.12%",
+       "change": "-3.40%",
        "fresh": true,
        "signals": []
       }
@@ -6427,32 +6863,38 @@
       {
        "id": "ESTAT_CI_LEADING",
        "name": "景気動向指数 CI 先行指数",
-       "obs": "2026-09",
-       "value": "116.5",
+       "obs": "2026-10",
+       "value": "117.3",
        "unit": "（2020年=100）",
-       "change": "-1.27%",
+       "change": "+0.34%",
        "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_CI_COINCIDENT",
        "name": "景気動向指数 CI 一致指数",
-       "obs": "2026-09",
-       "value": "119.5",
+       "obs": "2026-10",
+       "value": "119.2",
        "unit": "（2020年=100）",
-       "change": "+0.59%",
+       "change": "+0.34%",
        "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_CI_LAGGING",
        "name": "景気動向指数 CI 遅行指数",
-       "obs": "2026-09",
-       "value": "113.9",
+       "obs": "2026-10",
+       "value": "112",
        "unit": "（2020年=100）",
-       "change": "+1.52%",
+       "change": "-1.67%",
        "fresh": true,
-       "signals": []
+       "signals": [
+        {
+         "type": "急変",
+         "dir": "低下",
+         "detail": "-1.68%（z=-2.7）"
+        }
+       ]
       }
      ],
      "analysis": null
@@ -10441,9 +10883,9 @@
        "id": "ESTAT_IIP_PROD",
        "name": "鉱工業指数 生産（季節調整済）",
        "obs": "2026-10",
-       "value": "102.2",
+       "value": "102.4",
        "unit": "（2020年=100）",
-       "change": "-1.64%",
+       "change": "-1.44%",
        "fresh": true,
        "signals": []
       },
@@ -10451,9 +10893,9 @@
        "id": "ESTAT_IIP_SHIP",
        "name": "鉱工業指数 出荷（季節調整済）",
        "obs": "2026-10",
-       "value": "101.2",
+       "value": "101.4",
        "unit": "（2020年=100）",
-       "change": "+0.30%",
+       "change": "+0.50%",
        "fresh": true,
        "signals": []
       },
@@ -10461,9 +10903,9 @@
        "id": "ESTAT_IIP_INV",
        "name": "鉱工業指数 在庫（季節調整済）",
        "obs": "2026-10",
-       "value": "98.8",
+       "value": "98.6",
        "unit": "（2020年=100）",
-       "change": "-1.40%",
+       "change": "-1.60%",
        "fresh": true,
        "signals": []
       },
@@ -10471,9 +10913,9 @@
        "id": "ESTAT_IIP_INV_RATIO",
        "name": "鉱工業指数 在庫率（季節調整済）",
        "obs": "2026-10",
-       "value": "105.5",
+       "value": "105.2",
        "unit": "（2020年=100）",
-       "change": "-3.12%",
+       "change": "-3.40%",
        "fresh": true,
        "signals": []
       }
@@ -11566,32 +12008,38 @@
       {
        "id": "ESTAT_CI_LEADING",
        "name": "景気動向指数 CI 先行指数",
-       "obs": "2026-09",
-       "value": "116.5",
+       "obs": "2026-10",
+       "value": "117.3",
        "unit": "（2020年=100）",
-       "change": "-1.27%",
+       "change": "+0.34%",
        "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_CI_COINCIDENT",
        "name": "景気動向指数 CI 一致指数",
-       "obs": "2026-09",
-       "value": "119.5",
+       "obs": "2026-10",
+       "value": "119.2",
        "unit": "（2020年=100）",
-       "change": "+0.59%",
+       "change": "+0.34%",
        "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_CI_LAGGING",
        "name": "景気動向指数 CI 遅行指数",
-       "obs": "2026-09",
-       "value": "113.9",
+       "obs": "2026-10",
+       "value": "112",
        "unit": "（2020年=100）",
-       "change": "+1.52%",
+       "change": "-1.67%",
        "fresh": true,
-       "signals": []
+       "signals": [
+        {
+         "type": "急変",
+         "dir": "低下",
+         "detail": "-1.68%（z=-2.7）"
+        }
+       ]
       }
      ],
      "analysis": null
@@ -15786,10 +16234,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-11",
-   "date": "2026-12-10",
-   "value": "1.823",
-   "change": "+0.001%pt",
+   "updated": "2026-12-14",
+   "date": "2026-12-11",
+   "value": "1.796",
+   "change": "-0.027%pt",
    "implication": "2年債利回りは今後1〜2年の政策金利予想をよく映す。上昇は追加利上げ観測の強まりを示す。",
    "source": [
     "財務省 国債金利情報",
@@ -15804,10 +16252,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-11",
-   "date": "2026-12-10",
-   "value": "2.681",
-   "change": "-0.013%pt",
+   "updated": "2026-12-14",
+   "date": "2026-12-11",
+   "value": "2.586",
+   "change": "-0.095%pt",
    "implication": "10年債利回りの上昇は債券価格の下落を意味し、住宅ローン固定金利や企業の借入コストの上昇、REIT・高PER株には逆風、利ざや面で銀行・保険株には追い風とされる。日米金利差が縮めば円高要因にもなりうる。",
    "source": [
     "財務省 国債金利情報",
@@ -15822,10 +16270,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-11",
-   "date": "2026-12-10",
-   "value": "3.947",
-   "change": "-0.004%pt",
+   "updated": "2026-12-14",
+   "date": "2026-12-11",
+   "value": "3.895",
+   "change": "-0.052%pt",
    "implication": "超長期金利の上昇は財政や物価への懸念（タームプレミアム）の高まりを映すことが多く、生保・年金の需要動向にも左右される。",
    "source": [
     "財務省 国債金利情報",
@@ -17494,10 +17942,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "6,274,633",
-   "change": "+0.06%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "6,276,475",
+   "change": "+0.03%",
    "implication": "日銀の総資産。縮小は量的引き締め（QT）の進み具合を示し、長期金利の上昇圧力・円の下支え要因とされる。",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17512,10 +17960,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "5,066,020",
-   "change": "+0.08%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "5,068,198",
+   "change": "+0.04%",
    "implication": "日銀の国債保有残高。減少は買入れ減額と償還による QT。国債の需給が緩み長期金利の上昇要因になりうる。",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17530,8 +17978,8 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
    "value": "0",
    "change": null,
    "implication": "",
@@ -17548,10 +17996,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "369,035",
-   "change": "-0.02%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "368,930",
+   "change": "-0.03%",
    "implication": "日銀のETF保有（簿価）。処分が進むと株式需給の重しになりうるが、処分は極めて緩やかな計画。",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17566,10 +18014,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "6,492",
-   "change": "-0.02%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "6,490",
+   "change": "-0.03%",
    "implication": "",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17584,10 +18032,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "8,149",
-   "change": "-9.48%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "7,628",
+   "change": "-6.39%",
    "implication": "",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17602,10 +18050,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "684,169",
-   "change": "+0.00%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "684,162",
+   "change": "-0.00%",
    "implication": "日銀の貸付金（共通担保オペ・貸出支援基金など）。増加は資金供給の拡大。",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17620,8 +18068,8 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
    "value": "356,645",
    "change": "+0.00%",
    "implication": "",
@@ -17638,10 +18086,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "121,480",
-   "change": "+0.34%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "121,835",
+   "change": "+0.29%",
    "implication": "",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17656,10 +18104,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "1,143,931",
-   "change": "+0.17%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "1,150,306",
+   "change": "+0.56%",
    "implication": "",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17674,10 +18122,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "4,081,348",
-   "change": "-0.48%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "3,899,508",
+   "change": "-4.46%",
    "implication": "日銀当座預金。市場に供給された資金量の目安。減少は資金供給の縮小で、短期金利の上振れ要因になりうる。",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17692,10 +18140,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "468,000",
-   "change": "+3.02%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "491,502",
+   "change": "+5.02%",
    "implication": "",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17710,10 +18158,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "26,925",
-   "change": "-21.38%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "147,044",
+   "change": "+446.12%",
    "implication": "",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17728,10 +18176,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
-   "value": "396,791",
-   "change": "+3.84%",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
+   "value": "430,144",
+   "change": "+8.41%",
    "implication": "",
    "source": [
     "日本銀行 営業毎旬報告",
@@ -17746,8 +18194,8 @@
    "unit": "億円",
    "kind": "level",
    "category": "日銀の資金供給",
-   "updated": "2026-12-02",
-   "date": "2026-11-30",
+   "updated": "2026-12-14",
+   "date": "2026-12-10",
    "value": "109,566",
    "change": "+0.00%",
    "implication": "",
@@ -17836,10 +18284,10 @@
    "unit": "（2020年=100）",
    "kind": "level",
    "category": "生産・受注・景気",
-   "updated": "2026-11-24",
-   "date": "2026-09",
-   "value": "116.5",
-   "change": "-1.27%",
+   "updated": "2026-12-14",
+   "date": "2026-10",
+   "value": "117.3",
+   "change": "+0.34%",
    "implication": "景気の数か月先を示す指数。上昇は景気拡大の継続を示唆し株式にプラス、金利上昇・円高方向の材料とされる。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -17854,10 +18302,10 @@
    "unit": "（2020年=100）",
    "kind": "level",
    "category": "生産・受注・景気",
-   "updated": "2026-11-24",
-   "date": "2026-09",
-   "value": "119.5",
-   "change": "+0.59%",
+   "updated": "2026-12-14",
+   "date": "2026-10",
+   "value": "119.2",
+   "change": "+0.34%",
    "implication": "景気の現状を示す指数。内閣府の基調判断(改善・足踏み・悪化など)はこの指数の動きで機械的に決まる。上昇は景気拡大で、株式にプラス、日銀の利上げ判断を後押ししやすい。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -17872,10 +18320,10 @@
    "unit": "（2020年=100）",
    "kind": "level",
    "category": "生産・受注・景気",
-   "updated": "2026-11-24",
-   "date": "2026-09",
-   "value": "113.9",
-   "change": "+1.52%",
+   "updated": "2026-12-14",
+   "date": "2026-10",
+   "value": "112",
+   "change": "-1.67%",
    "implication": "景気に遅れて動く指数(雇用・在庫・物価など)。景気の転換点を後から確認するのに使う。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -17892,8 +18340,8 @@
    "category": "生産・受注・景気",
    "updated": "2026-11-30",
    "date": "2026-10",
-   "value": "102.2",
-   "change": "-1.64%",
+   "value": "102.4",
+   "change": "-1.44%",
    "implication": "鉱工業(製造業など)の生産量。上昇は景気拡大を示し、輸出・設備投資とあわせて景気の現状を見る中心指標。GDPの財の部分の動きを先取りする。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -17910,8 +18358,8 @@
    "category": "生産・受注・景気",
    "updated": "2026-11-30",
    "date": "2026-10",
-   "value": "101.2",
-   "change": "+0.30%",
+   "value": "101.4",
+   "change": "+0.50%",
    "implication": "鉱工業の出荷量。需要の強さを示す。出荷が生産より強ければ在庫が減り、増産につながりやすい。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -17928,8 +18376,8 @@
    "category": "生産・受注・景気",
    "updated": "2026-11-30",
    "date": "2026-10",
-   "value": "98.8",
-   "change": "-1.40%",
+   "value": "98.6",
+   "change": "-1.60%",
    "implication": "鉱工業の在庫量。出荷が弱いまま在庫が増えると減産(在庫調整)の前触れとされる。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -17946,8 +18394,8 @@
    "category": "生産・受注・景気",
    "updated": "2026-11-30",
    "date": "2026-10",
-   "value": "105.5",
-   "change": "-3.12%",
+   "value": "105.2",
+   "change": "-3.40%",
    "implication": "在庫÷出荷の比率。上昇は需要に比べて在庫がだぶつき始めたことを示し、生産の下押し要因とされる。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -18010,10 +18458,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-14T09:09+09:00",
+  "checked_at": "2026-12-14T17:46+09:00",
   "counts": {
-   "new": 5,
-   "unchanged": 129,
+   "new": 21,
+   "unchanged": 113,
    "error": 0,
    "stale": 0
   },
