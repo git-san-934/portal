@@ -78,3 +78,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/run-workflow-with-retry.sh update-cyclical-value.yml main
+      # 新しい株価・時価総額で自社株買い比率(今期枠÷時価総額)を作り直す(buyback-ratio/)
+      - name: 自社株買い比率を作り直す
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/run-workflow-with-retry.sh update-buyback-ratio.yml main
