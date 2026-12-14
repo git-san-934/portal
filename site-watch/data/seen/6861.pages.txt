@@ -12,6 +12,7 @@ https://www.keyence.co.jp/downloads/?mode=ma
 https://www.keyence.co.jp/downloads/?mode=so
 https://www.keyence.co.jp/downloads/?mode=tg
 https://www.keyence.co.jp/enews/subscribe/
+https://www.keyence.co.jp/info/vacation.jsp
 https://www.keyence.co.jp/inquiry/
 https://www.keyence.co.jp/inquiry/alternativeMachineService/
 https://www.keyence.co.jp/inquiry/askKeyence/
@@ -61,6 +62,7 @@ https://www.keyence.co.jp/jobs/privacy.jsp
 https://www.keyence.co.jp/keyence-id/terms-of-use/
 https://www.keyence.co.jp/landing/req/general/ai-assistant.jsp
 https://www.keyence.co.jp/news-events/20261102-kv-intelligence.jsp
+https://www.keyence.co.jp/news-events/20261214-nt-data-link-system.jsp
 https://www.keyence.co.jp/privacy/
 https://www.keyence.co.jp/products/
 https://www.keyence.co.jp/products/3d-measure/
@@ -71,6 +73,7 @@ https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254001.jsp
 https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254001.jsp?ad_local=sitetopslbn1
 https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254001.jsp?ad_local=sitetopslbn2
 https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254001.jsp?ad_local=sitetopslbn3
+https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254001.jsp?ad_local=sitetopslbn4
 https://www.keyence.co.jp/products/3d-printers/3d-printers/
 https://www.keyence.co.jp/products/applisensor/
 https://www.keyence.co.jp/products/barcode/
@@ -90,6 +93,7 @@ https://www.keyence.co.jp/products/development-support/verification-system/tc-30
 https://www.keyence.co.jp/products/marker/
 https://www.keyence.co.jp/products/marker/inkjet-printers/mk-r1000/pr/210288001.jsp
 https://www.keyence.co.jp/products/marker/inkjet-printers/mk-r1000/pr/210288001.jsp?ad_local=sitetopslbn1
+https://www.keyence.co.jp/products/marker/inkjet-printers/mk-r1000/pr/210288001.jsp?ad_local=sitetopslbn2
 https://www.keyence.co.jp/products/measure-sys/image-measure/
 https://www.keyence.co.jp/products/measure-sys/image-measure/im-x1000/pr/186643003.jsp
 https://www.keyence.co.jp/products/measure-sys/image-measure/im-x1000/pr/206538002.jsp
@@ -121,6 +125,8 @@ https://www.keyence.co.jp/products/process/pressure/
 https://www.keyence.co.jp/products/process/temperature/
 https://www.keyence.co.jp/products/recorder/
 https://www.keyence.co.jp/products/recorder/blog/
+https://www.keyence.co.jp/products/recorder/data-link-system/nt/pr/216230001.jsp
+https://www.keyence.co.jp/products/recorder/data-link-system/nt/pr/216230001.jsp?ad_local=sitetopslbn1
 https://www.keyence.co.jp/products/safety/
 https://www.keyence.co.jp/products/safety/safety/
 https://www.keyence.co.jp/products/sensor/
@@ -146,6 +152,7 @@ https://www.keyence.co.jp/products/vision/vision-sys/cg-r/lp/210934001.jsp
 https://www.keyence.co.jp/products/vision/vision-sys/cg-r/lp/210934001.jsp?ad_local=sitetopslbn2
 https://www.keyence.co.jp/products/vision/vision-sys/cg-r/lp/210934001.jsp?ad_local=sitetopslbn3
 https://www.keyence.co.jp/products/vision/vision-sys/cg-r/lp/210934001.jsp?ad_local=sitetopslbn4
+https://www.keyence.co.jp/products/vision/vision-sys/cg-r/lp/210934001.jsp?ad_local=sitetopslbn5
 https://www.keyence.co.jp/products/vision/visual-inspection/
 https://www.keyence.co.jp/products/vision/visual-inspection/qd/pr/210291001.jsp
 https://www.keyence.co.jp/products/vision/visual-inspection/qd/pr/210291001.jsp?ad_local=sitetopslbn3
@@ -181,6 +188,7 @@ https://www.keyence.co.jp/ss/general/siteguide/
 https://www.keyence.co.jp/ss/products/controls/kv-intelligence-pr/
 https://www.keyence.co.jp/ss/products/controls/kv-intelligence-pr/?ad_local=sitetopslbn1
 https://www.keyence.co.jp/ss/products/controls/kv-intelligence-pr/?ad_local=sitetopslbn2
+https://www.keyence.co.jp/ss/products/controls/kv-intelligence-pr/?ad_local=sitetopslbn3
 https://www.keyence.co.jp/ss/products/controls/wifi/
 https://www.keyence.co.jp/ss/products/microscope/bc-1000/002/2073_01.jsp
 https://www.keyence.co.jp/ss/products/microscope/ea-300/001/2071_01.jsp

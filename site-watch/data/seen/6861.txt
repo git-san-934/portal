@@ -161,6 +161,7 @@ https://www.keyence.co.jp/download/download/confirmation/?ad_local=relatedproduc
 https://www.keyence.co.jp/download/download/confirmation/?ad_local=relatedproducts&dlAssetId=AS_138734&wl=1
 https://www.keyence.co.jp/download/download/confirmation/?ad_local=relatedproducts&dlAssetId=AS_139320&wl=1
 https://www.keyence.co.jp/download/download/confirmation/?ad_local=relatedproducts&dlAssetId=AS_162480&wl=1
+https://www.keyence.co.jp/download/download/confirmation/?ad_local=relatedproducts&dlAssetId=AS_198927&wl=1
 https://www.keyence.co.jp/download/download/confirmation/?ad_local=ss_top_mv&dlAssetId=AS_136754&dlSeriesId=WS_157151&wl=1
 https://www.keyence.co.jp/download/download/confirmation/?ad_local=ss_top_mv&dlAssetId=AS_167032&wl=1
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_100007
@@ -342,6 +343,8 @@ https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_170885&dl
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_170886
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_170886&dlSeriesId=WS_157308
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_198310
+https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_198927
+https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_198927&dlSeriesId=WS_157310
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_44589&dlSeriesId=WS_SR55059
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_4723&dlSeriesId=WS_SR_sj_m
 https://www.keyence.co.jp/download/download/confirmation/?dlAssetId=AS_4732&dlSeriesId=WS_SR_sj_h
@@ -717,6 +720,7 @@ https://www.keyence.co.jp/global/special/other/results/modal/06/
 https://www.keyence.co.jp/global/special/other/results/modal/07/
 https://www.keyence.co.jp/global/special/other/results/modal/08/
 https://www.keyence.co.jp/info/pronet/
+https://www.keyence.co.jp/info/vacation.jsp
 https://www.keyence.co.jp/inquiry/
 https://www.keyence.co.jp/inquiry/alternativeMachineService/
 https://www.keyence.co.jp/inquiry/askKeyence/
@@ -850,6 +854,7 @@ https://www.keyence.co.jp/inquiry/askKeyence/?groupId=tcm%3A106-1619391&typeId=t
 https://www.keyence.co.jp/inquiry/askKeyence/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-1619425
 https://www.keyence.co.jp/inquiry/askKeyence/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-1619426
 https://www.keyence.co.jp/inquiry/askKeyence/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-1619427
+https://www.keyence.co.jp/inquiry/askKeyence/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-2334301
 https://www.keyence.co.jp/inquiry/askKeyence/?groupId=tcm%3A106-1619392
 https://www.keyence.co.jp/inquiry/askKeyence/?groupId=tcm%3A106-1619392&modelId=&seriesId=&typeId=
 https://www.keyence.co.jp/inquiry/askKeyence/?groupId=tcm%3A106-1619392&typeId=tcm%3A106-1619428
@@ -1056,6 +1061,7 @@ https://www.keyence.co.jp/inquiry/priceInquiry/?groupId=tcm%3A106-1619391&typeId
 https://www.keyence.co.jp/inquiry/priceInquiry/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-1619425
 https://www.keyence.co.jp/inquiry/priceInquiry/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-1619426
 https://www.keyence.co.jp/inquiry/priceInquiry/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-1619427
+https://www.keyence.co.jp/inquiry/priceInquiry/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-2334301
 https://www.keyence.co.jp/inquiry/priceInquiry/?groupId=tcm%3A106-1619392
 https://www.keyence.co.jp/inquiry/priceInquiry/?groupId=tcm%3A106-1619392&modelId=&seriesId=&typeId=
 https://www.keyence.co.jp/inquiry/priceInquiry/?groupId=tcm%3A106-1619392&typeId=tcm%3A106-1619428
@@ -1254,6 +1260,7 @@ https://www.keyence.co.jp/inquiry/requestFreeTrial/?groupId=tcm%3A106-1619391&ty
 https://www.keyence.co.jp/inquiry/requestFreeTrial/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-1619425
 https://www.keyence.co.jp/inquiry/requestFreeTrial/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-1619426
 https://www.keyence.co.jp/inquiry/requestFreeTrial/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-1619427
+https://www.keyence.co.jp/inquiry/requestFreeTrial/?groupId=tcm%3A106-1619391&typeId=tcm%3A106-2334301
 https://www.keyence.co.jp/inquiry/requestFreeTrial/?groupId=tcm%3A106-1619392
 https://www.keyence.co.jp/inquiry/requestFreeTrial/?groupId=tcm%3A106-1619392&modelId=&seriesId=&typeId=
 https://www.keyence.co.jp/inquiry/requestFreeTrial/?groupId=tcm%3A106-1619392&typeId=tcm%3A106-1619428
@@ -5050,6 +5057,7 @@ https://www.keyence.co.jp/landing/visionsystem/o/1116phmy/
 https://www.keyence.co.jp/mail/196588_1.jsp
 https://www.keyence.co.jp/mail/215998_1.jsp
 https://www.keyence.co.jp/mail/234224_1.jsp
+https://www.keyence.co.jp/mi26070301
 https://www.keyence.co.jp/mncommon/agree.jsp
 https://www.keyence.co.jp/mncommon/soft_agree.jsp
 https://www.keyence.co.jp/modal/support/abroad/americas.jsp
@@ -5062,6 +5070,7 @@ https://www.keyence.co.jp/modal/support/global/service/europe.jsp
 https://www.keyence.co.jp/modal/support/manual_type.jsp
 https://www.keyence.co.jp/modal/support/software_type.jsp
 https://www.keyence.co.jp/news-events/20261102-kv-intelligence.jsp
+https://www.keyence.co.jp/news-events/20261214-nt-data-link-system.jsp
 https://www.keyence.co.jp/pdf/57thGeneralmeetingConvocationElectronicProvision_202605.pdf
 https://www.keyence.co.jp/pdf/57thGeneralmeetingConvocation_202605_en.pdf
 https://www.keyence.co.jp/pdf/57thGeneralmeetingConvocation_202605_en_Revised.pdf
@@ -5522,6 +5531,7 @@ https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254001.jsp
 https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254001.jsp?ad_local=sitetopslbn1
 https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254001.jsp?ad_local=sitetopslbn2
 https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254001.jsp?ad_local=sitetopslbn3
+https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254001.jsp?ad_local=sitetopslbn4
 https://www.keyence.co.jp/products/3d-measure/cmm/wm-7000/pr/211254002.jsp
 https://www.keyence.co.jp/products/3d-measure/cmm/wm/
 https://www.keyence.co.jp/products/3d-measure/cmm/wm/get-pricing/
@@ -9364,6 +9374,7 @@ https://www.keyence.co.jp/products/marker/inkjet-printers/mk-r1000/models/mk-uc6
 https://www.keyence.co.jp/products/marker/inkjet-printers/mk-r1000/models/op-89330/
 https://www.keyence.co.jp/products/marker/inkjet-printers/mk-r1000/pr/210288001.jsp
 https://www.keyence.co.jp/products/marker/inkjet-printers/mk-r1000/pr/210288001.jsp?ad_local=sitetopslbn1
+https://www.keyence.co.jp/products/marker/inkjet-printers/mk-r1000/pr/210288001.jsp?ad_local=sitetopslbn2
 https://www.keyence.co.jp/products/marker/inkjet-printers/mk-r1000/specs/
 https://www.keyence.co.jp/products/marker/inkjet-printers/mk-u6000/
 https://www.keyence.co.jp/products/marker/inkjet-printers/mk-u6000/models/mk-hb2/
@@ -14495,6 +14506,13 @@ https://www.keyence.co.jp/products/recorder/chart/tr-w/models/tr-w550/
 https://www.keyence.co.jp/products/recorder/chart/tr-w/specs/
 https://www.keyence.co.jp/products/recorder/chart/tr-w/system/
 https://www.keyence.co.jp/products/recorder/chart/tr-w/variations/
+https://www.keyence.co.jp/products/recorder/data-link-system/
+https://www.keyence.co.jp/products/recorder/data-link-system/nt/
+https://www.keyence.co.jp/products/recorder/data-link-system/nt/applications/
+https://www.keyence.co.jp/products/recorder/data-link-system/nt/get-pricing/
+https://www.keyence.co.jp/products/recorder/data-link-system/nt/pr/216230001.jsp
+https://www.keyence.co.jp/products/recorder/data-link-system/nt/pr/216230001.jsp?ad_local=sitetopslbn1
+https://www.keyence.co.jp/products/recorder/data-link-system/nt/videos/
 https://www.keyence.co.jp/products/recorder/mobile/
 https://www.keyence.co.jp/products/recorder/mobile/nr-1000/
 https://www.keyence.co.jp/products/recorder/mobile/nr-1000/models/c-a1/
@@ -23641,6 +23659,7 @@ https://www.keyence.co.jp/products/vision/vision-sys/cg-r/lp/210934001.jsp
 https://www.keyence.co.jp/products/vision/vision-sys/cg-r/lp/210934001.jsp?ad_local=sitetopslbn2
 https://www.keyence.co.jp/products/vision/vision-sys/cg-r/lp/210934001.jsp?ad_local=sitetopslbn3
 https://www.keyence.co.jp/products/vision/vision-sys/cg-r/lp/210934001.jsp?ad_local=sitetopslbn4
+https://www.keyence.co.jp/products/vision/vision-sys/cg-r/lp/210934001.jsp?ad_local=sitetopslbn5
 https://www.keyence.co.jp/products/vision/vision-sys/cg-r/models/
 https://www.keyence.co.jp/products/vision/vision-sys/cg-r/models/cg-r1000cd/
 https://www.keyence.co.jp/products/vision/vision-sys/cg-r/models/cg-r1500cd/
@@ -27265,6 +27284,7 @@ https://www.keyence.co.jp/ss/products/controls/kv-intelligence-overview/
 https://www.keyence.co.jp/ss/products/controls/kv-intelligence-pr/
 https://www.keyence.co.jp/ss/products/controls/kv-intelligence-pr/?ad_local=sitetopslbn1
 https://www.keyence.co.jp/ss/products/controls/kv-intelligence-pr/?ad_local=sitetopslbn2
+https://www.keyence.co.jp/ss/products/controls/kv-intelligence-pr/?ad_local=sitetopslbn3
 https://www.keyence.co.jp/ss/products/controls/network/
 https://www.keyence.co.jp/ss/products/controls/network/basics/
 https://www.keyence.co.jp/ss/products/controls/network/basics/communication.jsp
