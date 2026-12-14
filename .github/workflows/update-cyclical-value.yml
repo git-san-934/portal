@@ -1,0 +1,67 @@
+name: シクリカルバリュー株選出 データ更新
+
+on:
+  schedule:
+    # 東証の取引終了(15:30)のあと: 平日 16:35・20:35 JST と、翌朝 11:05 JST(東証株価データベースの終値が入ったあと)
+    # GitHub側の混雑で数十分遅れることがあります
+    - cron: "35 7 * * 1-5"
+    - cron: "35 11 * * 1-5"
+    - cron: "5 2 * * 1-5"
+  # ページの「今すぐ更新」(request-cyclical-value-update.yml)と、SBIスクリーナーの取り込み後(update-sbi-screener.yml)から起動
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - cyclical-value/scripts/**
+      - cyclical-value/data/picks.json
+      - float-screen/data/screen.json
+      - .github/workflows/update-cyclical-value.yml
+  pull_request:
+    paths:
+      - cyclical-value/scripts/**
+      - cyclical-value/data/picks.json
+      - .github/workflows/update-cyclical-value.yml
+
+permissions:
+  contents: write # latest.json と sectors.json をコミットする
+  actions: write # 更新後に Pages のデプロイを起動する
+
+concurrency:
+  group: cyclical-value-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      # 自動再実行(Re-run)のときも最初の実行時点の古いコミットではなく、ブランチの最新から始める
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name != 'pull_request' && github.ref || '' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r cyclical-value/scripts/requirements.txt
+      - name: ふるいとチャートを作り直す
+        run: python cyclical-value/scripts/select_cyclical.py
+      # PR では選べるかの確認だけ行い、コミット・デプロイはしない
+      - name: データをコミット
+        id: commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cyclical-value/data/latest.json cyclical-value/data/sectors.json
+          if git diff --cached --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git commit -m "シクリカルバリュー株選出 更新 ($(cat summary.txt 2>/dev/null))"
+          bash .github/scripts/push-with-retry.sh main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # GITHUB_TOKEN での push では deploy.yml が自動で動かないため、明示的に起動する
+      - name: GitHub Pages を再デプロイ
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/run-workflow-with-retry.sh deploy.yml main

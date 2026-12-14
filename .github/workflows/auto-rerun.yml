@@ -28,6 +28,7 @@ on:
       - "ホームページの新着チェック 手動更新" # request-site-watch-update.yml
       - "S&P500 PER 手動更新" # request-sp500-per-update.yml
       - "収益バリュー株選出 手動更新" # request-earnings-value-update.yml
+      - "シクリカルバリュー株選出 手動更新" # request-cyclical-value-update.yml
       - "広告費ウォッチ データ更新(EDINET)" # update-ad-watch.yml
       - "日銀統計の新着 データ更新" # update-boj-stats.yml
       - "ボックス上放れの合図を更新" # update-box-breakout.yml
@@ -50,6 +51,7 @@ on:
       - "ホームページの新着チェック 更新" # update-site-watch.yml
       - "S&P500 PER更新" # update-sp500-per.yml
       - "収益バリュー株選出 データ更新" # update-earnings-value.yml
+      - "シクリカルバリュー株選出 データ更新" # update-cyclical-value.yml
 
 permissions:
   actions: write # 失敗したジョブをやり直す
