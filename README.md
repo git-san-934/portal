@@ -26,6 +26,7 @@ https://git-san-934.github.io/portal/
 - `sbi-screener/` — 掲載アプリの1つ「SBIスクリーナー 共通データ」。SBI証券のスクリーナーで書き出した CSV を `sbi-screener/inbox/` にアップロードすると、GitHub Actions が JSON(`sbi-screener/data/latest.json`)に変換し、どのアプリからも `sbi-screener/sbi-screener.js` で読めるようにします。詳細は `sbi-screener/README.md` を参照。
 - `buyback-ratio/` — 掲載アプリの1つ「自社株買い比率」の本体(このリポジトリ内に同梱)。データ(`buyback-ratio/data/buyback.json` と Excel)は float-screen の有報データ、IR Watch の自社株買い集計、Yahoo Finance の株価から作っています。GitHub Actions が平日 17:30 に IR Watch の新しい取得枠と Yahoo Finance の株価を取り直して更新します(`buyback-ratio/scripts/build_buyback.py`)。ページの「今すぐ更新」からも起動できます。
 - `asset-value/` — 掲載アプリの1つ「資産バリュー株選出」の本体(このリポジトリ内に同梱)。PBR0.5倍以下・自己資本比率60%以上・PER12倍以下で絞り、株式分割などで数字が合わない銘柄を外してから、「お金+持っている株>時価総額」「本業が黒字」「配当・純資産が安定」の合格数で3銘柄を選びます。材料は SBIスクリーナー共通データ(取引終了後は東証株価データベースの終値)と float-screen の有報データ、チャートの年末株価は Yahoo Finance。GitHub Actions が平日 16:20・20:20・翌朝10:50 と SBI の CSV 取り込み後に選び直し、選ばれた銘柄を `asset-value/data/history.json` に日付ごとに残します。ページの「今すぐ選び直す」からも起動できます。ロジックは `asset-value/scripts/select_value.py`。
+- `earnings-value/` — 掲載アプリの1つ「収益バリュー株選出」の本体(このリポジトリ内に同梱)。資産バリュー株選出と同じ作り。営業利益率10%以上・PER10倍以下・PBR1.5倍以下・ROA7%以上・時価総額300億円以下の5条件で絞り、「自己資本比率50%以上」「ネットキャッシュがプラス」「EPSが3期連続増」「営業利益が減っていない・伸びすぎていない」の合格数と、5条件の余裕の大きさで3銘柄を選びます。材料は資産バリュー株選出と同じ。GitHub Actions が平日 16:30・20:30・翌朝11:00 と SBI の CSV 取り込み後に選び直し、選ばれた銘柄を `earnings-value/data/history.json` に日付ごとに残します。ページの「今すぐ選び直す」からも起動できます。ロジックは `earnings-value/scripts/select_earnings.py`、ルールは `earnings-value/README.md`。
 - `daily-picks/` — 掲載アプリの1つ「今日の3銘柄」の本体(このリポジトリ内に同梱)。本の12条件で選んだ日本株3銘柄を、Claude の定期タスクが火〜土の未明に `daily-picks/data/picks.json` へ足していきます。詳細は `daily-picks/README.md` を参照。
 - `cup-handle/` — 掲載アプリの1つ「カップウィズハンドル」の本体(このリポジトリ内に同梱)。東証の全銘柄(プライム・スタンダード・グロース)の株価と四半期決算を GitHub Actions が平日 16:40・20:10 に Yahoo Finance から取得し、カップウィズハンドル型で売上高・営業利益が前年同期比+20%以上の銘柄を `cup-handle/data/result.json` に書き出します。判定ロジックは `cup-handle/scripts/cwh.py`。
 - `box-breakout/` — 掲載アプリの1つ「ボックス上放れ」の本体(このリポジトリ内に同梱)。ダーバスのボックス理論で、東証の全銘柄の買いの合図(ボックス上限の上抜け)と、保有中の銘柄の損切りライン(ボックス下限の10%下)を GitHub Actions が平日 16:50・20:20 に Yahoo Finance から判定し、`box-breakout/data/result.json` に書き出します。ルールは `box-breakout/scripts/box.py`。
@@ -42,6 +43,7 @@ https://git-san-934.github.io/portal/
 | カップウィズハンドル | https://git-san-934.github.io/portal/cup-handle/ |
 | ボックス上放れ | https://git-san-934.github.io/portal/box-breakout/ |
 | 資産バリュー株選出 | https://git-san-934.github.io/portal/asset-value/ |
+| 収益バリュー株選出 | https://git-san-934.github.io/portal/earnings-value/ |
 | 今日の3銘柄 | https://git-san-934.github.io/portal/daily-picks/ |
 | 持ち株チェック | https://git-san-934.github.io/portal/holdings/ |
 | ホームページの新着チェック | https://git-san-934.github.io/portal/site-watch/ |
