@@ -1,7 +1,9 @@
 name: 今日の株式市場 手動更新
 
 # 「今日の株式市場」ページの「今すぐ更新」を押すと、更新依頼の Issue を作る画面が開く。
-# リポジトリ所有者がその Issue を作ったときだけ、まとめの作り直し(update-market-today.yml)を起動して Issue を閉じる。
+# リポジトリ所有者がその Issue を作ったときだけ、まず日経平均の終値・PER を取り直し(update-nikkei-per.yml)、
+# それが終わってからまとめの作り直し(update-market-today.yml)を起動して Issue を閉じる。
+# (日経平均の自動取得は GitHub の予約実行が大きく遅れることがあり、まとめだけ作り直しても数字が古いままになるため)
 # (ページから直接 Actions を動かすにはトークンが要るため、ほかのアプリの「今すぐ更新」と同じ仕組みにしている)
 on:
   issues:
@@ -9,7 +11,7 @@ on:
 
 permissions:
   issues: write # 結果をコメントして Issue を閉じる
-  actions: write # まとめの作り直しを起動する
+  actions: write # 日経平均の取り直しとまとめの作り直しを起動する
 
 jobs:
   request:
@@ -17,7 +19,31 @@ jobs:
       github.event.issue.user.login == github.repository_owner &&
       startsWith(github.event.issue.title, '今日の株式市場を更新')
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
+      # 取り直しに失敗しても、まとめの作り直しは続ける(いま保存されている数字で作る)
+      - name: 日経平均の終値・PER を取り直して、終わるまで待つ
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run update-nikkei-per.yml --repo "$GITHUB_REPOSITORY" --ref main
+          # 起動した実行を探す(一覧に出るまで少しかかる)
+          run_id=""
+          for i in $(seq 1 30); do
+            sleep 10
+            run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/update-nikkei-per.yml/runs?event=workflow_dispatch&per_page=5" \
+              --jq "[.workflow_runs[] | select(.created_at >= \"$since\")] | last | .id // empty")
+            [ -n "$run_id" ] && break
+          done
+          if [ -z "$run_id" ]; then
+            echo "日経平均の取り直しの実行が見つかりませんでした"
+            exit 1
+          fi
+          echo "日経平均の取り直し: run $run_id"
+          gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --interval 15 --exit-status
       - name: まとめの作り直しを起動
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,7 +56,7 @@ jobs:
           OK: ${{ job.status == 'success' }}
         run: |
           if [ "$OK" = "true" ]; then
-            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "今日の株式市場のまとめを、いまの最新の数字で作り直し始めました。2〜5分ほどでページに反映されます。"
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "日経平均の終値・PER を取り直したうえで、今日の株式市場のまとめを作り直し始めました。数分でページに反映されます。"
             gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
           else
             gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "更新を始められませんでした。Actions のログを確認してください。"
