@@ -66,3 +66,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/run-workflow-with-retry.sh update-asset-value.yml main
+      # 新しい株価で収益バリュー株を選び直す(earnings-value/)
+      - name: 収益バリュー株を選び直す
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/run-workflow-with-retry.sh update-earnings-value.yml main
