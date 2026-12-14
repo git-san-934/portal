@@ -133,9 +133,11 @@
     ];
     tabs = [
       { id: "cap", name: "今期枠÷時価総額", data: D.cap, sort: "r",
-        desc: "2026年に発表された自社株買いの取得枠（または実施額）を時価総額で割った比率です。把握できた" + D.cap.length + "社だけで、2026年の発表をすべて網羅してはいません。出典はTDnet（11月5〜27日の開示）、株探の週次まとめ、KabuBase、IRBANKです。",
+        desc: "2026年に発表された自社株買いの取得枠（または実施額）を時価総額で割った比率です。把握できた" + D.cap.length + "社だけで、2026年の発表をすべて網羅してはいません。出典はTDnet（11月5〜27日の開示）、株探の週次まとめ、KabuBase、IRBANKです。" +
+          (D.cap_mc_date ? "株価と時価総額はSBI証券のスクリーナー（" + D.cap_mc_date + "）の値で、比率もこの時価総額で計算しています。" : ""),
         cols: base.concat([
           { key: "cap", label: "自社株買い額(億円)", get: (r) => r.cap, fmt: oku },
+          { key: "p", label: "株価(円)", get: (r) => r.p, fmt: (v) => v == null ? "" : v.toLocaleString("ja-JP") },
           { key: "mc", label: "時価総額(億円)", get: (r) => r.mc, fmt: oku },
           { key: "r", label: "比率", get: (r) => r.r, fmt: (v) => pct(v) },
           { key: "dt", label: "日付", get: (r) => r.dt },
@@ -229,7 +231,8 @@
     $("status").textContent = "読み込み中...";
     return fetch("data/buyback.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
       D = d;
-      $("status").textContent = "更新 " + d.updated + "・時価総額は" + d.price_mc_date + "の株価で計算";
+      $("status").textContent = "更新 " + d.updated + "・時価総額は" + d.price_mc_date + "の株価で計算" +
+        (d.cap_mc_date ? "（今期枠÷時価総額はSBI証券スクリーナーの" + d.cap_mc_date + "の値）" : "");
       build();
       const want = cur ? cur.id : new URLSearchParams(location.search).get("tab");
       select(tabs.some((t) => t.id === want) ? want : "cap");

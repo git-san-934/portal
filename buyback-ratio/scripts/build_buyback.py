@@ -5,6 +5,8 @@ GitHub Actions(.github/workflows/update-buyback-ratio.yml)から平日に定期�
 
 材料:
 - 10期の自社株買い額と時価総額: float-screen/data/screen.json(同じリポジトリ、単位は百万円)
+- 「今期枠÷時価総額」の株価・時価総額: sbi-screener/data/latest.json(SBI証券のスクリーナー)。
+  SBI に時価総額が無い銘柄だけ screen.json の時価総額を使う。
 - 今期の取得枠: data/caps_seed.json(2026-11-30に集めた株探・KabuBase・TDnetの値)に、
   IR Watch の自社株買い集計(TDnet、直近の開示)を実行のたびに足していく。同じ会社は大きい方の金額。
   年が変わったら、その年の発表だけを使う。
@@ -28,6 +30,7 @@ OUT_JSON = DATA / "buyback.json"
 OUT_XLSX = DATA / "buyback_ratio.xlsx"
 SEED = DATA / "caps_seed.json"
 SCREEN = ROOT / "float-screen" / "data" / "screen.json"
+SBI = ROOT / "sbi-screener" / "data" / "latest.json"
 IRWATCH_URL = os.environ.get(
     "IRWATCH_URL", "https://git-san-934.github.io/ir-watch-app/treasury-stock-summary.json"
 )
@@ -43,6 +46,20 @@ def load_json_url(url):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
     return json.loads(Path(url).read_text(encoding="utf-8"))
+
+
+def load_sbi():
+    """SBIスクリーナーの最新データを {コード: {price, mcap}} と日付で返す。無ければ空。"""
+    if not SBI.exists():
+        return {}, "", ""
+    doc = json.loads(SBI.read_text(encoding="utf-8"))
+    cols = doc["cols"]
+    out = {}
+    for a in doc["rows"]:
+        r = dict(zip(cols, a))
+        out[str(r["code"]).strip().upper()] = r
+    fa = doc.get("field_as_of") or {}
+    return out, fa.get("price") or doc.get("as_of", ""), fa.get("mcap") or doc.get("as_of", "")
 
 
 def collect_caps(prev):
@@ -108,18 +125,32 @@ def main():
     screen = json.loads(SCREEN.read_text(encoding="utf-8"))
     rows = {r["c"]: r for r in screen["rows"]}
 
+    sbi, sbi_price_date, sbi_mc_date = load_sbi()
     caps = collect_caps(prev)
     cap_rows = []
+    n_fallback = 0
     for c, it in caps.items():
         r = rows.get(c)
-        if not r or not r.get("mc"):
+        s = sbi.get(c) or {}
+        if s.get("mcap"):
+            mc_oku = s["mcap"] / 100
+            mcd = sbi_mc_date
+        elif r and r.get("mc"):
+            mc_oku = r["mc"] / 100
+            mcd = screen.get("price_date", "")
+            n_fallback += 1
+        else:
             continue
+        name = (r or {}).get("n") or s.get("name") or c
+        market = ((r or {}).get("m") or s.get("market") or "").split("（")[0]
         cap_oku = it["yen"] / 1e8
-        mc_oku = r["mc"] / 100
         cap_rows.append({
-            "c": c, "n": r["n"], "m": r["m"].split("（")[0], "cap": round(cap_oku, 1),
-            "mc": round(mc_oku, 1), "r": round(cap_oku / mc_oku, 5), "dt": it["dt"], "src": it["src"],
+            "c": c, "n": name, "m": market, "cap": round(cap_oku, 1),
+            "p": s.get("price"), "mc": round(mc_oku, 1), "mcd": mcd,
+            "r": round(cap_oku / mc_oku, 5), "dt": it["dt"], "src": it["src"],
         })
+    if n_fallback:
+        print(f"SBIに時価総額が無く float-screen の値を使った銘柄: {n_fallback}社")
     cap_rows.sort(key=lambda x: -x["r"])
     capr = {x["c"]: x["r"] for x in cap_rows}
 
@@ -149,6 +180,8 @@ def main():
     out = {
         "updated": NOW.strftime("%Y-%m-%d %H:%M"),
         "price_mc_date": screen.get("price_date", ""),
+        "cap_price_date": sbi_price_date,
+        "cap_mc_date": sbi_mc_date,
         "ret_end": ends[-1] if ends else prev.get("ret_end", ""),
         "ret_years": [str(y) for y in RET_YEARS],
         "cap": cap_rows,
@@ -198,15 +231,18 @@ def write_xlsx(d, steady):
         "10期連続: 直近10期すべてで自社株買いがある会社。",
         "毎期一定額以上: 10期連続のうち、どの年も時価総額の0.1%以上を買っている会社。",
         "年初に買った場合の騰落率: 各年1月の最初の営業日の終値で買い、直近の終値まで持った場合(配当は含めない)。",
-        "時価総額は " + d["price_mc_date"] + " の株価。企業名を押すと Yahoo!ファイナンスのチャートが開く。",
+        "今期枠÷時価総額の株価・時価総額は SBI証券のスクリーナー(" + (d.get("cap_mc_date") or "-") + ")。"
+        "SBIに無い銘柄だけ " + d["price_mc_date"] + " の時価総額。",
+        "ほかのシートの時価総額は " + d["price_mc_date"] + " の株価。企業名を押すと Yahoo!ファイナンスのチャートが開く。",
     ]:
         ws.append([line])
 
-    ws = sheet("今期枠÷時価総額", ["順位", "コード", "企業名", "市場", "自社株買い額(億円)", "時価総額(億円)", "比率", "日付", "出典"],
-               [6, 8, 34, 12, 16, 14, 9, 12, 16])
+    ws = sheet("今期枠÷時価総額", ["順位", "コード", "企業名", "市場", "自社株買い額(億円)", "株価(円)", "時価総額(億円)", "時価総額の日付",
+                "比率", "日付", "出典"],
+               [6, 8, 34, 12, 16, 10, 14, 13, 9, 12, 16])
     for i, x in enumerate(d["cap"], 1):
-        ws.append([i, x["c"], x["n"], x["m"], x["cap"], x["mc"], x["r"], x["dt"], x["src"]])
-    finish(ws, [7])
+        ws.append([i, x["c"], x["n"], x["m"], x["cap"], x.get("p"), x["mc"], x.get("mcd"), x["r"], x["dt"], x["src"]])
+    finish(ws, [9])
 
     ws = sheet("全社_直近期実績と10年", ["順位", "コード", "企業名", "市場", "時価総額(億円)", "直近期", "直近期(億円)", "直近期÷時価総額",
                "10期合計(億円)", "10期合計÷時価総額", "今期枠÷時価総額"] + kh, [6, 8, 34, 12, 12, 9, 12, 11, 12, 11, 12] + [9] * 10)
