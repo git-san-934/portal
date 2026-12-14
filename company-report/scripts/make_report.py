@@ -1,53 +1,57 @@
-"""企業分析レポートを作り、../data/reports/<コード>.json と ../data/index.json に書く。
+"""企業分析レポートを作り、../data/reports/<コード>.json と ../data/index.json に書く。お金はかからない(有料APIを使わない)。
 
 使い方:
-    python company-report/scripts/make_report.py 5949 3315 5304
-    python company-report/scripts/make_report.py --no-llm 5949   # 数字だけ集めて試す(Claude を呼ばない)
+    python company-report/scripts/make_report.py 5949 3315        # レポートを作る(作り直す)
+    python company-report/scripts/make_report.py --refresh          # 作ったレポート全部の株価・チャートだけ新しくする
 
 GitHub Actions(.github/workflows/update-company-report.yml)から、ページの「作成指示」ボタン
-(request-company-report.yml、Issue 経由)で起動される。
+(request-company-report.yml、Issue 経由)と、平日の取引終了後(--refresh)に動く。
 
 もとにしているのは投資本 PART5「企業分析レポートの書き方」の8項目
 (1 会社名 / 2 沿革と事業内容 / 3 業績推移 / 4 財務諸表の要約 / 5 財務指標 / 6 企業価値 / 7 投資判断 / 8 総括)。
-数字の表とグラフはこのスクリプトが集めたデータをそのまま使い(作り話の数字が入らないように)、
-文章・評価・沿革の調べものは Claude(Anthropic API、Web 検索つき)が書く。
-最後にシクリカルバリュー株投資(PART4)のチェックリストでも確かめ、3銘柄の選抜(select_picks.py)に使う。
+AI は使わず、数字を本の目安(チェック表)にあてはめて、決まった言い回しで文章をつくる。
 
-材料:
-- 株価・時価総額・信用残: sbi-screener/data/latest.json
-- 10期の EPS・配当・BPS・自己資本比率・キャッシュフロー: float-screen/data/screen.json(有価証券報告書)
+材料(すべて無料。ポータルの中にすでにある有価証券報告書のデータを優先して使う):
+- 10期の EPS・配当・BPS・自己資本比率・キャッシュフロー・自社株買い: float-screen/data/screen.json(有報から作ったデータ)
+- 有報の書類ID: ad-watch/data/edinet_docs.json(広告費ウォッチが集めた控え。無ければ EDINET の書類一覧を直近400日さかのぼる)
+- 沿革・事業の内容・事業等のリスク・主要な経営指標等の推移(5期)・貸借対照表・損益計算書:
+  上の書類IDの有報を EDINET API の CSV で読む(キーはほかのアプリと共用の Secrets の EDINET_API_KEY)
+- 株価・時価総額・PER・PBR・信用残: sbi-screener/data/latest.json(取引終了後は東証株価データベースの終値)
 - 業種: cyclical-value/data/sectors.json
-- 4期分の損益計算書・貸借対照表・キャッシュフロー計算書: yfinance(取れなければ省略)
-- シクリカルバリューのふるいの結果: cyclical-value/data/latest.json
-
-環境変数: ANTHROPIC_API_KEY(必須。--no-llm のときは不要)、REPORT_MODEL(省略時 claude-opus-5-5)
+- チャートの年末株価: yfinance(Yahoo Finance)。チャートは資産バリュー株選出(asset-value/)と同じ形
 """
 
 import argparse
+import csv
+import html
 import importlib.util
+import io
 import json
 import os
 import re
 import sys
+import time
+import urllib.parse
+import urllib.request
+import zipfile
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "company-report"
 DATA = APP / "data"
 REPORTS = DATA / "reports"
-SBI = ROOT / "sbi-screener" / "data" / "latest.json"
-SCREEN = ROOT / "float-screen" / "data" / "screen.json"
 SECTORS = ROOT / "cyclical-value" / "data" / "sectors.json"
-CYC = ROOT / "cyclical-value" / "data" / "latest.json"
+EDINET_DOCS = ROOT / "ad-watch" / "data" / "edinet_docs.json"
+EDINET_API = "https://api.edinet-fsa.go.jp/api/v2"
 JST = timezone(timedelta(hours=9))
 NOW = datetime.now(JST)
-MODEL = os.environ.get("REPORT_MODEL", "claude-opus-5-5")
 
-# シクリカルバリュー株選出のふるい・チャートの作り方をそのまま使う
-_spec = importlib.util.spec_from_file_location("select_cyclical", ROOT / "cyclical-value" / "scripts" / "select_cyclical.py")
-cyc = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(cyc)
+# 資産バリュー株選出と同じチャート・株価の取り方を使う
+_spec = importlib.util.spec_from_file_location("select_value", ROOT / "asset-value" / "scripts" / "select_value.py")
+av = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(av)
 
 
 def load(p, default=None):
@@ -61,270 +65,575 @@ def r2(v, n=2):
     return None if v is None else round(float(v), n)
 
 
-# ---------------------------------------------------------------- 数字を集める
-
-YF_ROWS = {
-    "pl": {
-        "sales": ["Total Revenue", "Operating Revenue"],
-        "gross": ["Gross Profit"],
-        "op": ["Operating Income", "Total Operating Income As Reported"],
-        "pretax": ["Pretax Income"],
-        "net": ["Net Income Common Stockholders", "Net Income"],
-    },
-    "bs": {
-        "assets": ["Total Assets"],
-        "equity": ["Stockholders Equity", "Common Stock Equity"],
-        "cur_assets": ["Current Assets"],
-        "cur_liab": ["Current Liabilities"],
-        "cash": ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"],
-        "debt": ["Total Debt"],
-        "inventory": ["Inventory"],
-        "receivables": ["Accounts Receivable", "Receivables"],
-    },
-    "cf": {
-        "ocf": ["Operating Cash Flow"],
-        "icf": ["Investing Cash Flow"],
-        "fcf": ["Free Cash Flow"],
-        "capex": ["Capital Expenditure"],
-        "buyback": ["Repurchase Of Capital Stock"],
-        "dividend": ["Cash Dividends Paid", "Common Stock Dividend Paid"],
-    },
-}
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
 
 
-def fetch_statements(code):
-    """yfinance から年次の損益計算書・貸借対照表・キャッシュフロー計算書(億円)。取れなければ空。"""
-    if os.environ.get("SKIP_PRICES"):
-        return {}
-    try:
-        import yfinance as yf
+# ================================================================ EDINET(有価証券報告書)
 
-        t = yf.Ticker(f"{code}.T")
-        frames = {"pl": t.income_stmt, "bs": t.balance_sheet, "cf": t.cashflow}
-    except Exception as e:
-        print(f"{code}: 財務諸表を取れませんでした ({e})", file=sys.stderr)
-        return {}
-    out = {}
-    for key, df in frames.items():
-        if df is None or df.empty:
+def edinet_get(path, params):
+    key = os.environ.get("EDINET_API_KEY")
+    if not key:
+        raise RuntimeError("EDINET_API_KEY がありません")
+    q = urllib.parse.urlencode(dict(params, **{"Subscription-Key": key}))
+    req = urllib.request.Request(f"{EDINET_API}/{path}?{q}", headers={"User-Agent": "portal-company-report"})
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            if i == 2:
+                raise
+            log(f"EDINET {path}: {e}。やり直します")
+            time.sleep(3 * (i + 1))
+
+
+def find_doc(code):
+    """いちばん新しい有価証券報告書の書類ID。広告費ウォッチの控えになければ書類一覧をさかのぼる。"""
+    docs = (load(EDINET_DOCS, {}) or {}).get("docs", {}).get(code)
+    if docs:
+        return sorted(docs)[-1][2]
+    log(f"{code}: 書類IDの控えが無いので、EDINET の書類一覧を探します")
+    day = NOW.date()
+    for _ in range(400):
+        day -= timedelta(days=1)
+        try:
+            res = json.loads(edinet_get("documents.json", {"date": day.isoformat(), "type": 2}))
+        except Exception as e:  # noqa: BLE001
+            log(f"  {day}: {e}")
             continue
-        cols = sorted(df.columns)[-5:]
-        rows = {}
-        for name, cands in YF_ROWS[key].items():
-            for cand in cands:
-                if cand in df.index:
-                    vals = [df.at[cand, c] for c in cols]
-                    rows[name] = [None if v != v or v is None else round(float(v) / 1e8, 1) for v in vals]
-                    break
-        if rows:
-            out[key] = {"years": [c.strftime("%Y-%m") for c in cols], "rows": rows}
-    return out
+        for d in res.get("results") or []:
+            if ((d.get("secCode") or "")[:4].upper() == code and d.get("docTypeCode") == "120"
+                    and d.get("ordinanceCode") == "010" and d.get("formCode") == "030000"):
+                return d["docID"]
+        time.sleep(0.15)
+    return None
 
 
-def gather(code):
-    """レポートの材料になる数字をまとめる。"""
-    sbi_doc = load(SBI, {})
-    sbi = cyc.sbi_rows(sbi_doc) if sbi_doc else {}
-    scr = {r["c"]: r for r in (load(SCREEN, {}) or {}).get("rows", [])}
-    sectors = (load(SECTORS, {}) or {}).get("map", {})
+def parse_csv_zip(raw):
+    """CSV(type=5)の zip を (要素ID, コンテキストID, 値) の並びにする。"""
+    z = zipfile.ZipFile(io.BytesIO(raw))
+    rows = []
+    for name in z.namelist():
+        if not name.endswith(".csv") or "jpcrp" not in name:  # 本体だけ(監査報告書などは除く)
+            continue
+        text = z.read(name).decode("utf-16", "replace")
+        for row in csv.DictReader(io.StringIO(text), delimiter="\t"):
+            el, ctx, val = (row.get("要素ID") or "").strip(), (row.get("コンテキストID") or "").strip(), row.get("値") or ""
+            if el:
+                rows.append((el, ctx, val))
+    return rows
+
+
+class _Text(HTMLParser):
+    """HTML の断片を、表の行は「セル | セル」、段落は改行にしたテキストにする。表の行も返す。"""
+
+    def __init__(self):
+        super().__init__()
+        self.out, self.rows, self.row, self.cell = [], [], None, None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.row = []
+        elif tag in ("td", "th"):
+            self.cell = []
+        elif tag in ("p", "br", "div") and self.cell is None:
+            self.out.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None and self.row is not None:
+            self.row.append(re.sub(r"\s+", " ", "".join(self.cell)).strip())
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            if any(self.row):
+                self.rows.append(self.row)
+                self.out.append("\n" + " | ".join(c for c in self.row if c) + "\n")
+            self.row = None
+
+    def handle_data(self, data):
+        (self.cell if self.cell is not None else self.out).append(data)
+
+
+def html_text(s):
+    p = _Text()
+    p.feed(s if "<" in s else html.escape(s))
+    text = re.sub(r"[ \t　]+", " ", html.unescape("".join(p.out)))
+    return re.sub(r"\n\s*\n+", "\n", text).strip(), p.rows
+
+
+CTX_RE = re.compile(r"^(CurrentYear|Prior([1-4])Year)(Duration|Instant)$")
+
+
+def series(rows, pattern, exclude=None):
+    """要素名が pattern にあう値を {何期前: 値} で返す(連結だけ。期の数が多く当期の値が大きい要素を使う)。"""
+    found = {}
+    for el, ctx, val in rows:
+        name = el.split(":")[-1]
+        if not re.search(pattern, name) or (exclude and re.search(exclude, name)):
+            continue
+        m = CTX_RE.match(ctx)
+        if not m:
+            continue
+        try:
+            v = float(val.replace(",", ""))
+        except ValueError:
+            continue
+        found.setdefault(name, {})[int(m.group(2) or 0)] = v
+    if not found:
+        return {}
+    return max(found.values(), key=lambda d: (len(d), abs(d.get(0, 0))))
+
+
+def text_block(rows, name):
+    for el, _ctx, val in rows:
+        if el.split(":")[-1] == name and val.strip():
+            return html_text(val)
+    return "", []
+
+
+def read_yuho_rows(code, rows, doc_id):
+    """有報の CSV の行から、沿革・事業の内容・リスクと、5期の経営指標・貸借対照表・損益計算書を取り出す。"""
+    meta = {el.split(":")[-1]: val for el, _c, val in rows if el.startswith("jpdei_cor:")}
+    hist_text, hist_rows = text_block(rows, "CompanyHistoryTextBlock")
+    history = []
+    for r in hist_rows:
+        cells = [c for c in r if c]
+        if len(cells) >= 2 and re.search(r"\d{4}年|[昭平令]和|大正|明治", cells[0]):
+            history.append([cells[0], " ".join(cells[1:])])
+    if not history and hist_text:
+        for m in re.finditer(r"((?:19|20)\d{2}年\s*\d{1,2}月)\s*([^\n]+)", hist_text):
+            history.append([m.group(1), m.group(2).strip()])
+    business, _ = text_block(rows, "DescriptionOfBusinessTextBlock")
+    risks, _ = text_block(rows, "BusinessRisksTextBlock")
+    policy, _ = text_block(rows, "BusinessPolicyBusinessEnvironmentIssuesToAddressEtcTextBlock")
+
+    def oku(d):  # 円 → 億円
+        return {k: round(v / 1e8, 1) for k, v in d.items()}
+
+    S = "SummaryOfBusinessResults$"
+    summary = {
+        "sales": oku(series(rows, r"^(NetSales|Revenue|OperatingRevenue|NetSalesOfCompletedConstructionContracts)\w*" + S, r"Cost|Ratio|Per|Growth|Profit|Loss")),
+        "ordinary": oku(series(rows, r"^(OrdinaryIncome|ProfitLossBeforeTax|IncomeBeforeIncomeTaxes)\w*" + S, r"Ratio|Per")),
+        "net": oku(series(rows, r"^(ProfitLossAttributableToOwnersOfParent|NetIncomeLoss)\w*" + S, r"Ratio|Per|Comprehensive")),
+        "net_assets": oku(series(rows, r"^(NetAssets|EquityAttributableToOwnersOfParent)\w*" + S, r"PerShare|Ratio")),
+        "assets": oku(series(rows, r"^(TotalAssets)\w*" + S)),
+        "er": series(rows, r"^(EquityToAssetRatio|RatioOfOwnersEquityToGrossAssets)\w*" + S),
+        "roe": series(rows, r"^(RateOfReturnOnEquity)\w*" + S),
+        "ocf": oku(series(rows, r"OperatingActivities\w*" + S)),
+        "icf": oku(series(rows, r"InvestingActivities\w*" + S)),
+        "fincf": oku(series(rows, r"FinancingActivities\w*" + S)),
+        "cash": oku(series(rows, r"^CashAndCashEquivalents\w*" + S)),
+        "employees": series(rows, r"^NumberOfEmployees$"),
+    }
+    bs = {
+        "cur_assets": oku(series(rows, r"^(CurrentAssets|TotalCurrentAssetsIFRS)$")),
+        "cur_liab": oku(series(rows, r"^(CurrentLiabilities|TotalCurrentLiabilitiesIFRS)$")),
+        "liabilities": oku(series(rows, r"^(Liabilities|LiabilitiesIFRS)$")),
+        "inventory": oku(series(rows, r"^(Inventories|InventoriesCAIFRS|MerchandiseAndFinishedGoods)$")),
+        "receivables": oku(series(rows, r"^(NotesAndAccountsReceivableTrade\w*|TradeAndOtherReceivablesCAIFRS)$")),
+    }
+    debt = {}
+    for pat in (r"^ShortTermLoansPayable$", r"^LongTermLoansPayable$", r"^CurrentPortionOfLongTermLoansPayable$",
+                r"^BondsPayable$", r"^CurrentPortionOfBonds$", r"^CommercialPapersLiabilities$",
+                r"^(Borrowings|BondsAndBorrowings)(CL|NCL)IFRS$"):
+        for k, v in series(rows, pat).items():
+            debt[k] = debt.get(k, 0) + v
+    bs["debt"] = oku(debt)
+    pl = {
+        "op": oku(series(rows, r"^(OperatingIncome|OperatingProfitLoss|OperatingIncomeLoss)(IFRS|USGAAP)?$")),
+        "gross": oku(series(rows, r"^GrossProfit(IFRS)?$")),
+    }
+    shares = series(rows, r"^(TotalNumberOfIssuedSharesSummaryOfBusinessResults|NumberOfIssuedSharesAsOfFiscalYearEndIssuedSharesTotalNumberOfSharesEtc)$")
+    return {
+        "doc_id": doc_id, "period_end": meta.get("CurrentFiscalYearEndDateDEI"),
+        "name": meta.get("FilerNameInJapaneseDEI"), "accounting": meta.get("AccountingStandardsDEI"),
+        "history": history[:60], "business": business[:6000], "risks": risks[:3000], "policy": policy[:3000],
+        "summary": summary, "bs": bs, "pl": pl, "shares": shares,
+    }
+
+
+def read_yuho(code):
+    doc_id = find_doc(code)
+    if not doc_id:
+        raise RuntimeError("有価証券報告書が見つかりません")
+    return read_yuho_rows(code, parse_csv_zip(edinet_get(f"documents/{doc_id}", {"type": 5})), doc_id)
+
+
+# ================================================================ 数字を集める
+
+def gather(code, sbi, sbi_date, scr, tse, sectors):
     b, r = sbi.get(code) or {}, scr.get(code) or {}
     if not b and not r:
         raise SystemExit(f"{code}: SBIスクリーナーにも有報データにも見つかりません")
-    price = b.get("price")
-    mc = round(b["mcap"] / 100, 1) if b.get("mcap") else (round(r["mc"] / 100, 1) if r.get("mc") else None)
+    price, pdate = (float(b["price"]), sbi_date) if b.get("price") else (None, None)
+    t = tse.get(code)
+    if t and (not pdate or t[0] >= pdate):
+        pdate, price = t
+    k = price / float(b["price"]) if price and b.get("price") else 1
+    mc = round(b["mcap"] * k / 100, 1) if b.get("mcap") else (round(r["mc"] / 100, 1) if r.get("mc") else None)
     dt = r.get("dt") or {}
-    ten = {
-        "years": dt.get("y") or [],
-        "eps": dt.get("e") or [],
-        "dps": dt.get("d") or [],
-        "bps": dt.get("b") or [],
-        "payout": dt.get("p") or [],
-    }
-    # シクリカルバリューのふるい(ふるいに残らなくても A/B/C のチェックは計算する)
-    cyc_doc = load(CYC, {}) or {}
-    cyc_row = next((x for x in cyc_doc.get("rows", []) if x["c"] == code), None)
-    e = ten["eps"]
-    cyc_calc = None
-    if e and all(v is not None for v in e) and price:
-        mx = cyc.best_eps(e)
-        tgt = mx * cyc.TARGET_PER if mx > 0 else None
-        cyc_calc = {
-            "sector_ok": sectors.get(code) in cyc.OLD_SECTORS,
-            "loss": sum(v < 0 for v in e), "profit": sum(v > 0 for v in e),
-            "eps_last": r2(e[-1], 1), "eps_max": r2(mx, 1),
-            "trough": bool(mx > 0 and e[-1] <= mx * cyc.TROUGH),
-            "target": round(tgt) if tgt else None, "up": r2(tgt / price) if tgt else None,
-            "A": e[-1] < 0, "B": bool(tgt and tgt / price >= cyc.UPSIDE_OK),
-            "C": r.get("er") is not None and r["er"] >= cyc.ER_OK,
-        }
-        cyc_calc["screen"] = bool(cyc_calc["sector_ok"] and cyc_calc["loss"] >= cyc.LOSS_MIN
-                                  and cyc_calc["profit"] >= cyc.PROFIT_MIN and cyc_calc["trough"])
-        cyc_calc["score"] = int(cyc_calc["A"]) + int(cyc_calc["B"]) + int(cyc_calc["C"])
+    yuho, err = None, None
+    try:
+        yuho = read_yuho(code)
+    except Exception as e:  # noqa: BLE001
+        err = str(e)
+        log(f"{code}: 有価証券報告書を読めませんでした ({e})")
     return {
-        "c": code,
-        "n": b.get("name") or r.get("n") or code,
-        "market": b.get("market") or r.get("m") or "",
-        "sector": sectors.get(code, ""),
-        "price": price, "price_date": sbi_doc.get("as_of"), "mc": mc,
-        "per": b.get("per") or r.get("pe"), "pbr": b.get("pbr") or r.get("pb"),
-        "div_yield": b.get("div_yield"), "roe": r.get("roe"), "er": r.get("er"),
-        "bps": r.get("bps"), "eps": r.get("eps"), "fy": r.get("fy"),
-        "cash": r2(r["cash"] / 100, 1) if r.get("cash") is not None else None,  # 億円(有報、百万円→億円)
+        "c": code, "n": b.get("name") or r.get("n") or code, "market": b.get("market") or r.get("m") or "",
+        "sector": sectors.get(code, ""), "price": price, "price_date": pdate, "mc": mc,
+        "per": r2(b.get("per")), "pbr": r2(b.get("pbr") or r.get("pb")), "bps": b.get("bps") or r.get("bps"),
+        "div_yield": b.get("div_yield"), "roe": r.get("roe"), "er": r.get("er"), "fy": r.get("fy"),
+        "op_margin": r.get("om"), "sales_growth": r.get("sg"), "top_holder": r.get("top1"), "float_ratio": r.get("f"),
+        "cash": r2(r["cash"] / 100, 1) if r.get("cash") is not None else None,
         "ocf": r2(r["oc"] / 100, 1) if r.get("oc") is not None else None,
         "icf": r2(r["ic"] / 100, 1) if r.get("ic") is not None else None,
         "fcf": r2(r["fc"] / 100, 1) if r.get("fc") is not None else None,
-        "capex": r2(r["cx"] / 100, 1) if r.get("cx") is not None else None,
-        "op_margin": r.get("om"), "sales_growth": r.get("sg"), "top_holder": r.get("top1"),
-        "float_ratio": r.get("f"),
-        "ten": ten,
-        "statements": fetch_statements(code),
-        "cyclical": {"calc": cyc_calc, "rank": cyc_row["rank"] if cyc_row else None, "n_pass": cyc_doc.get("n_pass")},
+        "buyback": [[y, round((v or 0) / 100, 1)] for y, v in zip(dt.get("y") or [], dt.get("k") or [])],
+        "ten": {k2: dt.get(k1) or [] for k1, k2 in (("y", "years"), ("e", "eps"), ("d", "dps"), ("b", "bps"), ("p", "payout"))},
+        "yuho": yuho, "yuho_error": err,
     }
 
 
-# ---------------------------------------------------------------- Claude に書いてもらう
-
-SYSTEM = """あなたは日本株の企業分析レポートを書くアナリストです。読み手は中学生でもわかるように、やさしい日本語で書きます。
-
-レポートは投資本 PART5「企業分析レポートの書き方」の8項目の順に書きます。
-1. 会社名: 正式名と証券コード
-2. 沿革と事業内容: いつ・どんな考えで・何をしてきたか。「他人に説明できる」くらい具体的に。お金の入り口(セグメント)も
-3. 業績推移: 5年分(できれば10年分)の売上高と利益の流れ。事業が複数あればセグメントごと
-4. 財務諸表の要約: 貸借対照表・損益計算書・キャッシュフロー計算書で、急に大きく変わった年があればその理由
-5. 財務指標: 健全性(自己資本比率40%以上で安心・20%以下は危険、流動比率100%以上)、収益性(営業利益率5%以上で健全・10%以上で高収益、ROE10%以上、ROA5%以上)、成長性(売上成長率10%以上で成長企業)
-6. 企業価値: 会社の本当の価値(清算価値、または将来かせぐお金から見た価値)を、厳しめと強気の2つで出し、時価総額と比べる
-7. 投資判断: 次の7項目を A〜E の5段階で評価(Aが最高)。収益力から見た割安性 / 資産から見た割安性 / 成長性 / 財務健全性 / 収益性 / 事業素質 / 株主重視姿勢
-8. 総括: 90秒以内で説明できる短さで、中学生にもわかる言葉で
-
-本が教える「危ない会社」のサインも必ず確かめます: 流動負債が流動資産よりずっと多い / 自己資本比率20%以下 / 債務超過 / 在庫や売掛金が増え続けている / 営業キャッシュフローがマイナス / よく増資をする。
-同業のライバル(できれば数社)と比べ、仕入れ先・売り先が1社や1つの国に偏っていないかも見ます。「買う理由」だけでなく「買わない理由」も正直に書きます。
-
-最後に、シクリカルバリュー株投資(PART4「赤字の会社こそ大儲けできる」)のチェックリストでも確かめます。
-- 業界を選ぶ: 昔からある業界で業界ごと消えそうにないか / 値段と景気でもうけが決まる業界か / 「いま好調」と話題になっていないか
-- 会社を確かめる: 10年で赤字と黒字をくり返しているか / 同業も同じ時期に赤字・黒字か / いま赤字か(理想は2年連続) / 元に戻ればいくら稼げるか
-- 黒字に戻る根拠: 売れる数が増え始めているか / 値段が上がりそうか / 赤字の原因が消えそうか(工場整理・減損ずみなど) / 赤字中の設備投資や自社株買いなど底打ちのサイン / 理由を人に説明できるか
-- 値段と出口: PSR(時価総額÷売上高)が安いか(目安0.5倍以下) / 目標株価(10年の最高EPS×PER8倍)と「こうなったら売る」を決めたか
-シクリカル株にあたらない会社(景気で赤字と黒字をくり返していない会社)は verdict を「対象外」にします。
-
-ルール:
-- 渡された数字(DATA)は有価証券報告書・SBI証券・Yahoo Finance から機械で集めたものです。数字はこれを優先し、勝手に作らないこと。
-- 足りないこと(沿革、セグメント、最新の決算短信・会社予想、ニュース、同業比較)は web_search で調べ、使った資料は sources に URL を残すこと。最新の決算資料を必ず1つは確かめること。
-- わからないことは「わからない」と書くこと。
-- 最後の返答は、説明なしで JSON だけを ```json ... ``` で1つ返すこと。"""
-
-SCHEMA = """{
-  "name": "正式な会社名",
-  "catch": "どんな会社かを1文で",
-  "history": [["年", "できごと"]],
-  "business": "事業内容の説明(中学生向け、数段落可)",
-  "segments": [["事業(セグメント)名", "売上の割合や規模", "中身"]],
-  "performance": "業績推移の説明",
-  "statements": "財務諸表の要約で気づいたこと(急に変わった年とその理由)",
-  "indicators": {
-    "health": [["指標名", "値", "ひとこと"]],
-    "profit": [["指標名", "値", "ひとこと"]],
-    "growth": [["指標名", "値", "ひとこと"]]
-  },
-  "valuation": {"low": 億円の数値, "high": 億円の数値, "method": "どう計算したか", "comment": "時価総額と比べてどうか"},
-  "ratings": [["収益力から見た割安性", "A〜E", "ひとこと"], ["資産から見た割安性", "", ""], ["成長性", "", ""], ["財務健全性", "", ""], ["収益性", "", ""], ["事業素質", "", ""], ["株主重視姿勢", "", ""]],
-  "strengths": ["強み"],
-  "weaknesses": ["弱み・心配な点"],
-  "danger": [["危ない会社のサイン", "○(当てはまらない)/△/×(当てはまる)", "メモ"]],
-  "rivals": [["ライバル会社", "くらべたこと"]],
-  "summary": "総括(90秒で話せる長さ)",
-  "cyclical": {
-    "verdict": "候補 / 見送り / 対象外",
-    "why": "そう判断した理由を1〜2文",
-    "checks": [["まとまり", "質問", "○/△/×", "メモ"]],
-    "reasons": ["黒字に戻る根拠"],
-    "risks": ["気をつけること"],
-    "sell": ["売る条件"],
-    "sales": 今期の会社予想の売上高(億円の数値、わからなければ null)
-  },
-  "sources": [["資料名", "URL"]]
-}"""
-
-
-def ask_claude(data):
-    import anthropic
-
-    client = anthropic.Anthropic()
-    user = (f"次の会社の企業分析レポートを書いてください。今日は {NOW:%Y-%m-%d} です。\n\n"
-            f"DATA(億円・円。ten は10期分の有報データ、statements は Yahoo Finance の年次財務諸表、"
-            f"cyclical.calc はシクリカルバリューのふるいの計算結果):\n```json\n{json.dumps(data, ensure_ascii=False)}\n```\n\n"
-            f"返す JSON の形:\n```json\n{SCHEMA}\n```")
-    messages = [{"role": "user", "content": user}]
-    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 10, "user_location": {"type": "approximate", "country": "JP"}}]
-    for _ in range(6):  # 検索が長いと pause_turn で止まるので、続きから再開する
-        with client.beta.messages.stream(
-            model=MODEL,
-            max_tokens=64000,
-            system=SYSTEM,
-            thinking={"type": "adaptive"},
-            output_config={"effort": "high"},
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            tools=tools,
-            messages=messages,
-        ) as stream:
-            msg = stream.get_final_message()
-        if msg.stop_reason == "pause_turn":
-            done = messages[1]["content"] if len(messages) > 1 else []
-            messages = [messages[0], {"role": "assistant", "content": list(done) + list(msg.content)}]
+def rivals(code, scr, sbi, sectors, mc):
+    """同じ東証33業種で、時価総額の近い会社を4社(数字の比較用)。"""
+    sec = sectors.get(code)
+    if not sec or not mc:
+        return []
+    out = []
+    for c, r in scr.items():
+        if c == code or sectors.get(c) != sec or not r.get("mc"):
             continue
-        if msg.stop_reason == "refusal":
-            raise SystemExit("Claude がこの依頼を断りました")
-        text = "".join(b.text for b in msg.content if b.type == "text")
-        m = re.findall(r"```json\s*(\{.*?\})\s*```", text, re.S)
-        raw = m[-1] if m else text[text.find("{"): text.rfind("}") + 1]
-        print(f"トークン: 入力 {msg.usage.input_tokens} / 出力 {msg.usage.output_tokens}")
-        return json.loads(raw)
-    raise SystemExit("Claude の返事が終わりませんでした")
+        b = sbi.get(c) or {}
+        m = (b.get("mcap") or r["mc"]) / 100
+        out.append((max(m, mc) / min(m, mc), {
+            "c": c, "n": b.get("name") or r["n"], "mc": round(m, 1), "per": r2(b.get("per") or r.get("pe")),
+            "pbr": r2(b.get("pbr") or r.get("pb")), "er": r.get("er"), "om": r.get("om"), "roe": r.get("roe"),
+            "dy": r2(b.get("div_yield")),
+        }))
+    return [x for _, x in sorted(out, key=lambda z: z[0])[:4]]
 
 
-# ---------------------------------------------------------------- 書き出す
+# ================================================================ 本の目安で文章をつくる
 
-def update_index(rep):
-    idx = load(DATA / "index.json", {"reports": []}) or {"reports": []}
-    items = [x for x in idx.get("reports", []) if x["c"] != rep["c"]]
-    w = rep.get("writeup") or {}
-    items.append({
-        "c": rep["c"], "n": rep["n"], "sector": rep["data"].get("sector", ""), "date": rep["date"],
-        "catch": w.get("catch", ""),
-        "ratings": [x[1] for x in w.get("ratings", [])],
-        "verdict": (w.get("cyclical") or {}).get("verdict"),
-    })
-    items.sort(key=lambda x: x["date"], reverse=True)
-    idx["reports"] = items
-    idx["updated"] = NOW.strftime("%Y-%m-%d %H:%M")
-    (DATA / "index.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
+def grade(v, cuts, reverse=False):
+    """cuts = A,B,C,D の境目。v がない → None。reverse=True は小さいほど良い。"""
+    if v is None:
+        return None
+    for g, c in zip("ABCD", cuts):
+        if (v <= c) if reverse else (v >= c):
+            return g
+    return "E"
+
+
+def pct(v, d=1):
+    return "—" if v is None else f"{v * 100:.{d}f}%"
+
+
+def num(v, d=1):
+    return "—" if v is None else f"{v:,.{d}f}"
+
+
+def yrs(d, n=5):
+    """{何期前: 値} → 古い順の値のリスト。"""
+    return [d.get(i) for i in range(n - 1, -1, -1)]
+
+
+def cagr(vals):
+    v = [x for x in vals if x is not None]
+    if len(v) < 2 or v[0] <= 0 or v[-1] <= 0:
+        return None
+    return (v[-1] / v[0]) ** (1 / (len(v) - 1)) - 1
+
+
+def ratio(v):
+    """有報の比率は % のことも小数のこともあるので小数にそろえる。"""
+    if v is None:
+        return None
+    return v / 100 if abs(v) > 1.5 else v
+
+
+def write(d, riv):
+    """8項目の文章と評価を、本の目安にあてはめてつくる。"""
+    y = d.get("yuho") or {}
+    S, BS, PL = y.get("summary") or {}, y.get("bs") or {}, y.get("pl") or {}
+    ten = d["ten"]
+    eps = [v for v in ten["eps"] if v is not None]
+    sales5, net5, ocf5 = yrs(S.get("sales", {})), yrs(S.get("net", {})), yrs(S.get("ocf", {}))
+    if not any(v is not None for v in ocf5) and d.get("ocf") is not None:
+        ocf5 = [None, None, None, None, d["ocf"]]  # 有報を読めなければ銘柄スクリーニングの直近の値
+    op2 = yrs(PL.get("op", {}), 2)
+    sales_last, net_last, op_last = sales5[-1], net5[-1], op2[-1]
+    om = (op_last / sales_last) if op_last is not None and sales_last else d.get("op_margin")
+    er = ratio(S.get("er", {}).get(0)) if S.get("er", {}).get(0) is not None else d.get("er")
+    roe = ratio(S.get("roe", {}).get(0)) if S.get("roe", {}).get(0) is not None else d.get("roe")
+    ca, cl = BS.get("cur_assets", {}).get(0), BS.get("cur_liab", {}).get(0)
+    cur_ratio = ca / cl if ca and cl else None
+    na, assets = S.get("net_assets", {}).get(0), S.get("assets", {}).get(0)
+    roa = net_last / assets if net_last is not None and assets else None
+    g_sales = cagr(sales5)
+    if g_sales is None and d.get("sales_growth") is not None:
+        g_sales = d["sales_growth"]
+    cash = S.get("cash", {}).get(0)
+    if cash is None:
+        cash = d.get("cash")
+    debt = BS.get("debt", {}).get(0) or 0
+    net_cash = round(cash - debt, 1) if cash is not None else None
+    mc, per, pbr, price = d.get("mc"), d.get("per"), d.get("pbr"), d.get("price")
+    if per is None and price and eps and eps[-1] > 0:
+        per = round(price / eps[-1], 2)
+    dy = d["div_yield"] / 100 if d.get("div_yield") else (ten["dps"][-1] / price if ten["dps"] and ten["dps"][-1] and price else None)
+    bb = [v for _, v in d.get("buyback", [])[-3:]]
+    bb_yield = (sum(bb) / len(bb)) / mc if bb and mc else 0
+    total_yield = (dy or 0) + bb_yield
+    losses = sum(v < 0 for v in eps)
+    name = y.get("name") or d["n"]
+    sector = d.get("sector") or ""
+
+    # ---- 1 会社名
+    catch = f"{sector or '業種不明'}の会社。時価総額 約{num(mc, 0)}億円"
+    if om is not None:
+        catch += f"・営業利益率 {pct(om)}"
+    if er is not None:
+        catch += f"・自己資本比率 {pct(er, 0)}"
+
+    # ---- 3 業績推移
+    perf = []
+    first_sales = next((v for v in sales5 if v is not None), None)
+    if sales_last is not None:
+        perf.append(f"売上高は直近5期で {num(first_sales)}億円 → {num(sales_last)}億円"
+                    + (f"（1年あたり {pct(g_sales)} のペース）。" if g_sales is not None else "。"))
+        perf.append("本の目安では売上が毎年10%以上のびていれば「成長企業」です。" + (
+            "この会社はその目安を満たしています。" if g_sales is not None and g_sales >= 0.10 else
+            "この会社はそこまでのびていません。" if g_sales is not None else ""))
+    if any(v is not None for v in net5):
+        neg = sum(1 for v in net5 if v is not None and v < 0)
+        perf.append(f"最後に残るもうけ（純利益）は直近5期で {'・'.join(num(v) for v in net5)}億円。" + (f"赤字の年が{neg}回あります。" if neg else "5期とも黒字です。"))
+    if eps:
+        perf.append(f"1株利益（EPS）は{len(eps)}期のうち赤字が{losses}回" + (
+            "。景気や事業の波で利益が大きく上下する会社です。" if losses >= 2 else "。" if losses else "で、安定して稼いでいます。"))
+
+    # ---- 4 財務諸表の要約(急に変わった年)
+    notes = []
+    for label, vals in (("売上高", sales5), ("純利益", net5), ("営業キャッシュフロー", ocf5)):
+        for i in range(1, len(vals)):
+            a, b = vals[i - 1], vals[i]
+            if a and b is not None and a > 0 and abs(b / a - 1) >= 0.3:
+                when = f"{5 - i}期前→{f'{4 - i}期前' if i < 4 else '当期'}"
+                if b < 0:
+                    notes.append(f"{label}が{when}で黒字から赤字（{num(b)}億円）になっています。")
+                else:
+                    notes.append(f"{label}が{when}で{(b / a - 1) * 100:+.0f}%と大きく変わっています。")
+    if notes:
+        notes.append("大きく変わった年は、理由を有報の「経営者による財政状態、経営成績及びキャッシュ・フローの状況の分析」や決算短信で確かめましょう（本のアドバイス）。")
+    elif sales_last is not None:
+        notes.append("直近5期で、売上高・純利益・営業キャッシュフローが1年で3割以上動いた年はありません。")
+
+    # ---- 5 財務指標
+    ind = {
+        "health": [
+            ["自己資本比率", pct(er), "40%以上で安心・20%以下は危険" + ("（安心）" if er is not None and er >= 0.4 else "（危険）" if er is not None and er <= 0.2 else "")],
+            ["流動比率", pct(cur_ratio, 0), "100%以上なら1年以内の支払いに困らない" + ("（OK）" if cur_ratio and cur_ratio >= 1 else "（注意）" if cur_ratio else "")],
+            ["ネットキャッシュ（現金−借金）", f"{num(net_cash)}億円", "プラスなら実質無借金"],
+        ],
+        "profit": [
+            ["営業利益率", pct(om), "5%以上で健全・10%以上で高収益"],
+            ["ROE（自己資本利益率）", pct(roe), "10%以上が目安"],
+            ["ROA（総資産利益率）", pct(roa), "5%以上が目安"],
+        ],
+        "growth": [
+            ["売上高の成長率（年あたり）", pct(g_sales), "10%以上で成長企業"],
+            ["EPS の赤字回数", f"{losses}回（{len(eps)}期）" if eps else "—", "少ないほど安定"],
+        ],
+    }
+
+    # ---- 6 企業価値(厳しめ=清算価値の目安、強気=ふつうの PER で見た価値)
+    sh = mc * 1e8 / price if mc and price else None
+    if na is None and d.get("bps") and sh:
+        na = round(d["bps"] * sh / 1e8, 1)
+    low = None
+    if na is not None:
+        low = round(max(net_cash or 0, 0) + max(na - max(cash or 0, 0), 0) * 0.5, 1) if cash is not None else round(na * 0.6, 1)
+    pos = [v for v in eps[-5:] if v > 0]
+    high = round(sum(pos) / len(pos) * 15 * sh / 1e8 + max(net_cash or 0, 0), 1) if pos and sh else None
+    val_comment = []
+    if mc:
+        if low is not None:
+            val_comment.append(f"厳しめに見た価値 {num(low)}億円は、時価総額 {num(mc)}億円の{low / mc:.1f}倍。" + ("会社の財産より安く売られています。" if low > mc else ""))
+        if high is not None:
+            val_comment.append(f"ふつうの評価（PER15倍）なら {num(high)}億円で、時価総額の{high / mc:.1f}倍。")
+        if low is not None and high is not None:
+            val_comment.append("本の例（かつや）は「悪くても2倍、よければ6倍以上」でした。2倍以上の余地があるかが目安です。")
+
+    # ---- 7 投資判断(本の7項目を数字で A〜E)
+    ratings = [
+        ["収益力から見た割安性", grade(per if per and per > 0 else None, (8, 12, 16, 25), reverse=True) or ("E" if eps and eps[-1] < 0 else "—"), (f"PER {num(per)}倍（低いほど割安。ふつうは15倍前後）" if per and per > 0 else "いまは赤字のため PER で測れない")],
+        ["資産から見た割安性", grade(pbr, (0.5, 0.8, 1.0, 1.5), reverse=True) or "—", f"PBR {num(pbr, 2)}倍（1倍未満なら財産より安い）"],
+        ["成長性", grade(g_sales, (0.15, 0.10, 0.05, 0.0)) or "—", f"売上の成長率 年{pct(g_sales)}（10%以上で成長企業）"],
+        ["財務健全性", grade(er, (0.6, 0.4, 0.3, 0.2)) or "—", f"自己資本比率 {pct(er)}・流動比率 {pct(cur_ratio, 0)}"],
+        ["収益性", grade(om, (0.15, 0.10, 0.05, 0.0)) or "—", f"営業利益率 {pct(om)}・ROE {pct(roe)}"],
+        ["事業素質", ("A" if losses == 0 and om and om >= 0.10 else "B" if losses == 0 else "C" if losses == 1 else "D" if losses <= 3 else "E") if eps else "—", f"EPS の赤字 {losses}回・利益の安定さ"],
+        ["株主重視姿勢", (grade(total_yield, (0.06, 0.04, 0.025, 0.01)) if mc else None) or "—", f"配当利回り {pct(dy)}＋自社株買い（3期平均）{pct(bb_yield)}"],
+    ]
+    if ratings[3][1] in "ABCD" and ratings[3][1] != "—" and cur_ratio is not None and cur_ratio < 1:
+        ratings[3][1] = chr(ord(ratings[3][1]) + 1)  # 流動比率100%未満は1段下げる
+
+    # ---- 危ない会社のサイン(○ = 当てはまらない、× = 当てはまる)
+    def sig(safe, label, memo):
+        return [label, "—" if safe is None else ("○" if safe else "×"), memo]
+
+    inv, rec = yrs(BS.get("inventory", {}), 2), yrs(BS.get("receivables", {}), 2)
+    grow = sales_last / sales5[-2] if sales_last and sales5[-2] else None
+    inv_ok = None if not (inv[0] and inv[1] and grow) else inv[1] / inv[0] <= grow * 1.2
+    rec_ok = None if not (rec[0] and rec[1] and grow) else rec[1] / rec[0] <= grow * 1.2
+    shv = [v for v in yrs(y.get("shares") or {}) if v]
+    danger = [
+        sig(None if cur_ratio is None else cur_ratio >= 0.8, "流動負債が流動資産よりずっと多い", f"流動比率 {pct(cur_ratio, 0)}"),
+        sig(None if er is None else er > 0.2, "自己資本比率が20%以下", pct(er)),
+        sig(None if na is None else na > 0, "純資産がマイナス（債務超過）", f"純資産 {num(na)}億円"),
+        sig(inv_ok, "在庫が売上よりずっと速く増えている", "前期→当期" if inv_ok is not None else "データなし"),
+        sig(rec_ok, "売掛金が売上よりずっと速く増えている", "前期→当期" if rec_ok is not None else "データなし"),
+        sig(None if not any(v is not None for v in ocf5) else all(v is None or v >= 0 for v in ocf5),
+            "営業キャッシュフローがマイナスの年がある", "直近5期: " + "・".join(num(v) for v in ocf5) + "億円"),
+        sig(None if len(shv) < 2 else shv[-1] <= shv[0] * 1.05, "増資で株の数が増えている",
+            f"直近5期で {(shv[-1] / shv[0] - 1) * 100:+.1f}%" if len(shv) >= 2 else "データなし"),
+    ]
+
+    good = [f"{x[0]}（{x[1]}）" for x in ratings if x[1] in ("A", "B")]
+    bad = [f"{x[0]}（{x[1]}）" for x in ratings if x[1] in ("D", "E")]
+    strengths = [f"{x[0]}が{x[1]}：{x[2]}" for x in ratings if x[1] in ("A", "B")]
+    if net_cash is not None and mc and net_cash > mc * 0.5:
+        strengths.append(f"ネットキャッシュ {num(net_cash)}億円が時価総額の半分以上ある")
+    weaknesses = [f"{x[0]}が{x[1]}：{x[2]}" for x in ratings if x[1] in ("D", "E")]
+    weaknesses += [f"危ない会社のサイン「{x[0]}」に当てはまる（{x[2]}）" for x in danger if x[1] == "×"]
+    if d.get("top_holder") and (d.get("float_ratio") or 1) < 0.3:
+        weaknesses.append(f"自由に売買される株が少ない（筆頭株主 {d['top_holder']}）。大事なことを大株主が決められる会社です。")
+
+    # ---- 8 総括(90秒で話せる長さ)
+    summ = [f"{name}は、{sector + 'の' if sector else ''}会社です。"]
+    if sales_last is not None:
+        summ.append(f"売上は約{num(sales_last, 0)}億円" + (f"で、本業のもうけは売上の{pct(om, 0)}" if om is not None else "") + "。")
+    if good:
+        summ.append("本の通信簿で良いのは " + "・".join(good) + "。")
+    if bad:
+        summ.append("弱いのは " + "・".join(bad) + "。")
+    if any(x[1] == "×" for x in danger):
+        summ.append("危ない会社のサインに当てはまるものがあるので、理由を必ず確かめましょう。")
+    if any(x[1] == "A" for x in ratings):
+        summ.append("著者は「どれか1つでもAがあれば良い材料」と言っています。あとは、なぜ安いのか・これからのびるのかを、決算資料や実際のお店・商品を見て自分の言葉で説明できるかがポイントです。")
+    else:
+        summ.append("Aの項目がないので、買う理由は数字の外（新しい商品・出店の余地・業界の変化など）で見つける必要があります。")
+
+    return {
+        "name": name, "catch": catch, "history": y.get("history") or [],
+        "business": y.get("business") or "", "policy": y.get("policy") or "", "risks": y.get("risks") or "",
+        "performance": "".join(perf), "statements": "".join(notes),
+        "indicators": ind,
+        "valuation": {"low": low, "high": high,
+                      "method": "厳しめ＝清算価値の目安（ネットキャッシュ＋現金以外の純資産の半分。急いで財産を売ると安くなるため）。強気＝直近5期の黒字の年の平均EPS×PER15倍（ふつうの評価）×株数＋ネットキャッシュ。",
+                      "comment": "".join(val_comment)},
+        "ratings": ratings, "strengths": strengths, "weaknesses": weaknesses, "danger": danger,
+        "rivals": riv, "summary": "".join(summ),
+        "sources": [x for x in [
+            ["有価証券報告書（EDINET）" + (f" 書類ID {y['doc_id']}" if y.get("doc_id") else ""), "https://disclosure2.edinet-fsa.go.jp/"] if y.get("doc_id") else None,
+            ["株探（決算・キャッシュフローの推移）", f"https://kabutan.jp/stock/finance?code={d['c']}"],
+            ["IR BANK（長期の業績）", f"https://irbank.net/{d['c']}"],
+        ] if x],
+    }
+
+
+# ================================================================ チャート(資産バリュー株選出と同じ)
+
+def make_chart(d, r, sbi, sbi_date, monthly):
+    if not r or not d.get("price"):
+        return None
+    x = {"c": d["c"], "n": d["n"], "mc": d["mc"], "pdate": d["price_date"], "price": round(d["price"], 1)}
+    bps = d.get("bps") or ((r.get("dt") or {}).get("b") or [None])[-1]
+    ch = av.build_chart(x, r, monthly, bps or 0, av.margin_of(d["c"], sbi, sbi_date))
+    if not bps:
+        ch["bps"] = ch["bps"][:-1]
+    return ch
+
+
+# ================================================================ 書き出す
+
+def update_index():
+    items = []
+    for f in sorted(REPORTS.glob("*.json")):
+        rep = load(f)
+        if not rep:
+            continue
+        w = rep.get("writeup") or {}
+        items.append({"c": rep["c"], "n": rep["n"], "sector": rep["data"].get("sector", ""), "date": rep["date"],
+                      "catch": w.get("catch", ""), "ratings": [x[1] for x in w.get("ratings", [])],
+                      "price_at": rep.get("price_at"), "price": rep["data"].get("price")})
+    items.sort(key=lambda x: (x["date"], x["c"]), reverse=True)
+    doc = {"updated": NOW.strftime("%Y-%m-%d %H:%M"), "reports": items}
+    (DATA / "index.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def refresh(rep, sbi, sbi_date, scr, tse, monthly):
+    """文章はそのまま、株価とチャートだけ新しくする。"""
+    code, d = rep["c"], rep["data"]
+    b = sbi.get(code) or {}
+    if b.get("price"):
+        price, pdate = float(b["price"]), sbi_date
+        t = tse.get(code)
+        if t and t[0] >= pdate:
+            pdate, price = t
+        d.update(price=price, price_date=pdate,
+                 mc=round(b["mcap"] * price / float(b["price"]) / 100, 1) if b.get("mcap") else d.get("mc"))
+    m = monthly.get(code)
+    if m or not rep.get("chart"):
+        rep["chart"] = make_chart(d, scr.get(code), sbi, sbi_date, m or [])
+    elif d.get("price"):  # 年末株価を取れなければ、前のチャートに現在値だけ差し替える
+        rep["chart"]["p"] = rep["chart"]["p"][:-1] + [[d["price_date"], round(d["price"], 1)]]
+        rep["chart"]["cur"] = round(d["price"], 1)
+    rep["refreshed"] = NOW.strftime("%Y-%m-%d %H:%M")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("codes", nargs="+")
-    ap.add_argument("--no-llm", action="store_true", help="Claude を呼ばずに数字だけ集める(試すとき用)")
+    ap.add_argument("codes", nargs="*")
+    ap.add_argument("--refresh", action="store_true", help="作ったレポート全部の株価とチャートだけ新しくする")
     a = ap.parse_args()
     REPORTS.mkdir(parents=True, exist_ok=True)
+    sbi_doc = av.load_json(av.SBI)
+    sbi, sbi_date = av.sbi_rows(sbi_doc), sbi_doc["as_of"]
+    scr = {r["c"]: r for r in av.load_json(av.SCREEN)["rows"]}
+    tse = av.load_tse()
+    sectors = (load(SECTORS, {}) or {}).get("map", {})
+
+    codes = []
+    for c in a.codes:
+        c = c.strip().upper().removesuffix(".T")
+        if re.fullmatch(r"[0-9][0-9A-Z]{3}", c):
+            codes.append(c)
+        else:
+            log(f"{c}: 4けたの証券コードではないのでとばします")
+    if a.refresh:
+        codes = [f.stem for f in sorted(REPORTS.glob("*.json"))]
     done = []
-    for code in a.codes:
-        code = code.strip().upper().removesuffix(".T")
-        if not re.fullmatch(r"[0-9][0-9A-Z]{3}", code):
-            print(f"{code}: 4けたの証券コードではないのでとばします", file=sys.stderr)
+    monthly = av.fetch_year_prices(codes) if codes else {}
+    for code in codes:
+        path = REPORTS / f"{code}.json"
+        if a.refresh:
+            rep = load(path)
+            if rep:
+                refresh(rep, sbi, sbi_date, scr, tse, monthly)
+                path.write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
             continue
-        data = gather(code)
-        print(f"{code} {data['n']}: 数字を集めました(財務諸表 {', '.join(data['statements']) or 'なし'})")
-        writeup = None if a.no_llm else ask_claude(data)
+        d = gather(code, sbi, sbi_date, scr, tse, sectors)
         rep = {
-            "c": code, "n": (writeup or {}).get("name") or data["n"], "date": NOW.strftime("%Y-%m-%d"),
-            "made": NOW.strftime("%Y-%m-%d %H:%M"), "model": None if a.no_llm else MODEL,
-            "data": data, "writeup": writeup,
+            "c": code, "n": d["n"], "date": NOW.strftime("%Y-%m-%d"), "made": NOW.strftime("%Y-%m-%d %H:%M"),
+            "price_at": d.get("price"), "data": d, "writeup": write(d, rivals(code, scr, sbi, sectors, d.get("mc"))),
+            "chart": make_chart(d, scr.get(code), sbi, sbi_date, monthly.get(code, [])),
         }
-        (REPORTS / f"{code}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
-        update_index(rep)
-        done.append(f"{code} {rep['n']}")
-    Path("summary.txt").write_text("・".join(done), encoding="utf-8")
-    if not done:
+        path.write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+        done.append(f"{code} {d['n']}")
+        print(f"{code} {d['n']}: レポートを作りました(有報 {'OK' if d.get('yuho') else 'なし: ' + str(d.get('yuho_error'))})")
+    update_index()
+    Path("summary.txt").write_text("・".join(done) or "株価・チャート更新", encoding="utf-8")
+    if a.codes and not a.refresh and not done:
         raise SystemExit("レポートを1つも作れませんでした")
 
 

@@ -1,11 +1,11 @@
-name: 企業分析レポート 作成・3銘柄更新
+name: 企業分析レポート 作成・株価更新
 
 on:
   # ページの「作成指示」(request-company-report.yml、Issue 経由)から codes つきで起動
   workflow_dispatch:
     inputs:
       codes:
-        description: "レポートを作る証券コード(スペース区切り)。空なら3銘柄とチャートの作り直しだけ"
+        description: "レポートを作る証券コード(スペース区切り)。空なら作ったレポートの株価とチャートを新しくするだけ"
         required: false
         default: ""
       issue:
@@ -13,7 +13,7 @@ on:
         required: false
         default: ""
   schedule:
-    # 東証の取引終了後: 平日 16:45・20:45 JST に、いまの株価で3銘柄とチャートを作り直す
+    # 東証の取引終了後: 平日 16:45・20:45 JST に、作ったレポートの株価とチャートを新しくする
     - cron: "45 7 * * 1-5"
     - cron: "45 11 * * 1-5"
   push:
@@ -27,7 +27,7 @@ on:
       - .github/workflows/update-company-report.yml
 
 permissions:
-  contents: write # レポートと picks.json をコミットする
+  contents: write # レポートをコミットする
   actions: write # 更新後に Pages のデプロイを起動する
   issues: write # 作成指示の Issue に結果を書いて閉じる
 
@@ -38,7 +38,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,25 +46,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r company-report/scripts/requirements.txt -r cyclical-value/scripts/requirements.txt
-      - name: レポートを作る(Claude)
-        id: report
+      - run: pip install -r company-report/scripts/requirements.txt
+      - name: レポートを作る
         if: inputs.codes != ''
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # 有価証券報告書の本文(沿革・事業の内容・5期の経営指標)を読む。ほかのアプリと共用のキー(無料)
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
           CODES: ${{ inputs.codes }}
-        run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::error::リポジトリの Secrets に ANTHROPIC_API_KEY がありません(Settings → Secrets and variables → Actions)"
-            exit 1
-          fi
-          # shellcheck disable=SC2086
-          python company-report/scripts/make_report.py $CODES
-      - name: 3銘柄とチャートを作り直す
+        # shellcheck disable=SC2086
+        run: python company-report/scripts/make_report.py $CODES
+      - name: 株価とチャートを新しくする
+        if: inputs.codes == ''
         env:
-          # PR では数字の読み込みだけ確かめる
+          # PR では読み込みだけ確かめる
           SKIP_PRICES: ${{ github.event_name == 'pull_request' && '1' || '' }}
-        run: python company-report/scripts/select_picks.py
+        run: python company-report/scripts/make_report.py --refresh
       - name: データをコミット
         id: commit
         if: github.event_name != 'pull_request'
@@ -99,6 +95,6 @@ jobs:
             gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "レポートができました。1〜3分でページに出ます。$links"
             gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
           else
-            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "レポートを作れませんでした。ログ: $RUN (ANTHROPIC_API_KEY が未設定のときもここで止まります)"
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "レポートを作れませんでした。ログ: $RUN"
             gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason "not planned"
           fi

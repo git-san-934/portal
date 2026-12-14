@@ -53,7 +53,7 @@ on:
       - "S&P500 PER更新" # update-sp500-per.yml
       - "収益バリュー株選出 データ更新" # update-earnings-value.yml
       - "シクリカルバリュー株選出 データ更新" # update-cyclical-value.yml
-      - "企業分析レポート 作成・3銘柄更新" # update-company-report.yml
+      - "企業分析レポート 作成・株価更新" # update-company-report.yml
 
 permissions:
   actions: write # 失敗したジョブをやり直す

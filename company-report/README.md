@@ -3,20 +3,9 @@
 ページ: https://git-san-934.github.io/portal/company-report/
 
 銘柄(証券コードか会社名)を入れて「作成指示」を押すと、投資本 PART5「企業分析レポートの書き方」の8項目でレポートを作り、
-このページに足していきます。書いたレポートの中から、シクリカルバリュー株投資(PART4)の考え方で3銘柄を選び、
-資産バリュー株選出・シクリカルバリュー株選出と同じ年足チャートで並べます。
+このページに足していきます。チャートは資産バリュー株選出(`asset-value/`)と同じ形です。**お金はかかりません**(有料 API を使いません)。
 
 本の解説ドキュメント: https://claude.ai/artifact/QiNjntagPKyRvkSAKFztpV
-
-## 最初にやること(1回だけ)
-
-1. Anthropic の API キーを用意する(https://platform.claude.com の API Keys)。
-2. このリポジトリの Settings → Secrets and variables → Actions → New repository secret で、
-   名前 `ANTHROPIC_API_KEY`、値に API キーを入れて保存する。
-
-キーが無いと、作成指示の Issue に「レポートを作れませんでした」と書いて閉じます。
-費用の目安は1社あたり100円前後(Claude Opus 5.5・Web 検索10回まで。調べる量で変わります)。
-モデルは環境変数 `REPORT_MODEL` で変えられます。
 
 ## しくみ
 
@@ -24,47 +13,58 @@
 ページの「作成指示」 → GitHub の Issue 作成画面(タイトル「企業分析レポートを作成: 5949 3315」)
   → request-company-report.yml(所有者が作った Issue だけ受け付け、4けたのコードを最大5社取り出す)
   → update-company-report.yml(codes つき)
-       1. scripts/make_report.py   数字を集め、Claude にレポートを書いてもらう → data/reports/<コード>.json・data/index.json
-       2. scripts/select_picks.py  レポートの会社から3銘柄を選び、チャートを作る → data/picks.json
-       3. コミット → Pages を再デプロイ → Issue にリンクを書いて閉じる
+       scripts/make_report.py <コード>  → data/reports/<コード>.json・data/index.json
+       コミット → Pages を再デプロイ → Issue にリンクを書いて閉じる
 ```
 
-`update-company-report.yml` は平日 16:45・20:45 にも動き、いまの株価で3銘柄とチャートだけを作り直します(Claude は呼びません)。
+`update-company-report.yml` は平日 16:45・20:45 にも動き、作ったレポートの株価とチャートだけを新しくします(`--refresh`、文章はそのまま)。
 
-## レポートの中身(本の8項目)
+## 材料(すべて無料。ポータルにある有価証券報告書のデータを優先)
 
-| 項目 | 数字(機械で集める) | 文章(Claude) |
-|---|---|---|
-| 1 会社名 | 株価・時価総額・PBR・PER・筆頭株主 | 正式名・ひとこと |
-| 2 沿革と事業内容 | — | 年表・事業の説明・セグメント(Web で調べる) |
-| 3 業績推移 | 売上高・営業利益・純利益の棒グラフ(売上と利益は本のとおり別グラフ)、10期の EPS | 流れの説明 |
-| 4 財務諸表の要約 | 損益計算書・貸借対照表・キャッシュフロー計算書(4期)、10期の EPS・配当・BPS | 急に変わった年とその理由 |
-| 5 財務指標 | 自己資本比率・ROE など | 健全性・収益性・成長性の表 |
-| 6 企業価値 | 時価総額 | 厳しめ・強気の価値と計算方法 |
-| 7 投資判断 | — | 7項目 A〜E、強み・弱み、「危ない会社」のサイン、ライバル比較 |
-| 8 総括 | — | 90秒で話せるまとめ |
-| おまけ: シクリカルバリューで見ると | ふるい・A/B/C のチェック・目標株価の目安 | 候補/見送り/対象外、チェックリスト、黒字に戻る根拠、売る条件 |
+| 材料 | どこから |
+|---|---|
+| 10期の EPS・配当・BPS・自己資本比率・キャッシュフロー・自社株買い | `float-screen/data/screen.json`(銘柄スクリーニング。有報から作ったデータ) |
+| 有報の書類ID | `ad-watch/data/edinet_docs.json`(広告費ウォッチの控え。無い会社は EDINET の書類一覧を直近400日さかのぼる) |
+| 沿革・事業の内容・経営方針・事業等のリスク・主要な経営指標等の推移(5期)・貸借対照表 | その有報を EDINET API の CSV(type=5)で読む。キーは Secrets の `EDINET_API_KEY`(ほかのアプリと共用) |
+| 株価・時価総額・PER・PBR・信用残 | `sbi-screener/data/latest.json`(取引終了後は東証株価データベースの終値) |
+| 業種 | `cyclical-value/data/sectors.json` |
+| チャートの年末株価 | yfinance |
 
-数字の表とグラフは Claude に作らせず、集めたデータをそのまま出します(作り話の数字が入らないように)。
-材料は `sbi-screener/data/latest.json`(株価・時価総額・信用残)、`float-screen/data/screen.json`(有報の10期データ)、
-`cyclical-value/data/sectors.json`(業種)、yfinance(4期の財務諸表)。Claude は最新の決算資料・沿革・ニュースを Web で調べ、`sources` に URL を残します。
+有報を読めなかったとき(キーが無い・EDINET が止まっている)は、銘柄スクリーニングの数字だけでレポートを作ります。
 
-## 3銘柄の選び方(`scripts/select_picks.py`)
+## レポートの中身(本の8項目)と、文章のつくり方
 
-1. レポートで「対象外」(景気で赤字と黒字をくり返す会社ではない)とした会社は外す
-2. 「候補」と判断した会社 → 機械のふるいに残る会社 → A いま赤字・B 戻れば2倍以上・C 自己資本比率40%以上 の合格数
-   → チェックリストの ○ の数 → 目標までの余地、の順に並べて上から3社
+AI は使わず、数字を本のチェック表の目安にあてはめて、決まった言い回しで書きます(`write()`)。
 
-ふるい・目標株価(10年の最高 EPS × PER 8倍)・チャートは `cyclical-value/scripts/select_cyclical.py` の定数と関数をそのまま使います。
-選んだ3銘柄が変わったら `data/picks.json` の `history` に日付ごとに残します。
+| 項目 | 中身 |
+|---|---|
+| 1 会社名 | 正式名・証券コード・株価・時価総額・PBR・PER・筆頭株主 |
+| (チャート) | 資産バリュー株選出と同じ年足チャート・信用残 |
+| 2 沿革と事業内容 | 有報の「沿革」の表・「事業の内容」・経営方針・事業等のリスク |
+| 3 業績推移 | 売上高と利益の棒グラフ(本のとおり別々)・10期の EPS。成長率を「10%以上で成長企業」と比べる |
+| 4 財務諸表の要約 | 主要な経営指標等の推移(5期)・貸借対照表・10期の1株データ。1年で3割以上動いた年を書き出す |
+| 5 財務指標 | 健全性(自己資本比率・流動比率・ネットキャッシュ)・収益性(営業利益率・ROE・ROA)・成長性 |
+| 6 企業価値 | 厳しめ=ネットキャッシュ+現金以外の純資産の半分、強気=直近5期の黒字の年の平均 EPS×PER15倍×株数+ネットキャッシュ。時価総額と比べる |
+| 7 投資判断 | 7項目を A〜E(下の表)・強み・弱み・「危ない会社」のサイン7つ・同じ業種で時価総額の近い4社との比較 |
+| 8 総括 | A/B と D/E の項目、危ないサインの有無から90秒で話せるまとめ |
+
+| 評価項目 | 何で決めるか | A | B | C | D | E |
+|---|---|---|---|---|---|---|
+| 収益力から見た割安性 | PER | 8倍以下 | 12以下 | 16以下 | 25以下 | それ以上・赤字 |
+| 資産から見た割安性 | PBR | 0.5倍以下 | 0.8以下 | 1.0以下 | 1.5以下 | それ以上 |
+| 成長性 | 売上の年あたり成長率(5期) | 15%以上 | 10%以上 | 5%以上 | 0%以上 | マイナス |
+| 財務健全性 | 自己資本比率(流動比率100%未満は1段下げ) | 60%以上 | 40%以上 | 30%以上 | 20%以上 | それ未満 |
+| 収益性 | 営業利益率 | 15%以上 | 10%以上 | 5%以上 | 0%以上 | 赤字 |
+| 事業素質 | 10期の EPS の赤字回数 | 0回かつ営業利益率10%以上 | 0回 | 1回 | 2〜3回 | 4回以上 |
+| 株主重視姿勢 | 配当利回り+自社株買い(3期平均)÷時価総額 | 6%以上 | 4%以上 | 2.5%以上 | 1%以上 | それ未満 |
+
+目安を変えるときは `make_report.py` の `write()` と、この表・ページの「どうやって作っているの？」を同じに直してください。
 
 ## 手で動かすとき
 
 ```sh
-pip install -r company-report/scripts/requirements.txt -r cyclical-value/scripts/requirements.txt
-export ANTHROPIC_API_KEY=...            # または ant auth login
+pip install -r company-report/scripts/requirements.txt
+export EDINET_API_KEY=...   # 無くても動く(有報の本文なし)
 python company-report/scripts/make_report.py 5949
-python company-report/scripts/select_picks.py
-# Claude を呼ばず数字だけ集めて試すとき
-SKIP_PRICES=1 python company-report/scripts/make_report.py --no-llm 5949
+python company-report/scripts/make_report.py --refresh
 ```

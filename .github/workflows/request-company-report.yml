@@ -43,7 +43,7 @@ jobs:
           OK: ${{ job.status == 'success' && steps.codes.outputs.codes != '' }}
         run: |
           if [ "$OK" = "true" ]; then
-            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "${CODES} の企業分析レポートを作り始めました。1社5〜10分ほどでページに出ます。終わったらここにお知らせして閉じます。"
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "${CODES} の企業分析レポートを作り始めました。3〜5分でページに出ます。終わったらここにお知らせして閉じます。"
           else
             gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "レポート作成を始められませんでした(タイトルに4けたの証券コードがあるか、Actions のログを確認してください)。"
             gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason "not planned"
