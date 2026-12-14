@@ -72,3 +72,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/run-workflow-with-retry.sh update-earnings-value.yml main
+      # 新しい株価でシクリカルバリュー株のふるいとチャートを作り直す(cyclical-value/)
+      - name: シクリカルバリュー株を作り直す
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/run-workflow-with-retry.sh update-cyclical-value.yml main

@@ -1,0 +1,38 @@
+name: シクリカルバリュー株選出 手動更新
+
+# シクリカルバリュー株選出の「今すぐ更新」を押すと、更新依頼の Issue を作る画面が開く。
+# リポジトリ所有者がその Issue を作ったときだけ、データ更新(update-cyclical-value.yml)を起動して Issue を閉じる。
+# (ページから直接 Actions を動かすにはトークンが要るため、ほかのアプリの「今すぐ更新」と同じ仕組みにしている)
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write # 結果をコメントして Issue を閉じる
+  actions: write # データ更新を起動する
+
+jobs:
+  request:
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      startsWith(github.event.issue.title, 'シクリカルバリュー株を更新')
+    runs-on: ubuntu-latest
+    steps:
+      - name: データ更新を起動
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-cyclical-value.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: 結果をコメントして閉じる
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          OK: ${{ job.status == 'success' }}
+        run: |
+          if [ "$OK" = "true" ]; then
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "シクリカルバリュー株のふるいとチャートの作り直しを始めました。3〜5分でページに反映されます。"
+            gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
+          else
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "作り直しを始められませんでした。Actions のログを確認してください。"
+            gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason "not planned"
+          fi
