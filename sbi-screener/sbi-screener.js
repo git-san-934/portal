@@ -7,9 +7,14 @@
  *   const sbi = await SbiScreener.load();          // いちばん新しい日
  *   const sbi = await SbiScreener.load("2026-12-14"); // 日付を指定
  *   sbi.asOf          // "2026-12-14"(データの日付)
+ *
+ * 項目の違う CSV(株価指標・信用残・時価総額など)を何種類取り込んでも、銘柄コードで1つにまとまっています。
  *   sbi.rows          // [{code:"1301", name:"極洋", market:"東P", price:4635, per:8.05, ...}, ...]
  *   sbi.get("7203")   // 銘柄コードで1銘柄(無ければ null)
  *   sbi.fields        // {per:"PER(倍)", ...} 項目の日本語名
+ *   sbi.fieldAsOf     // {per:"2026-12-14", margin_buy:"2026-12-12", ...} 項目ごとのデータの日付
+ *                     //  (その日に入れなかった CSV の項目は、前の日の値で補っている)
+ *   sbi.sources       // その日に取り込んだ CSV の一覧 [{file, uploaded_at, count, cols}]
  *   await SbiScreener.dates() // 保存されている日付の一覧(古い順)
  *
  * 値が取れなかった項目は null です。
@@ -44,6 +49,8 @@
       source: doc.source,
       count: doc.count,
       fields: doc.fields,
+      fieldAsOf: doc.field_as_of || {},
+      sources: doc.sources || [],
       cols: cols,
       rows: rows,
       byCode: byCode,

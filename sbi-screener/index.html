@@ -51,14 +51,20 @@
     <h2 style="font-size:1.05rem;margin:0">毎日の更新のしかた</h2>
     <ol>
       <li>SBI証券のスクリーナーで条件を開き、CSV をダウンロードする(ファイル名は変えなくて大丈夫)</li>
-      <li>下の「CSV をアップロード」を押し、開いた GitHub の画面にファイルをドラッグして「Commit changes」</li>
+      <li>下の「CSV をアップロード」を押し、開いた GitHub の画面にファイルをドラッグして「Commit changes」。項目の違う CSV(株価指標・信用残・時価総額など)は何個でも、まとめて入れて大丈夫です</li>
       <li>1〜2分で自動的に変換され、このページと各アプリに反映されます</li>
     </ol>
     <p style="margin:.75rem 0 0">
       <a class="btn" href="https://github.com/git-san-934/portal/upload/main/sbi-screener/inbox" target="_blank" rel="noopener">CSV をアップロード</a>
       <a class="btn sub" href="https://github.com/git-san-934/portal/actions/workflows/update-sbi-screener.yml" target="_blank" rel="noopener">取り込みの進み具合</a>
-      <a class="btn sub" href="data/latest.csv" download>元の CSV</a>
+      <a class="btn sub" href="data/latest.csv" download>まとめた CSV</a>
     </p>
+  </section>
+
+  <section class="card" id="srcbox" hidden>
+    <h2 style="font-size:1.05rem;margin:0">取り込んだ CSV</h2>
+    <div class="tbl" style="max-height:none;margin-top:.5rem"><table id="src"><thead><tr><th>ファイル</th><th>取り込み</th><th>銘柄数</th><th>項目</th></tr></thead><tbody></tbody></table></div>
+    <p class="muted" id="carry"></p>
   </section>
 
   <section>
@@ -86,8 +92,8 @@
 <script src="sbi-screener.js"></script>
 <script>
 (function () {
-  var SHOW = ["code","name","market","price","chg_pct","per","pbr","roe","earn_yield","eps","bps","value","value_avg","margin_buy","margin_sell","margin_ratio","fy_month"];
-  var LABEL = { code:"コード", name:"銘柄名", market:"市場", price:"株価", chg_pct:"前日比%", per:"PER", pbr:"PBR", roe:"ROE%", earn_yield:"益回り%",
+  var SHOW = ["code","name","market","price","chg_pct","mcap","per","pbr","roe","div_yield","earn_yield","eps","bps","value","value_avg","margin_buy","margin_sell","margin_ratio","fy_month"];
+  var LABEL = { code:"コード", name:"銘柄名", market:"市場", price:"株価", chg_pct:"前日比%", mcap:"時価総額(百万)", div_yield:"配当利回り%", per:"PER", pbr:"PBR", roe:"ROE%", earn_yield:"益回り%",
     eps:"EPS", bps:"BPS", value:"売買代金(千円)", value_avg:"平均売買代金", margin_buy:"信用買残", margin_sell:"信用売残", margin_ratio:"信用倍率", fy_month:"決算月" };
   var data, cols, sortKey = "value", sortDir = -1;
   var $ = function (id) { return document.getElementById(id); };
@@ -137,6 +143,17 @@
     $("status").innerHTML = "<span>データの日付 <b>" + esc(d.asOf) + "</b></span>" +
       "<span>" + d.count + " 銘柄</span><span class='muted'>取り込み " + esc(d.uploadedAt || "") + "</span>" +
       (days >= 3 ? "<span class='stale'>" + days + "日前のデータです</span>" : "");
+    if (d.sources.length) {
+      $("srcbox").hidden = false;
+      $("src").tBodies[0].innerHTML = d.sources.map(function (s) {
+        var names = s.cols.filter(function (k) { return ["code","name","market","chg"].indexOf(k) < 0; })
+          .map(function (k) { return LABEL[k] || d.fields[k] || k; }).join("・");
+        return "<tr><td>" + esc(s.file) + "</td><td>" + esc(s.uploaded_at) + "</td><td>" + s.count + "</td><td style='white-space:normal;text-align:left'>" + esc(names) + "</td></tr>";
+      }).join("");
+      var old = Object.keys(d.fieldAsOf).filter(function (k) { return d.fieldAsOf[k] !== d.asOf; });
+      $("carry").textContent = old.length ? "この日の CSV に無かった項目は前の日の値です: " +
+        old.map(function (k) { return (LABEL[k] || d.fields[k] || k) + "(" + d.fieldAsOf[k] + ")"; }).join("、") : "";
+    }
     Array.from(new Set(d.rows.map(function (r) { return r.market; }))).forEach(function (m) {
       var o = document.createElement("option"); o.value = o.textContent = m; $("mkt").appendChild(o);
     });
