@@ -67,6 +67,15 @@
     .mg .v { font-size: 1.15rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
     .mg .d { color: var(--text-sub); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
     .mg .asof { grid-column: 1 / -1; color: var(--text-sub); font-size: 0.78rem; }
+    .refresh { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+    .reload-btn, .refresh-btn {
+      border: 1px solid var(--accent); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.9rem;
+      cursor: pointer; text-decoration: none; font-family: inherit;
+    }
+    .reload-btn { background: var(--accent); color: var(--accent-text); }
+    .reload-btn:disabled { opacity: 0.6; cursor: wait; }
+    .refresh-btn { background: var(--card-bg); color: var(--accent); }
+    .refresh-note { font-size: 0.8rem; }
   </style>
 </head>
 <body>
@@ -75,6 +84,11 @@
       <a class="back" href="./?tab=cap">← 自社株買い比率</a>
       <h1>自社株買い×増収の小型株 PERバンドチャート</h1>
       <p class="note" id="cond"></p>
+      <p class="refresh">
+        <button type="button" class="reload-btn" id="reload">最新データを読み込む</button>
+        <a class="refresh-btn" id="refresh" target="_blank" rel="noopener">今すぐ更新</a>
+      </p>
+      <p class="note refresh-note">「最新データを読み込む」はページを開いたまま最新のデータを取り直します。「今すぐ更新」は GitHub の画面が開くので「Create」を押すと、5分ほどで現在値（と時価総額・最低PER線からの乖離率・並び順）と信用残・空売り残を取り直します（GitHub へのログインが必要です。ふだんは平日の夕方に自動更新）。EPS・PER・自社株買い額などの決算データは変わりません。</p>
       <p class="note">並び順は「現在の株価が最低PERの線（直近期のEPS×過去10年の最低PER）より何%下にあるか」の順です。マイナスが大きいほど、過去10年で最も低い評価よりさらに安い水準です。</p>
       <div class="legend"><span class="lp">株価（年末終値・右端は現在値）</span><span class="lh">EPS×最高PER</span><span class="ll">EPS×最低PER</span><span class="lb">自社株買い額（決算期ごと・右軸、億円）</span></div>
       <p class="note">横軸の下の数字は、決算期ごとの1株配当（円、株式分割調整後）です。その下は信用取引の買い残・売り残（東証「銘柄別信用取引残高」の直近値、株数）と約1か月前からの増減、機関の空売り残（東証「空売り残高報告」で発行済株式の0.5%以上を空売りしている機関の合計。機関投資家の買い残は公表されていません）です。空売り残高報告は動きがあった日にだけ出るため、取得を始めた2026年12月より前から動きのないポジションは含まれません。</p>
@@ -218,17 +232,34 @@
     }).join("");
   }
 
-  fetch("data/growth_charts.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
-    $("cond").textContent = "対象：" + d.cond + "の" + d.rows.length + "社（" + d.updated + "時点）。";
-    rows = d.rows.map((r, i) => Object.assign(r, { rank: i + 1 }));
-    render();
-    // 信用取引残高は GitHub Actions が平日に更新する別ファイル。無くてもチャートは出す
-    fetch("data/growth_margin.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))
-      .then((m) => { if (m) { margin = m; render(); } }).catch(() => {});
-    fetch("data/growth_short.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))
-      .then((m) => { if (m) { short = m; render(); } }).catch(() => {});
-  }).catch(() => { $("list").innerHTML = '<p class="note">データを読み込めませんでした。</p>'; });
+  function load() {
+    const btn = $("reload");
+    btn.disabled = true;
+    // 現在値は GitHub Actions が平日に更新する(update-growth-prices.yml)
+    const charts = fetch("data/growth_charts.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
+      $("cond").textContent = "対象：" + d.cond + "の" + d.rows.length + "社（" + d.updated + "時点）。"
+        + (d.price_date ? "現在値は" + d.price_date + "の終値。" : "");
+      rows = d.rows.map((r, i) => Object.assign(r, { rank: i + 1 }));
+      render();
+    }).catch(() => { $("list").innerHTML = '<p class="note">データを読み込めませんでした。</p>'; });
+    // 信用取引残高・空売り残は GitHub Actions が平日に更新する別ファイル。無くてもチャートは出す
+    const mg = fetch("data/growth_margin.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))
+      .then((m) => { if (m) margin = m; }).catch(() => {});
+    const sh = fetch("data/growth_short.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))
+      .then((m) => { if (m) short = m; }).catch(() => {});
+    charts.then(() => Promise.all([mg, sh])).then(() => { if (rows.length) render(); })
+      .finally(() => { btn.disabled = false; });
+  }
+
   $("q").addEventListener("input", render);
+  $("reload").addEventListener("click", load);
+  // 「今すぐ更新」: 更新依頼の Issue を作る画面を開く。所有者が作ると Actions が株価と信用残を取り直す
+  // (.github/workflows/request-growth-update.yml)
+  $("refresh").href = "https://github.com/git-san-934/portal/issues/new?" + new URLSearchParams({
+    title: "自社株買い×増収の小型株を更新",
+    body: "自社株買い×増収の小型株 PERバンドチャートの「今すぐ更新」から作成。\n\nこのまま「Create」(または「Submit new issue」)を押すと、5分ほどで現在値と信用残・空売り残を取り直してページを更新します。反映後にページの「最新データを読み込む」を押してください。",
+  });
+  load();
 })();
 </script>
 </body>
