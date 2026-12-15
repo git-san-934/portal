@@ -342,10 +342,11 @@
       <p class="note" style="padding:0 0.75rem 0.5rem">${esc(e.by || "")}・株価は${esc(e.price_src || "")}。表の数字は選んだ日の値、チャートは最新のデータです。</p></div>
       <div class="hist-charts" style="padding:0 0.5rem"></div>
     </details>`).join("");
-    // 過去の項目のチャートは開いたときに描く(いちばん新しい項目は上の「今回の3銘柄」と同じなので描かない)
+    // チャートは開いたときに描く(履歴が増えても重くならないように)。収益バリュー株選出と同じく、
+    // いちばん新しい項目も含めて、選んだ日ごとに銘柄のチャートを残す
     const draw = (d) => {
       const box = d.querySelector(".hist-charts");
-      if (box.dataset.done || d.dataset.i === "0") return;
+      if (box.dataset.done) return;
       box.dataset.done = "1";
       const e = es[+d.dataset.i];
       box.innerHTML = e.picks.filter((x) => CH[x.c]).map((x, j) => card(CH[x.c], x, `${e.date.slice(5).replace("-", "/")}の${j + 1}`, "h" + d.dataset.i + "_", false)).join("");
