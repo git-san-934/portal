@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T17:47+09:00",
- "report_date": "2026-12-15",
+ "generated_at": "2026-12-16T01:06+09:00",
+ "report_date": "2026-12-16",
  "days": [
   {
    "date": "2026-12-15",
@@ -16406,18 +16406,6 @@
      "time": "08:50"
     }
    ]
-  },
-  {
-   "date": "2026-09-16",
-   "items": [
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx",
-     "name": "業態別の日銀当座預金残高（8月）",
-     "url": "https://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx",
-     "time": "17:00"
-    }
-   ]
   }
  ],
  "categories": [
@@ -18918,7 +18906,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-15T17:47+09:00",
+  "checked_at": "2026-12-16T01:06+09:00",
   "counts": {
    "new": 0,
    "unchanged": 134,
