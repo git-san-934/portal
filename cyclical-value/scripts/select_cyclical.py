@@ -29,6 +29,7 @@ SBIスクリーナーの CSV を取り込んだ直後と、ページの「今す
 """
 
 import csv
+import importlib.util
 import io
 import json
 import os
@@ -58,6 +59,12 @@ JPX_LIST_URL = os.environ.get(
 JPX_URL = "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xls"
 JST = timezone(timedelta(hours=9))
 NOW = datetime.now(JST)
+
+# 収益バリュー株選出(earnings-value/)と同じ形のチャート(EPS×最高/最低PER・純資産・自社株買い)も、
+# 銘柄ごとに2つめのチャートとして出す。データの作り方は向こうの build_chart をそのまま使う
+_spec = importlib.util.spec_from_file_location("select_earnings", ROOT / "earnings-value" / "scripts" / "select_earnings.py")
+ev = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(ev)
 
 # 本に出てくる「昔からある、どの会社でも中身があまり変わらない(コモディティ)」業界と、
 # 景気の波で利益が大きく上下する業界(東証33業種の名前)
@@ -269,8 +276,21 @@ def margin_of(c, sbi, sbi_date):
     return m
 
 
-def build_chart(c, name, price, pdate, mc, r, monthly, margin, sales):
-    """年末株価・決算期ごとの EPS(棒)・目標株価・配当のチャート用データ。"""
+def build_ev_chart(c, name, price, pdate, mc, r, monthly, bps):
+    """収益バリュー株選出と同じ形のチャート用データ(年末株価・EPS×最高/最低PER・純資産・自社株買い・配当)。
+    信用残は1つめのチャートの下に出すので入れない。赤字の期は EPS×PER の線が途切れる。"""
+    x = {"c": c, "n": name, "mc": mc, "pdate": pdate, "price": round(price, 1)}
+    ch = ev.build_chart(x, r, monthly, bps or 0, None)
+    if not bps:  # 今の BPS がわからないときは、純資産の線の右端(現在)を付けない
+        ch["bps"] = ch["bps"][:-1]
+    for k in ("margin", "epsl", "eps", "mc"):
+        ch.pop(k, None)
+    return ch
+
+
+def build_chart(c, name, price, pdate, mc, r, monthly, margin, sales, bps=None):
+    """年末株価・決算期ごとの EPS(棒)・目標株価・配当のチャート用データ。
+    ev に収益バリュー株選出と同じ形のチャート用データ(build_ev_chart)も入れる。"""
     dt = r.get("dt") or {}
     ys, eps, dps = (dt.get(k) or [] for k in ("y", "e", "d"))
     fy_dates = [month_end(y.replace(".", "-")) for y in ys]
@@ -293,6 +313,7 @@ def build_chart(c, name, price, pdate, mc, r, monthly, margin, sales):
         "per_lo": r2(min(pers)) if pers else None, "per_hi": r2(max(pers)) if pers else None,
         "psr": r2(mc / sales) if mc and sales else None, "sales": sales,
         "margin": margin, "note": note,
+        "ev": build_ev_chart(c, name, price, pdate, mc, r, monthly, bps),
     }
 
 
@@ -340,11 +361,18 @@ def main():
             ch.update(cur=round(price, 1), pdate=pdate, mc=mc, margin=margin_of(c, sbi, sbi_date))
             ch["up"] = r2(ch["target"] / price) if ch.get("target") else None
             ch["psr"] = r2(mc / ch["sales"]) if mc and ch.get("sales") else None
+            if ch.get("ev"):
+                e = dict(ch["ev"])
+                e["p"] = e["p"][:-1] + [[pdate, round(price, 1)]]
+                e["cur"] = round(price, 1)
+                e["dev"] = round(price / e["line"] - 1, 4) if e.get("line") else None
+                ch["ev"] = e
             ch.pop("stale", None)
             charts[c] = ch
             continue
         charts[c] = build_chart(c, b.get("name") or r["n"], price, pdate, mc, r, monthly.get(c, []),
-                                margin_of(c, sbi, sbi_date), sales_of.get(c))
+                                margin_of(c, sbi, sbi_date), sales_of.get(c),
+                                bps=b.get("bps") or ((r.get("dt") or {}).get("b") or [None])[-1])
         charts[c]["sec"] = sectors.get(c, "")
 
     doc = {

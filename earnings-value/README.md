@@ -30,6 +30,9 @@
 (SBI と同じ日以降の終値があれば差し替え)、`float-screen/data/screen.json`(有報の営業利益率・ROA・自己資本比率・ネットキャッシュ・営業利益の伸び・10期の推移)、
 チャートの年末株価は yfinance。
 
+チャートの描き方は `chart.js`(シクリカルバリュー株選出 `cyclical-value/` の各銘柄の2つめのチャートでも使う)。
+データは `scripts/select_earnings.py` の `build_chart`(シクリカルバリュー株選出の `select_cyclical.py` も読み込んで使う)。
+
 | 項目 | もとのデータ |
 |---|---|
 | 営業利益率 | screen.json `om` |

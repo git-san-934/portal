@@ -47,7 +47,7 @@
 | ファイル | 中身 | 誰が書くか |
 |---|---|---|
 | `data/picks.json` | 選んだ3銘柄と次点の記録。選んだ日ごとに1件。理由・気をつけること・売る条件・チェックリストの結果・調べた資料つき。数字は選んだ日の値のまま残す | 人 / Claude |
-| `data/latest.json` | 最新の結果。`rows` がふるいに残った全銘柄(チェック結果つき)、`chart_by_code` が `picks.json` に出てくる全銘柄のチャート(毎回最新のデータで作り直す) | Actions |
+| `data/latest.json` | 最新の結果。`rows` がふるいに残った全銘柄(チェック結果つき)、`chart_by_code` が `picks.json` に出てくる全銘柄のチャート(毎回最新のデータで作り直す)。各銘柄の `ev` は2つめのチャート(収益バリュー株選出と同じ形)のデータ | Actions |
 | `data/sectors.json` | 銘柄コード → 東証33業種。取れなかったときのための控え | Actions |
 
 材料は `sbi-screener/data/latest.json`(株価・時価総額・信用残)、tse-price-db の `data/latest.json`(SBI と同じ日以降の終値があれば差し替え)、

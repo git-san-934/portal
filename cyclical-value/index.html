@@ -114,6 +114,8 @@
     .m-o { color: var(--up); } .m-x { color: var(--down); } .m-t { color: #b8860b; }
     .src { margin: 0.2rem 0 0 1.2rem; }
     .src a { color: var(--accent); }
+    .evh { font-size: 0.85rem; font-weight: 600; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+    .legend.evl { margin: 0.25rem 0 0; font-size: 0.78rem; gap: 0.3rem 0.8rem; }
     .sum { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem 0.75rem; font-size: 0.9rem; margin-bottom: 0.9rem; }
   </style>
 </head>
@@ -144,6 +146,7 @@
     <div id="sum"></div>
     <div class="legend"><span class="lp">株価（年末終値・右端は現在値）</span><span class="lt">目標株価の目安（10年の最高EPS×PER8倍）</span><span class="le">1株利益 EPS（黒字・右軸、円）</span><span class="ln">EPS（赤字）</span></div>
     <p class="note">棒グラフが上下にゆれているほど「景気の波で赤字と黒字をくり返す」会社です。赤い棒（赤字）のあとに青い株価が赤い点線（目標）よりずっと下にあるほど、戻ったときの値上がり余地が大きいことになります。横軸の下の数字は決算期ごとの1株配当（円）です。</p>
+    <p class="note">各銘柄の2つめのチャートは、<a href="../earnings-value/">収益バリュー株選出</a>と同じ形です。オレンジと緑の点線は「その年の利益（EPS）×過去10年でいちばん高い／低いPER」、紫の破線は1株あたり純資産、灰色の棒は自社株買い額（右軸、億円）です。赤字の年は利益がマイナスなので点線が途切れます。</p>
     <div id="top"><p class="note">読み込み中...</p></div>
 
     <h2 class="sec">ふるいに残った銘柄</h2>
@@ -158,6 +161,7 @@
     <p class="note">選んだ日ごとに、3銘柄と次点を残しています。表の株価は選んだ日の値、チャートは最新のデータです。</p>
     <div id="hist"><p class="note">読み込み中...</p></div>
   </div>
+<script src="../earnings-value/chart.js"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -258,6 +262,7 @@
     const dev = up == null ? "" : `<span class="dev ${up > 0 ? "above" : "below"}">目標まで ${up >= 0 ? "+" : ""}${(up * 100).toFixed(0)}%</span>`;
     const warns = (r.note || []).slice();
     if (c.clipped) warns.push("目標の線は枠外");
+    const evc = evChart(r.ev, pre);
     if (r.stale) warns.push("今のデータに無いため、前に作ったチャートのまま");
     const pd = (r.pdate || (r.p.length ? r.p[r.p.length - 1][0] : "")).slice(5).replace("-", "/");
     const meta = `株価 ${yen(r.cur)}円（${pd}）・時価総額 約${r.mc == null ? "—" : yen(r.mc)}億円` +
@@ -280,8 +285,20 @@
         ${since}${more}
         ${warns.length ? `<p class="warn">※${warns.map(esc).join("／")}</p>` : ""}
         ${c.svg}
+        ${evc}
         ${marginRows(r.margin)}
       </section>`;
+  }
+
+  // 2つめのチャート: 収益バリュー株選出(earnings-value/)と同じ形。描き方は ../earnings-value/chart.js を共用する
+  function evChart(e, pre) {
+    if (!e || !e.p || !e.p.length) return "";
+    const c = EarningsValueChart.chart(e, "ev" + pre);
+    const hl = e.hi != null ? `・過去10年のPER ${e.lo}〜${e.hi}倍（黒字の期だけ）` : "・黒字の期がないため PER の線はなし";
+    const w = c.clipped ? `<p class="warn">※PERの線の一部は枠外</p>` : "";
+    return `<p class="evh">収益バリュー株選出と同じ形のチャート${hl}</p>
+        <div class="legend evl">${EarningsValueChart.LEGEND}</div>${w}
+        ${c.svg}`;
   }
 
   const entries = () => ((P && P.entries) || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1));

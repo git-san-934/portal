@@ -13,12 +13,14 @@ on:
     branches: [main]
     paths:
       - cyclical-value/scripts/**
+      - earnings-value/scripts/select_earnings.py # 2つめのチャートのデータはここの build_chart で作る
       - cyclical-value/data/picks.json
       - float-screen/data/screen.json
       - .github/workflows/update-cyclical-value.yml
   pull_request:
     paths:
       - cyclical-value/scripts/**
+      - earnings-value/scripts/select_earnings.py # 2つめのチャートのデータはここの build_chart で作る
       - cyclical-value/data/picks.json
       - .github/workflows/update-cyclical-value.yml
 
