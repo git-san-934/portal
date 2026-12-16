@@ -2,14 +2,16 @@
 (() => {
   const id = new URLSearchParams(location.search).get("id") || "";
   // 米国・中国・台湾・EU・ASEAN(台湾からの輸入の系列は無い)。EU・ASEAN は加盟国の合計
-  const hit = id.match(/^ESTAT_TRADE_(EX|IM)_(USA|CHINA|TAIWAN|EU|ASEAN)(_YOY)?$/);
+  // 輸出総額・輸入総額のページ(ESTAT_TRADE_EXPORTS/IMPORTS)は全世界(ALL)
+  const total = id.match(/^ESTAT_TRADE_(EXPORTS|IMPORTS)(_YOY)?$/);
+  const hit = total ? [id, total[1].slice(0, 2), "ALL", total[2]] : id.match(/^ESTAT_TRADE_(EX|IM)_(USA|CHINA|TAIWAN|EU|ASEAN)(_YOY)?$/);
   if (!hit) return;
   const im = hit[1] === "IM";
-  const country = { USA: "304", CHINA: "105", TAIWAN: "106", EU: "EU", ASEAN: "ASEAN" }[hit[2]];
+  const country = { USA: "304", CHINA: "105", TAIWAN: "106", EU: "EU", ASEAN: "ASEAN", ALL: "ALL" }[hit[2]];
   const yoy = !!hit[3];
   const flow = im ? "輸入" : "輸出";
   const file = im ? "trade_goods_im_by_country.json" : "trade_goods_by_country.json";
-  const partner = (cname) => (im ? `${cname}からの輸入` : `${cname}向け輸出`);
+  const partner = (cname) => (country === "ALL" ? `${flow}全体` : im ? `${cname}からの輸入` : `${cname}向け輸出`);
   const { el, fmtMonth, fmtVal } = MultiLine;
   const $ = (x) => document.getElementById(x);
   const estatLink = () => {
