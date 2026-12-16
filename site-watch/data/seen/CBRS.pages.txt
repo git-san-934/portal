@@ -24,12 +24,14 @@ https://inference-docs.cerebras.ai/dedicated/overview
 https://inference-docs.cerebras.ai/dedicated/predicted-outputs
 https://inference-docs.cerebras.ai/integrations
 https://inference-docs.cerebras.ai/models/choose-a-model
+https://inference-docs.cerebras.ai/models/inkling-2-small
 https://inference-docs.cerebras.ai/quickstart
 https://inference-docs.cerebras.ai/resources/designing-for-cerebras
 https://inference-docs.cerebras.ai/resources/openai
 https://inference-docs.cerebras.ai/support/change-log
 https://inference-docs.cerebras.ai/support/deprecation
 https://inference-docs.cerebras.ai/support/error
+https://inference-docs.cerebras.ai/support/preview-releases
 https://inference-docs.cerebras.ai/support/rate-limits
 https://investors.cerebras.ai/
 https://investors.cerebras.ai/corporate-governance/board-of-directors
@@ -69,6 +71,7 @@ https://status.cerebras.ai/uptime
 https://trust.cerebras.ai/
 https://www.cerebras.ai/
 https://www.cerebras.ai/ai-model-services
+https://www.cerebras.ai/author/andrewcerebras-net
 https://www.cerebras.ai/author/atharva-talpade
 https://www.cerebras.ai/author/daniel-kim
 https://www.cerebras.ai/author/emily-chen
@@ -109,6 +112,7 @@ https://www.cerebras.ai/blog/gemma-4-on-cerebras-the-fastest-inference-is-now-mu
 https://www.cerebras.ai/blog/generating-beautiful-uis
 https://www.cerebras.ai/blog/genomics-in-unparalleled-resolution-cerebras-wafer-scale-cluster-trains-large-language-models-on-the-full-covid-genome-sequence
 https://www.cerebras.ai/blog/getting-the-most-out-of-gpt-5-6-sol-terra-and-luna
+https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production
 https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance
 https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world
 https://www.cerebras.ai/blog/how-alphasense-uses-fast-inference-to-make-agentic-research-interactive
@@ -175,6 +179,7 @@ https://www.cerebras.ai/customer-spotlights/national-energy-technology-laborator
 https://www.cerebras.ai/customer-spotlights/openai
 https://www.cerebras.ai/customer-spotlights/psc
 https://www.cerebras.ai/customer-spotlights/totalenergies
+https://www.cerebras.ai/glossary/what-is-the-fastest-ai-inference-platform
 https://www.cerebras.ai/inference
 https://www.cerebras.ai/join-us
 https://www.cerebras.ai/news/hugging-face-partners-with-cerebras-to-give-developers-access-to-industry-s-fastest-ai-inference

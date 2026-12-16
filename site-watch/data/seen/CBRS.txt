@@ -377,6 +377,7 @@ https://www.cerebras.ai/author/joyce-er
 https://www.cerebras.ai/author/juliec
 https://www.cerebras.ai/author/kartik-malunjkar
 https://www.cerebras.ai/author/ker-lee-yap
+https://www.cerebras.ai/author/manuel-monge
 https://www.cerebras.ai/author/michael-james
 https://www.cerebras.ai/author/mike-gao
 https://www.cerebras.ai/author/naor-penso
@@ -388,6 +389,7 @@ https://www.cerebras.ai/author/omar-siage
 https://www.cerebras.ai/author/quentin-anthony
 https://www.cerebras.ai/author/rebeccal
 https://www.cerebras.ai/author/rob-schreiber
+https://www.cerebras.ai/author/ryan-loney
 https://www.cerebras.ai/author/sarah-chieng
 https://www.cerebras.ai/author/sarah-su
 https://www.cerebras.ai/author/sebastian-duerr
@@ -496,6 +498,7 @@ https://www.cerebras.ai/blog/generating-beautiful-uis
 https://www.cerebras.ai/blog/genomics-in-unparalleled-resolution-cerebras-wafer-scale-cluster-trains-large-language-models-on-the-full-covid-genome-sequence
 https://www.cerebras.ai/blog/getting-started-with-pytorch-bert-models-on-the-cerebras-cs-2-system
 https://www.cerebras.ai/blog/getting-the-most-out-of-gpt-5-6-sol-terra-and-luna
+https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production
 https://www.cerebras.ai/blog/glaxosmithkline-and-cerebras-are-advancing-the-state-of-the-art-in-ai-for-drug-discovery
 https://www.cerebras.ai/blog/glm
 https://www.cerebras.ai/blog/glm-4-7
