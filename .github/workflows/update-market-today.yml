@@ -3,6 +3,7 @@ name: 今日の株式市場まとめ更新
 # ポータルのいちばん上「今日の株式市場」欄(market-today/data/summary.json)を作り直す。
 # 東京市場の取引が終わる 15:30 のあとに動かす。材料のデータはほかのアプリが夕方〜夜に順に
 # 取りに行くので(日経平均PER: 15:44〜20:24、日銀統計の新着: 18:30)、何回か作り直す。
+# 需給データ(裁定買い残など)は、日経平均PER の更新が遅れても新しくなるよう毎回ここでも取り直す。
 # 中身が変わらなければコミットしない。
 on:
   schedule:
@@ -42,7 +43,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q "yfinance>=0.2.54"
+      - run: pip install -q "yfinance>=0.2.54" xlrd openpyxl
+      # 裁定買い残・日経平均VI・信用評価損益率は日経平均PER アプリの sentiment.json から読む。
+      # その更新(update-nikkei-per.yml)が GitHub 側の遅れでなかなか動かない日があるので、
+      # ここでも JPX などから直接取り直してから作る。取り直した sentiment.json はコミットしない
+      # (日経平均PER アプリの更新と同じファイルを書き換えてぶつからないように。あちらが動けば同じ値が入る)。
+      # 取れなくても、今ある sentiment.json でまとめは作る
+      - name: 需給データを取り直す
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python nikkei-per/scripts/fetch_sentiment.py
       # PR では作れるかの確認だけ行い、コミット・デプロイはしない
       - name: まとめを作る(確認のみ)
         if: github.event_name == 'pull_request'
@@ -57,6 +68,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 取り直した sentiment.json は使い終わったので元に戻す(残っていると push 前の取り込みができない)
+          git checkout -- nikkei-per/data/sentiment.json
           git add market-today/data/summary.json
           if git diff --cached --quiet; then
             echo "変更なし"
