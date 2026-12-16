@@ -156,6 +156,7 @@ https://inference-docs.cerebras.ai/resources/openai
 https://inference-docs.cerebras.ai/support/change-log
 https://inference-docs.cerebras.ai/support/deprecation
 https://inference-docs.cerebras.ai/support/error
+https://inference-docs.cerebras.ai/support/policies
 https://inference-docs.cerebras.ai/support/preview-releases
 https://inference-docs.cerebras.ai/support/pricing
 https://inference-docs.cerebras.ai/support/rate-limits

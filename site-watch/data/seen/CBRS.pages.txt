@@ -28,6 +28,7 @@ https://inference-docs.cerebras.ai/quickstart
 https://inference-docs.cerebras.ai/resources/designing-for-cerebras
 https://inference-docs.cerebras.ai/resources/openai
 https://inference-docs.cerebras.ai/support/change-log
+https://inference-docs.cerebras.ai/support/deprecation
 https://inference-docs.cerebras.ai/support/error
 https://inference-docs.cerebras.ai/support/rate-limits
 https://investors.cerebras.ai/
