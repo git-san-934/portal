@@ -413,7 +413,9 @@ def _write_by_country(items, raw, qraw, refetched=False):
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
 
 # 国別概況品別表（国 × 概況品、年ごとに1ファイル約3MB）。概況品コード → 品目名は2025年の主要商品別表の金額と照合して確認
+# tclass2: 000001013199 = 輸出、000001013200 = 輸入（概況品コードの体系は輸出と輸入で別）
 GOODS_COUNTRY = "tstat=000001013141&tclass1=000001013198&tclass2=000001013199&tclass3val=0"
+GOODS_COUNTRY_IM = "tstat=000001013141&tclass1=000001013198&tclass2=000001013200&tclass3val=0"
 GOODS_JA = {
     "3": "鉱物性燃料", "50101": "有機化合物", "507": "医薬品", "515": "プラスチック", "603": "ゴム製品", "606": "紙類・同製品",
     "607": "織物用糸・繊維製品", "609": "非金属鉱物製品", "611": "鉄鋼", "613": "非鉄金属", "615": "金属製品",
@@ -425,18 +427,37 @@ GOODS_JA = {
     "70503": "自動車", "70505": "自動車の部分品", "7050701": "二輪自動車", "70511": "航空機類", "7051301": "船舶",
     "81101": "科学光学機器", "81301": "写真用・映画用材料",
 }
+# 輸入の概況品（税関「概況品コード表 2026年1月版（輸入）」の品名。重ならない中・小分類を選び、米中台の輸入の約8割をカバー）
+GOODS_JA_IM = {
+    "003": "肉類", "007": "魚介類", "009": "穀物類", "011": "果実・野菜", "103": "たばこ", "20307": "大豆",
+    "207": "木材", "21501": "鉄鉱石", "21505": "非鉄金属鉱", "21507": "非鉄金属くず", "30101": "石炭",
+    "30301": "原粗油", "30303": "石油製品", "3050101": "液化石油ガス", "3050103": "液化天然ガス",
+    "50101": "有機化合物", "50103": "無機化合物", "507": "医薬品", "509": "精油・香料・化粧品", "515": "プラスチック",
+    "603": "ゴム製品", "605": "木製品", "607": "紙類・同製品", "609": "織物用糸・繊維製品", "611": "非金属鉱物製品",
+    "613": "鉄鋼", "615": "非鉄金属", "617": "金属製品", "70101": "原動機", "7010505": "電算機類（含周辺機器）",
+    "7010507": "電算機類の部分品", "70119": "加熱用・冷却用機器", "70121": "ポンプ・遠心分離機", "70131": "半導体等製造装置",
+    "70301": "重電機器", "70303": "電気回路等の機器", "70304": "絶縁電線・ケーブル", "70305": "音響・映像機器",
+    "70307": "通信機", "70309": "家庭用電気機器", "70311": "半導体等電子部品", "70313": "電気計測機器",
+    "70501": "自動車", "70503": "自動車の部分品", "70505": "航空機類", "803": "家具", "805": "バッグ類",
+    "807": "衣類・同附属品", "809": "はき物", "81101": "科学光学機器", "81307": "プラスチック製品", "81309": "がん具・遊戯用具",
+}
 GOODS_BY_COUNTRY = os.path.join(os.path.dirname(csv_path("ESTAT", "x")), "trade_goods_by_country.json")
+GOODS_BY_COUNTRY_IM = os.path.join(os.path.dirname(csv_path("ESTAT", "x")), "trade_goods_im_by_country.json")
+GOODS_SIDES = {"EX": (GOODS_COUNTRY, GOODS_JA, GOODS_BY_COUNTRY, "輸出"),
+               "IM": (GOODS_COUNTRY_IM, GOODS_JA_IM, GOODS_BY_COUNTRY_IM, "輸入")}
 
 
-def trade_goods(countries):
-    """国ごとに主な品目（GOODS_JA）の月次輸出額（億円）を trade_goods_by_country.json に蓄積する。
+def trade_goods(countries, side="EX"):
+    """国ごとに主な品目（輸出は GOODS_JA、輸入は GOODS_JA_IM）の月次の金額（億円）を
+    trade_goods_by_country.json（輸出）・trade_goods_im_by_country.json（輸入）に蓄積する。
     初回は HS_FIRST_YEAR 以降、普段は直近2年。"""
-    first = not os.path.exists(GOODS_BY_COUNTRY)
-    base = TRADE_BASE.replace("tstat=000001013137&", "") + GOODS_COUNTRY
+    query, names, path, label = GOODS_SIDES[side]
+    first = not os.path.exists(path)
+    base = TRADE_BASE.replace("tstat=000001013137&", "") + query
     page = get(base).decode("utf-8", "replace")
     years = sorted(set(re.findall(r"year=(\d{4})0&(?:amp;)?month=(\d{8})", page)))
     years = [ym for ym in years if int(ym[0]) >= HS_FIRST_YEAR] if first else years[-2:]
-    old = {} if first else json.load(open(GOODS_BY_COUNTRY, encoding="utf-8"))
+    old = {} if first else json.load(open(path, encoding="utf-8"))
     data = {c: {g: dict(v) for g, v in old.get("countries", {}).get(c, {}).items()} for c in countries}
     months = set(old.get("months", []))
     for y, m in years:
@@ -457,16 +478,16 @@ def trade_goods(countries):
                     g.pop(d, None)
         for r in rows:
             c, g = r[3].strip(), r[2].strip("' ")
-            if c in data and g in GOODS_JA:
+            if c in data and g in names:
                 for d, i in zip(ms, vcol):
                     v = int(r[i] or 0)
                     if v:
                         data[c].setdefault(g, {})[d] = round(v / 1e5, 1)
-    res = {"_note": "財務省 貿易統計 国別概況品別表（輸出、億円、0の月は省略）。countries[国コード][概況品コード][YYYY-MM]",
-           "names": GOODS_JA, "country_names": {c: COUNTRY_JA.get(c, c) for c in countries},
+    res = {"_note": f"財務省 貿易統計 国別概況品別表（{label}、億円、0の月は省略）。countries[国コード][概況品コード][YYYY-MM]",
+           "side": side, "names": names, "country_names": {c: COUNTRY_JA.get(c, c) for c in countries},
            "months": sorted(months),
            "countries": {c: {g: dict(sorted(v.items())) for g, v in sorted(gs.items()) if v} for c, gs in data.items()}}
-    with open(GOODS_BY_COUNTRY, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -590,10 +611,12 @@ def trade(rawdir):
             out[s["code"]] = {d: str(round(v / 1e5, nd)) for d, v in x.items()}  # 千円 → 億円
     goods_countries = json.load(open(os.path.join(ROOT, "series.json"), encoding="utf-8")).get("trade_goods_countries", [])
     if goods_countries:
-        try:  # 国別の品目内訳が作れなくても、系列の取り込みは続ける
-            trade_goods(goods_countries)
-        except Exception as e:
-            SIDE_ERRORS.append(f"ESTAT 貿易統計（国別の品目内訳 trade_goods_by_country.json）: {type(e).__name__}: {e}")
+        for side in GOODS_SIDES:
+            try:  # 国別の品目内訳が作れなくても、系列の取り込みは続ける
+                trade_goods(goods_countries, side)
+            except Exception as e:
+                SIDE_ERRORS.append(f"ESTAT 貿易統計（国別の品目内訳 {os.path.basename(GOODS_SIDES[side][2])}）: "
+                                   f"{type(e).__name__}: {e}")
     if wanted and not any(out.values()):
         raise RuntimeError("貿易統計の表に対象の品目・地域が見つからない")
     return out

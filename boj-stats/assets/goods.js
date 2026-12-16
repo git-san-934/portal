@@ -1,10 +1,15 @@
-// 国別の輸出系列のページに、その国向けの主な品目(直近12か月の輸出額が大きい順に5つ)の推移を出す
+// 国別の輸出・輸入系列のページに、その国との主な品目(直近12か月の金額が大きい順に5つ)の推移を出す
 (() => {
   const id = new URLSearchParams(location.search).get("id") || "";
-  const hit = id.match(/^ESTAT_TRADE_EX_(USA|CHINA|TAIWAN)(_YOY)?$/);
+  // 輸出は米国・中国・台湾、輸入は米国・中国(台湾からの輸入の系列は無い)
+  const hit = id.match(/^ESTAT_TRADE_(EX|IM)_(USA|CHINA|TAIWAN)(_YOY)?$/);
   if (!hit) return;
-  const country = { USA: "304", CHINA: "105", TAIWAN: "106" }[hit[1]];
-  const yoy = !!hit[2];
+  const im = hit[1] === "IM";
+  const country = { USA: "304", CHINA: "105", TAIWAN: "106" }[hit[2]];
+  const yoy = !!hit[3];
+  const flow = im ? "輸入" : "輸出";
+  const file = im ? "trade_goods_im_by_country.json" : "trade_goods_by_country.json";
+  const partner = (cname) => (im ? `${cname}からの輸入` : `${cname}向け輸出`);
   const { el, fmtMonth, fmtVal } = MultiLine;
   const $ = (x) => document.getElementById(x);
   const estatLink = () => {
@@ -17,7 +22,7 @@
   const COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)"];
   let avg = 1;
 
-  fetch(`pipeline/data/trade_goods_by_country.json?t=${Date.now()}`)
+  fetch(`pipeline/data/${file}?t=${Date.now()}`)
     .then((r) => r.json())
     .then((data) => {
       const goods = data.countries[country] || {};
@@ -31,7 +36,7 @@
       if (!top.length) return;
       const calc = MultiLine.series(months);
       const cname = data.country_names[country] || country;
-      $("goods-sub").textContent = `${cname}向け輸出の上位5品目(直近12か月の金額順)・${yoy ? "前年同月比" : "輸出額"}`;
+      $("goods-sub").textContent = `${partner(cname)}の上位5品目(直近12か月の金額順)・${yoy ? "前年同月比" : `${flow}額`}`;
       $("goods-panel").hidden = false;
 
       const d = months[months.length - 1];
@@ -42,12 +47,12 @@
           months: ms,
           lines: top.map((g, i) => ({ name: data.names[g] || g, color: COLORS[i], val: (d) => val(g, d) })),
           yoy,
-          label: `${cname}向け輸出の主な品目`,
+          label: `${partner(cname)}の主な品目`,
         });
         $("goods-note").replaceChildren(
           `直近5年。${avg === 3 ? "3か月の平均(前年比は3か月合計どうし)。" : ""}` +
           (yoy ? "極端な値は軸の端で切っています。" : "単位は億円。") +
-          `表は${fmtMonth(d)}の輸出額と前年同月比、「3か月」は直近3か月合計の前年比。出典: 財務省 貿易統計 国別概況品別表、`, estatLink(), "。");
+          `表は${fmtMonth(d)}の${flow}額と前年同月比、「3か月」は直近3か月合計の前年比。出典: 財務省 貿易統計 国別概況品別表(${flow})、`, estatLink(), "。");
 
         const tbl = $("goods-table");
         const head = el("tr");
