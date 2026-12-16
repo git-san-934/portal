@@ -50,6 +50,8 @@
   主な品目（fetch_estat.py GOODS_JA、概況品コード）の月次輸出額を data/trade_goods_by_country.json に蓄積。ページ側は assets/goods.js。
 - 2026-12-17: 国別の輸入系列ページ（米国・中国）にも主な品目の内訳。国別概況品別表（輸入、tclass2=000001013200）から
   輸入の概況品（fetch_estat.py GOODS_JA_IM、輸出とは別のコード体系）の月次輸入額を data/trade_goods_im_by_country.json に蓄積。
+- 2026-12-17: EU・ASEAN も輸出・輸入とも品目の内訳。国別概況品別表の加盟国の値を合計（fetch_estat.py GOODS_GROUPS）。
+  英国は 2020-01 まで EU、東ティモールは 2025-11 から ASEAN に含め、貿易概況の地域別の総額と一致することを確認。
 
 日次の当座預金残高速報やオペ結果は日銀本体サイト（www.boj.or.jp）の個別ページ公表で、APIには月次しか無いため未対応。
 長期金利（財務省の国債金利CSV）や株価は日銀統計外なので、必要なら別ソースとして追加する。

@@ -1,11 +1,11 @@
 // 国別の輸出・輸入系列のページに、その国との主な品目(直近12か月の金額が大きい順に5つ)の推移を出す
 (() => {
   const id = new URLSearchParams(location.search).get("id") || "";
-  // 輸出は米国・中国・台湾、輸入は米国・中国(台湾からの輸入の系列は無い)
-  const hit = id.match(/^ESTAT_TRADE_(EX|IM)_(USA|CHINA|TAIWAN)(_YOY)?$/);
+  // 米国・中国・台湾・EU・ASEAN(台湾からの輸入の系列は無い)。EU・ASEAN は加盟国の合計
+  const hit = id.match(/^ESTAT_TRADE_(EX|IM)_(USA|CHINA|TAIWAN|EU|ASEAN)(_YOY)?$/);
   if (!hit) return;
   const im = hit[1] === "IM";
-  const country = { USA: "304", CHINA: "105", TAIWAN: "106" }[hit[2]];
+  const country = { USA: "304", CHINA: "105", TAIWAN: "106", EU: "EU", ASEAN: "ASEAN" }[hit[2]];
   const yoy = !!hit[3];
   const flow = im ? "輸入" : "輸出";
   const file = im ? "trade_goods_im_by_country.json" : "trade_goods_by_country.json";
@@ -52,6 +52,7 @@
         $("goods-note").replaceChildren(
           `直近5年。${avg === 3 ? "3か月の平均(前年比は3か月合計どうし)。" : ""}` +
           (yoy ? "極端な値は軸の端で切っています。" : "単位は億円。") +
+          (data.groups && data.groups[country] ? `${cname}は加盟国の合計(貿易概況の地域別と同じ範囲)。` : "") +
           `表は${fmtMonth(d)}の${flow}額と前年同月比、「3か月」は直近3か月合計の前年比。出典: 財務省 貿易統計 国別概況品別表(${flow})、`, estatLink(), "。");
 
         const tbl = $("goods-table");

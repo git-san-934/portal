@@ -441,6 +441,29 @@ GOODS_JA_IM = {
     "70501": "自動車", "70503": "自動車の部分品", "70505": "航空機類", "803": "家具", "805": "バッグ類",
     "807": "衣類・同附属品", "809": "はき物", "81101": "科学光学機器", "81307": "プラスチック製品", "81309": "がん具・遊戯用具",
 }
+# 国の合計で見る地域（e-Stat 貿易概況の地域(国)別の EU・ASEAN と同じ範囲。2019〜2026年の総額で一致を確認）。
+# 地域 → (加盟国の国コード, {期間で出入りした国: (最初の月, 最後の月)})。英国は 2020-01 まで EU、東ティモールは 2025-11 から ASEAN
+GOODS_GROUPS = {
+    "EU": (["203", "204", "206", "207", "208", "209", "210", "213", "217", "218", "220", "221", "222", "223",
+            "225", "227", "230", "231", "232", "233", "235", "236", "237", "241", "242", "245", "246"],
+           {"205": ("", "2020-01")}),
+    "ASEAN": (["110", "111", "112", "113", "116", "117", "118", "120", "121", "122"], {"128": ("2025-11", "")}),
+}
+GOODS_GROUP_JA = {"EU": "EU", "ASEAN": "ASEAN"}
+
+
+def _goods_groups(c):
+    """国コード → [(集計先, (最初の月, 最後の月))]。国そのものと、その国を含む地域"""
+    out = [(c, ("", "9999"))]
+    for k, (members, moved) in GOODS_GROUPS.items():
+        if c in members:
+            out.append((k, ("", "9999")))
+        elif c in moved:
+            lo, hi = moved[c]
+            out.append((k, (lo, hi or "9999")))
+    return out
+
+
 GOODS_BY_COUNTRY = os.path.join(os.path.dirname(csv_path("ESTAT", "x")), "trade_goods_by_country.json")
 GOODS_BY_COUNTRY_IM = os.path.join(os.path.dirname(csv_path("ESTAT", "x")), "trade_goods_im_by_country.json")
 GOODS_SIDES = {"EX": (GOODS_COUNTRY, GOODS_JA, GOODS_BY_COUNTRY, "輸出"),
@@ -452,12 +475,14 @@ def trade_goods(countries, side="EX"):
     trade_goods_by_country.json（輸出）・trade_goods_im_by_country.json（輸入）に蓄積する。
     初回は HS_FIRST_YEAR 以降、普段は直近2年。"""
     query, names, path, label = GOODS_SIDES[side]
-    first = not os.path.exists(path)
+    old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    first = not old or any(c not in old.get("country_names", {}) for c in countries)  # 国・地域を足したときも全期間を取り直す
+    if first:
+        old = {}
     base = TRADE_BASE.replace("tstat=000001013137&", "") + query
     page = get(base).decode("utf-8", "replace")
     years = sorted(set(re.findall(r"year=(\d{4})0&(?:amp;)?month=(\d{8})", page)))
     years = [ym for ym in years if int(ym[0]) >= HS_FIRST_YEAR] if first else years[-2:]
-    old = {} if first else json.load(open(path, encoding="utf-8"))
     data = {c: {g: dict(v) for g, v in old.get("countries", {}).get(c, {}).items()} for c in countries}
     months = set(old.get("months", []))
     for y, m in years:
@@ -476,15 +501,22 @@ def trade_goods(countries, side="EX"):
             for g in data[c].values():
                 for d in ms:
                     g.pop(d, None)
+        acc = {}  # (国・地域, 概況品, 月) → 千円。EU・ASEAN は加盟国の合計
         for r in rows:
             c, g = r[3].strip(), r[2].strip("' ")
-            if c in data and g in names:
-                for d, i in zip(ms, vcol):
-                    v = int(r[i] or 0)
-                    if v:
-                        data[c].setdefault(g, {})[d] = round(v / 1e5, 1)
+            if g not in names:
+                continue
+            keys = [(k, rng) for k, rng in _goods_groups(c) if k in data]
+            for d, i in zip(ms, vcol):
+                v = int(r[i] or 0)
+                for k, (lo, hi) in keys:
+                    if v and lo <= d <= hi:
+                        acc[(k, g, d)] = acc.get((k, g, d), 0) + v
+        for (k, g, d), v in acc.items():
+            data[k].setdefault(g, {})[d] = round(v / 1e5, 1)
     res = {"_note": f"財務省 貿易統計 国別概況品別表（{label}、億円、0の月は省略）。countries[国コード][概況品コード][YYYY-MM]",
-           "side": side, "names": names, "country_names": {c: COUNTRY_JA.get(c, c) for c in countries},
+           "side": side, "names": names, "country_names": {c: COUNTRY_JA.get(c, GOODS_GROUP_JA.get(c, c)) for c in countries},
+           "groups": {k: sorted(GOODS_GROUPS[k][0]) for k in countries if k in GOODS_GROUPS},
            "months": sorted(months),
            "countries": {c: {g: dict(sorted(v.items())) for g, v in sorted(gs.items()) if v} for c, gs in data.items()}}
     with open(path, "w", encoding="utf-8") as f:
