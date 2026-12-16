@@ -161,6 +161,170 @@ def html_text(s):
     return re.sub(r"\n\s*\n+", "\n", text).strip(), p.rows
 
 
+DATE_RE = re.compile(r"((?:18|19|20)\d{2}年\s*[0-9０-９]{1,2}月|(?:明治|大正|昭和|平成|令和)\s*[0-9０-９元]{1,2}年\s*[0-9０-９]{1,2}月)")
+
+
+def split_history(text):
+    """「1961年 ７月 設立1968年 ５月 移転…」のように改行のない沿革を、年月ごとの [年月, できごと] に分ける。"""
+    text = re.sub(r"^.*?【沿革】", "", text)
+    ms = list(DATE_RE.finditer(text))
+    out = []
+    for i, m in enumerate(ms):
+        end = ms[i + 1].start() if i + 1 < len(ms) else len(text)
+        ev = text[m.end():end].strip(" 　|、")
+        if ev:
+            out.append([re.sub(r"\s+", "", m.group(1)), ev])
+    return out
+
+
+def fix_history(history):
+    """前の版で1行にまとまってしまった沿革を分け直す。"""
+    if len(history) == 1 and len(DATE_RE.findall(history[0][1])) >= 2:
+        return split_history(history[0][0] + " " + history[0][1])
+    return history
+
+
+# 有報の「事業の内容」を中学生向けにまとめるための言い換え(AI は使わない)
+EASY_WORDS = [
+    ("子会社", "親の会社が株の半分以上を持っていて、実質的に動かしている会社"),
+    ("関連会社", "株を2〜5割くらい持っていて、関係の深い会社"),
+    ("連結", "親の会社と子会社をまとめて1つのグループとして数えること"),
+    ("持分法", "関連会社のもうけのうち、持っている株の割合だけを自分のもうけに足す数え方"),
+    ("セグメント", "会社の仕事を、事業の種類ごとに分けたまとまり"),
+    ("企業集団", "親の会社と子会社・関連会社をあわせたグループ"),
+    ("当社グループ", "この会社と子会社・関連会社をあわせたグループ"),
+    ("工作機械", "金属をけずったり穴をあけたりして、機械の部品をつくる機械（機械をつくる機械）"),
+    ("旋盤", "材料をくるくる回しながら刃物でけずる工作機械"),
+    ("CNC", "コンピューターで動きを細かく決められること"),
+    ("プレス", "金属の板を型ではさんで、強い力で押して形をつくる加工"),
+    ("金型", "同じ形の部品をたくさんつくるための「型」"),
+    ("加工委託", "仕事の一部を、ほかの会社にお願いしてやってもらうこと"),
+    ("委託", "仕事をほかの会社にお願いすること"),
+    ("受託", "ほかの会社から仕事を引き受けること"),
+    ("製造販売", "自分でつくって、自分で売ること"),
+    ("卸売", "メーカーから仕入れて、お店などにまとめて売ること"),
+    ("小売", "お店でお客さんに直接売ること"),
+    ("フランチャイズ", "看板やつくり方を貸して、ほかの人にお店を開いてもらうしくみ"),
+    ("賃貸", "建物や土地を貸して、家賃をもらうこと"),
+    ("不動産", "土地や建物のこと"),
+    ("リース", "機械などを長い期間貸して、使用料をもらうこと"),
+    ("メンテナンス", "売った機械などの点検や修理"),
+    ("OEM", "ほかの会社のブランド名で売られる商品をつくること"),
+    ("半導体", "スマホやパソコンの頭脳になる小さな電子部品"),
+    ("素材", "ものをつくるもとになる材料"),
+    ("ソリューション", "お客さんの困りごとを解決するしくみやサービス"),
+    ("プラットフォーム", "たくさんの人や会社が使う「場」やしくみ"),
+    ("物流", "ものを運んだり、倉庫で預かったりする仕事"),
+    ("統括会社", "その地域のグループ会社をまとめて管理する会社"),
+    ("清算", "会社をたたむための手続き"),
+]
+
+# どうやってお金をかせいでいるか(言葉があれば、やさしい言い方で書く)
+EASY_WAYS = [
+    (r"製造(?:、|及び|・)?販売|製造・販売|製造及び販売", "ものを自分たちでつくって売る"),
+    (r"(?<!製造、)(?<!製造)販売(?!.*製造)", "商品を仕入れたりつくったりして売る"),
+    (r"加工", "ほかの会社からたのまれた部品や材料を加工する"),
+    (r"サービス・メンテナンス|メンテナンス|保守", "売った機械などの点検・修理でもかせぐ"),
+    (r"卸売|卸販売", "メーカーから仕入れてお店などにまとめて売る"),
+    (r"小売|店舗", "お店でお客さんに直接売る"),
+    (r"フランチャイズ", "お店の看板を貸して使用料をもらう"),
+    (r"賃貸|不動産", "土地や建物を貸して家賃をもらう"),
+    (r"リース", "機械などを貸して使用料をもらう"),
+    (r"建設|(?<!加)工事", "建物や道路などをつくる工事を請け負う"),
+    (r"運送|輸送|物流", "ものを運ぶ・預かる"),
+    (r"ソフトウェア|システム開発|情報処理", "コンピューターのしくみ（システム）をつくる"),
+    (r"広告", "広告をのせる場所や広告づくりでかせぐ"),
+    (r"保険", "保険でお金をあずかり、いざというときに払う"),
+    (r"貸付|融資|銀行", "お金を貸して利息をもらう"),
+]
+
+COUNTRIES = ["アメリカ", "米国", "U.S.A", "USA", "メキシコ", "ブラジル", "カナダ", "イギリス", "英国", "ドイツ", "フランス",
+             "オランダ", "イタリア", "スペイン", "ヨーロッパ", "欧州", "EUROPE", "中国", "上海", "広州", "杭州", "大連", "香港",
+             "台湾", "韓国", "タイ", "THAILAND", "ベトナム", "VIETNAM", "インドネシア", "INDONESIA", "マレーシア", "シンガポール",
+             "フィリピン", "インド", "INDIA", "オーストラリア", "MEXICO"]
+COUNTRY_JA = {"米国": "アメリカ", "U.S.A": "アメリカ", "USA": "アメリカ", "MEXICO": "メキシコ", "英国": "イギリス",
+              "EUROPE": "ヨーロッパ", "欧州": "ヨーロッパ", "上海": "中国", "広州": "中国", "杭州": "中国", "大連": "中国",
+              "THAILAND": "タイ", "VIETNAM": "ベトナム", "INDONESIA": "インドネシア", "INDIA": "インド"}
+_ZEN = str.maketrans("０１２３４５６７８９", "0123456789")
+
+
+def easy_business(text, sales=None, employees=None, name=""):
+    """有報の「事業の内容」から、中学生にもわかる「ひとことで言うと」と、仕事の柱・かせぎ方・言葉の説明をつくる。"""
+    if not text:
+        return None
+    t = re.sub(r"^.*?【事業の内容】", "", text).translate(_ZEN)
+    # 1) 何をしている会社か(有報の決まった言い回しから取り出す)
+    main = None
+    for pat in (r"主な事業(?:内容)?として(?!お)、?([^。]{4,80}?)(?:等)?を(?:営んで|行って|展開して)",
+                r"([^。、]{4,60}?)(?:等)?を主な事業(?:内容)?と",
+                r"([^。、]{4,60}?)(?:等)?を主たる事業(?:内容)?と",
+                r"主として([^。]{4,80}?)(?:等)?を(?:営んで|行って)",
+                r"(?:営んで|行って)いる事業は、?([^。]{4,80}?)(?:です|であります)"):
+        m = re.search(pat, t)
+        if m:
+            main = m.group(1).strip("、。 ")
+            break
+    # 2) 仕事の柱(○○事業)
+    pillars = []
+    for m in re.finditer(r"([一-龥ァ-ヶーA-Za-zＡ-Ｚａ-ｚ・]{2,18}?事業)", t):
+        w = re.split(r"会社名|事業内容|内容|名称|及び|並びに|当社|及|並", m.group(1))[-1]
+        w = w.lstrip("・")
+        if len(w) < 4 or "提供" in w:
+            continue
+        if re.match(r"^(当該|主な|主たる|各|同|本|両|全|当|上記|下記|次の|以下|関連する|その他の|こ)", w) or w in pillars:
+            continue
+        if re.search(r"(当社|グループ|会社|子会社|関係)", w):
+            continue
+        pillars.append(w)
+    pillars = [p for p in pillars if not re.search(r"有限公司|LIMITED|Limited|株式会社|Inc|CO\.", p)]
+    short = []
+    for p in pillars:  # 表がつながって長くなった名前は、後ろに同じ名前があれば短いほうにそろえる
+        q = next((x for x in pillars if x != p and p.endswith(x)), p)
+        if q not in short:
+            short.append(q)
+    pillars = short[:6]
+    # 3) グループの大きさ
+    sub = re.search(r"子会社\s*(\d+)\s*社", t)
+    aff = re.search(r"関連会社\s*(\d+)\s*社", t)
+    # 4) 海外
+    seen = []
+    for c in COUNTRIES:
+        if c in t:
+            ja = COUNTRY_JA.get(c, c)
+            if ja not in seen:
+                seen.append(ja)
+    # 5) かせぎ方
+    ways = []
+    scope = (main or "") + " " + " ".join(pillars) if (main or pillars) else t[:400]
+    for pat, say in EASY_WAYS:
+        if re.search(pat, scope) and say not in ways:
+            ways.append(say)
+    if ways and ways[0] == "ものを自分たちでつくって売る" and "商品を仕入れたりつくったりして売る" in ways:
+        ways.remove("商品を仕入れたりつくったりして売る")
+    if main:
+        for a, b in (("の製造販売", "をつくって売ること"), ("の製造・販売", "をつくって売ること"), ("の製造、販売", "をつくって売ること"), ("及び", "と"), ("並びに", "と"), ("等", "など"), ("同周辺", "そのまわりの"), ("当社グループ", "この会社のグループ"),
+                     ("製造、販売", "製造・販売"), ("当社", "この会社"), ("および", "と"), ("ならびに", "と"), ("の製造", "をつくること"), ("の販売", "を売ること"), ("の加工", "の加工")):
+            main = main.replace(a, b)
+    one = f"{name}は、" + (f"{main}をしている会社です。" if main else ("、".join(pillars[:3]) + "をしている会社です。" if pillars else "どんな仕事をしているかは下の原文を見てください。"))
+    points = []
+    if pillars:
+        points.append(f"仕事の柱は {len(pillars)}つ：" + "・".join(pillars) + "。")
+    if ways:
+        points.append("お金のかせぎ方：" + "、".join(ways[:4]) + "。")
+    if sub or aff:
+        points.append("グループの会社：" + "・".join(x for x in [f"子会社 {sub.group(1)}社" if sub else "", f"関連会社 {aff.group(1)}社" if aff else ""] if x)
+                      + "。親の会社だけでなく、グループみんなで仕事をしています。")
+    if seen:
+        points.append("海外にも拠点があります（" + "・".join(seen[:8]) + "）。外国の景気や、円高・円安の影響も受けます。")
+    if sales:
+        s = f"1年間の売上は約{sales:,.0f}億円"
+        if employees:
+            s += f"、グループで働く人は約{employees:,.0f}人"
+        points.append(s + "です。")
+    words = [[w, m] for w, m in EASY_WORDS if w in t][:10]
+    return {"one": one, "points": points, "words": words}
+
+
 CTX_RE = re.compile(r"^(CurrentYear|Prior([1-4])Year)(Duration|Instant)$")
 
 
@@ -201,8 +365,7 @@ def read_yuho_rows(code, rows, doc_id):
         if len(cells) >= 2 and re.search(r"\d{4}年|[昭平令]和|大正|明治", cells[0]):
             history.append([cells[0], " ".join(cells[1:])])
     if not history and hist_text:
-        for m in re.finditer(r"((?:19|20)\d{2}年\s*\d{1,2}月)\s*([^\n]+)", hist_text):
-            history.append([m.group(1), m.group(2).strip()])
+        history = split_history(hist_text)
     business, _ = text_block(rows, "DescriptionOfBusinessTextBlock")
     risks, _ = text_block(rows, "BusinessRisksTextBlock")
     policy, _ = text_block(rows, "BusinessPolicyBusinessEnvironmentIssuesToAddressEtcTextBlock")
@@ -524,8 +687,9 @@ def write(d, riv):
         summ.append("Aの項目がないので、買う理由は数字の外（新しい商品・出店の余地・業界の変化など）で見つける必要があります。")
 
     return {
-        "name": name, "catch": catch, "history": y.get("history") or [],
+        "name": name, "catch": catch, "history": fix_history(y.get("history") or []),
         "business": y.get("business") or "", "policy": y.get("policy") or "", "risks": y.get("risks") or "",
+        "business_easy": easy_business(y.get("business") or "", sales_last, S.get("employees", {}).get(0), name),
         "performance": "".join(perf), "statements": "".join(notes),
         "indicators": ind,
         "valuation": {"low": low, "high": high,
@@ -595,6 +759,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("codes", nargs="*")
     ap.add_argument("--refresh", action="store_true", help="作ったレポート全部の株価とチャートだけ新しくする")
+    ap.add_argument("--rewrite", action="store_true", help="作ったレポート全部の文章だけ、保存してある数字から作り直す")
     a = ap.parse_args()
     REPORTS.mkdir(parents=True, exist_ok=True)
     sbi_doc = av.load_json(av.SBI)
@@ -610,6 +775,16 @@ def main():
             codes.append(c)
         else:
             log(f"{c}: 4けたの証券コードではないのでとばします")
+    if a.rewrite:
+        for f in sorted(REPORTS.glob("*.json")):
+            rep = load(f)
+            if rep:
+                rep["writeup"] = write(rep["data"], rep["writeup"].get("rivals") or [])
+                f.write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+                print(f"{rep['c']} {rep['n']}: 文章を作り直しました")
+        update_index()
+        Path("summary.txt").write_text("文章の作り直し", encoding="utf-8")
+        return
     if a.refresh:
         codes = [f.stem for f in sorted(REPORTS.glob("*.json"))]
     done = []

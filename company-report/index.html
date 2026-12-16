@@ -378,8 +378,12 @@
     }
     // 2 沿革と事業内容
     const hist = w.history || [];
-    h += sec(2, "沿革と事業内容", (hist.length ? `<details class="more" open><summary>沿革（有価証券報告書）${hist.length}件</summary>${tbl(["年月", "できごと"], hist.map((x) => [esc(x[0]), esc(x[1])]), [1])}</details>` : "") +
-      (w.business ? `<h4 style="font-size:0.9rem;margin-top:0.5rem">事業の内容（有価証券報告書）</h4>${para(w.business)}` : '<p class="note">有価証券報告書の本文を読めなかったため、沿革と事業の内容はありません。</p>') +
+    const ez = w.business_easy;
+    const easy = ez ? `<div class="sum" style="margin:0.2rem 0 0.6rem"><h4 style="font-size:0.95rem">ひとことで言うと</h4><p class="t"><b>${esc(ez.one)}</b></p>${ul(ez.points)}
+      ${(ez.words || []).length ? `<details class="more"><summary>むずかしい言葉の意味</summary>${tbl(["言葉", "やさしい意味"], ez.words.map((x) => [esc(x[0]), esc(x[1])]), [1])}</details>` : ""}
+      <p class="meta">有価証券報告書の「事業の内容」から、決まったルールで言いかえています（AI は使っていません）。くわしくは下の原文を見てください。</p></div>` : "";
+    h += sec(2, "沿革と事業内容", easy + (hist.length ? `<details class="more"><summary>沿革（有価証券報告書）${hist.length}件</summary>${tbl(["年月", "できごと"], hist.map((x) => [esc(x[0]), esc(x[1])]), [1])}</details>` : "") +
+      (w.business ? `<details class="more"${ez ? "" : " open"}><summary>事業の内容（有価証券報告書の原文）</summary>${para(w.business)}</details>` : '<p class="note">有価証券報告書の本文を読めなかったため、沿革と事業の内容はありません。</p>') +
       (w.policy ? `<details class="more"><summary>経営方針・対処すべき課題</summary>${para(w.policy)}</details>` : "") +
       (w.risks ? `<details class="more"><summary>事業等のリスク</summary>${para(w.risks)}</details>` : ""));
     // 3 業績推移
