@@ -160,8 +160,7 @@
     return '<ul class="mt-legend">' +
       item("per20", "per20", "PER20倍", "これより上は割高の目安") +
       item("per14", "per14", "PER14倍", "これより下は割安の目安") +
-      "</ul>" +
-      '<p class="mt-how">PER は「株の値段が、会社の1年のもうけの何倍か」。点線は、もうけが今のままで PER が20倍・14倍なら日経平均はいくらか、です。</p>';
+      "</ul>";
   }
 
   function render(d) {
@@ -178,7 +177,6 @@
       '<p class="mt-sub">日経平均株価の1年の動き(右はしが今日)</p>' +
       '<div class="mt-chart" id="mt-nk"></div>' +
       perLegend(d.charts.nikkei) +
-      '<p class="mt-how">線が上にあるほど株が高い。グラフを指でなぞると、その日の値が出ます。</p>' +
       table(d.indicators) +
       "<h4 style=\"margin-top:.9rem;font-size:1rem\">まとめ</h4>" + list(stock) + "</section>" +
 
