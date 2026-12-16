@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-16T23:53+09:00",
+ "updated_at": "2026-12-17T02:36+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -1441,13 +1441,6 @@
      "url": "https://sumitomoelectric.com/jp/press/2026/06/prs077",
      "source": "official",
      "first_seen": "2026-06-30T00:00+09:00"
-    },
-    {
-     "date": "2026-06-19",
-     "title": "一般社団法人 電気学会より第82回電気学術振興賞 進歩賞を受賞~超高圧電力ケーブルの空間電荷測定・解析システムを共同開発~",
-     "url": "https://sumitomoelectric.com/jp/press/2026/06/prs068",
-     "source": "official",
-     "first_seen": "2026-06-19T00:00+09:00"
     }
    ]
   },
