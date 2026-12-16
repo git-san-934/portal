@@ -1,7 +1,365 @@
 {
- "generated_at": "2026-12-16T05:19+09:00",
+ "generated_at": "2026-12-16T13:32+09:00",
  "report_date": "2026-12-16",
  "days": [
+  {
+   "date": "2026-12-16",
+   "items": [
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EXPORTS",
+     "name": "貿易統計 輸出額（財務省・通関ベース）",
+     "obs": "2026-11",
+     "value": "108,296",
+     "unit": "億円",
+     "change": "-9,359億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_IMPORTS",
+     "name": "貿易統計 輸入額（財務省・通関ベース）",
+     "obs": "2026-11",
+     "value": "120,462",
+     "unit": "億円",
+     "change": "-2,000億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_BALANCE",
+     "name": "貿易統計 差引（輸出−輸入）",
+     "obs": "2026-11",
+     "value": "-12,166",
+     "unit": "億円",
+     "change": "-7,359億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EXPORTS_YOY",
+     "name": "貿易統計 輸出額 前年同月比",
+     "obs": "2026-11",
+     "value": "11.5",
+     "unit": "%",
+     "change": "-9.000%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_IMPORTS_YOY",
+     "name": "貿易統計 輸入額 前年同月比",
+     "obs": "2026-11",
+     "value": "27.5",
+     "unit": "%",
+     "change": "+5.900%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EX_USA",
+     "name": "貿易統計 輸出 対米国",
+     "obs": "2026-11",
+     "value": "19,363",
+     "unit": "億円",
+     "change": "-2,373億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EX_USA_YOY",
+     "name": "貿易統計 輸出 対米国 前年同月比",
+     "obs": "2026-11",
+     "value": "6.6",
+     "unit": "%",
+     "change": "-17.300%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_IM_USA",
+     "name": "貿易統計 輸入 対米国",
+     "obs": "2026-11",
+     "value": "15,146",
+     "unit": "億円",
+     "change": "+308億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_IM_USA_YOY",
+     "name": "貿易統計 輸入 対米国 前年同月比",
+     "obs": "2026-11",
+     "value": "39.8",
+     "unit": "%",
+     "change": "+20.000%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EX_CHINA",
+     "name": "貿易統計 輸出 対中国",
+     "obs": "2026-11",
+     "value": "17,620",
+     "unit": "億円",
+     "change": "-1,750億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EX_CHINA_YOY",
+     "name": "貿易統計 輸出 対中国 前年同月比",
+     "obs": "2026-11",
+     "value": "8.8",
+     "unit": "%",
+     "change": "-4.500%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_IM_CHINA",
+     "name": "貿易統計 輸入 対中国",
+     "obs": "2026-11",
+     "value": "27,058",
+     "unit": "億円",
+     "change": "-1,370億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_IM_CHINA_YOY",
+     "name": "貿易統計 輸入 対中国 前年同月比",
+     "obs": "2026-11",
+     "value": "12.7",
+     "unit": "%",
+     "change": "-2.000%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EX_EU",
+     "name": "貿易統計 輸出 対EU",
+     "obs": "2026-11",
+     "value": "9,808",
+     "unit": "億円",
+     "change": "-1,267億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EX_EU_YOY",
+     "name": "貿易統計 輸出 対EU 前年同月比",
+     "obs": "2026-11",
+     "value": "8.9",
+     "unit": "%",
+     "change": "-13.200%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_IM_EU",
+     "name": "貿易統計 輸入 対EU",
+     "obs": "2026-11",
+     "value": "11,719",
+     "unit": "億円",
+     "change": "-497億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_IM_EU_YOY",
+     "name": "貿易統計 輸入 対EU 前年同月比",
+     "obs": "2026-11",
+     "value": "13.4",
+     "unit": "%",
+     "change": "-6.700%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EX_ASEAN",
+     "name": "貿易統計 輸出 対ASEAN",
+     "obs": "2026-11",
+     "value": "17,745",
+     "unit": "億円",
+     "change": "-901億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EX_ASEAN_YOY",
+     "name": "貿易統計 輸出 対ASEAN 前年同月比",
+     "obs": "2026-11",
+     "value": "26.2",
+     "unit": "%",
+     "change": "-8.500%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_IM_ASEAN",
+     "name": "貿易統計 輸入 対ASEAN",
+     "obs": "2026-11",
+     "value": "19,106",
+     "unit": "億円",
+     "change": "-378億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_IM_ASEAN_YOY",
+     "name": "貿易統計 輸入 対ASEAN 前年同月比",
+     "obs": "2026-11",
+     "value": "32",
+     "unit": "%",
+     "change": "+11.400%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EX_TAIWAN",
+     "name": "貿易統計 輸出 対台湾",
+     "obs": "2026-11",
+     "value": "9,425",
+     "unit": "億円",
+     "change": "-344億円"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_TRADE_EX_TAIWAN_YOY",
+     "name": "貿易統計 輸出 対台湾 前年同月比",
+     "obs": "2026-11",
+     "value": "33.3",
+     "unit": "%",
+     "change": "-9.400%pt"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_JUCHU_CORE",
+     "name": "機械受注 民需（船舶・電力を除く）季節調整値",
+     "obs": "2026-10",
+     "value": "10,717",
+     "unit": "億円",
+     "change": "+0.52%"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_JUCHU_MFG",
+     "name": "機械受注 製造業 季節調整値",
+     "obs": "2026-10",
+     "value": "5,353",
+     "unit": "億円",
+     "change": "-2.25%"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_JUCHU_NONMFG",
+     "name": "機械受注 非製造業（船舶・電力を除く）季節調整値",
+     "obs": "2026-10",
+     "value": "5,454",
+     "unit": "億円",
+     "change": "-0.33%"
+    },
+    {
+     "kind": "release",
+     "id": "ESTAT_JUCHU_FOREIGN",
+     "name": "機械受注 外需 季節調整値",
+     "obs": "2026-10",
+     "value": "23,376",
+     "unit": "億円",
+     "change": "+1.53%"
+    },
+    {
+     "kind": "signal",
+     "id": "ESTAT_TRADE_BALANCE",
+     "name": "貿易統計 差引（輸出−輸入）",
+     "obs": "2026-11",
+     "type": "1年安値更新",
+     "dir": "低下",
+     "detail": "-12,166億円"
+    },
+    {
+     "kind": "signal",
+     "id": "ESTAT_TRADE_EX_CHINA_YOY",
+     "name": "貿易統計 輸出 対中国 前年同月比",
+     "obs": "2026-11",
+     "type": "トレンド転換",
+     "dir": "低下",
+     "detail": "3期移動平均が12期移動平均を下抜け"
+    },
+    {
+     "kind": "signal",
+     "id": "ESTAT_TRADE_IM_CHINA_YOY",
+     "name": "貿易統計 輸入 対中国 前年同月比",
+     "obs": "2026-11",
+     "type": "トレンド転換",
+     "dir": "低下",
+     "detail": "3期移動平均が12期移動平均を下抜け"
+    },
+    {
+     "kind": "signal",
+     "id": "ESTAT_TRADE_IM_ASEAN_YOY",
+     "name": "貿易統計 輸入 対ASEAN 前年同月比",
+     "obs": "2026-11",
+     "type": "1年高値更新",
+     "dir": "上昇",
+     "detail": "32%"
+    },
+    {
+     "kind": "signal",
+     "id": "ESTAT_JUCHU_NONMFG",
+     "name": "機械受注 非製造業（船舶・電力を除く）季節調整値",
+     "obs": "2026-10",
+     "type": "トレンド転換",
+     "dir": "上昇",
+     "detail": "3期移動平均が12期移動平均を上抜け"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/about/recruit/rec261216a.htm",
+     "name": "本店見学案内担当者の募集について",
+     "url": "https://www.boj.or.jp/about/recruit/rec261216a.htm",
+     "time": "11:00"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00100401",
+     "name": "機械受注統計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00100401",
+     "org": "内閣府",
+     "status": "新着",
+     "info": "https://www.esri.cao.go.jp/jp/stat/juchu/menu_juchu.html",
+     "stats": [
+      {
+       "id": "ESTAT_JUCHU_CORE",
+       "name": "機械受注 民需（船舶・電力を除く）季節調整値",
+       "obs": "2026-10",
+       "value": "10,717",
+       "unit": "億円",
+       "change": "+0.52%",
+       "fresh": true,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_JUCHU_MFG",
+       "name": "機械受注 製造業 季節調整値",
+       "obs": "2026-10",
+       "value": "5,353",
+       "unit": "億円",
+       "change": "-2.25%",
+       "fresh": true,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_JUCHU_NONMFG",
+       "name": "機械受注 非製造業（船舶・電力を除く）季節調整値",
+       "obs": "2026-10",
+       "value": "5,454",
+       "unit": "億円",
+       "change": "-0.33%",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "トレンド転換",
+         "dir": "上昇",
+         "detail": "3期移動平均が12期移動平均を上抜け"
+        }
+       ]
+      },
+      {
+       "id": "ESTAT_JUCHU_FOREIGN",
+       "name": "機械受注 外需 季節調整値",
+       "obs": "2026-10",
+       "value": "23,376",
+       "unit": "億円",
+       "change": "+1.53%",
+       "fresh": true,
+       "signals": []
+      }
+     ],
+     "analysis": null
+    }
+   ]
+  },
   {
    "date": "2026-12-15",
    "items": [
@@ -6669,52 +7027,64 @@
       {
        "id": "ESTAT_TRADE_EXPORTS_YOY",
        "name": "貿易統計 輸出額 前年同月比",
-       "obs": "2026-10",
-       "value": "20.5",
+       "obs": "2026-11",
+       "value": "11.5",
        "unit": "%",
-       "change": "+4.000%pt",
-       "fresh": false,
+       "change": "-9.000%pt",
+       "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_TRADE_IMPORTS_YOY",
        "name": "貿易統計 輸入額 前年同月比",
-       "obs": "2026-10",
-       "value": "21.6",
+       "obs": "2026-11",
+       "value": "27.5",
        "unit": "%",
-       "change": "+3.100%pt",
-       "fresh": false,
+       "change": "+5.900%pt",
+       "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_TRADE_BALANCE",
        "name": "貿易統計 差引（輸出−輸入）",
-       "obs": "2026-10",
-       "value": "-4,807",
+       "obs": "2026-11",
+       "value": "-12,166",
        "unit": "億円",
-       "change": "+834億円",
-       "fresh": false,
-       "signals": []
+       "change": "-7,359億円",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "1年安値更新",
+         "dir": "低下",
+         "detail": "-12,166億円"
+        }
+       ]
       },
       {
        "id": "ESTAT_TRADE_EX_USA_YOY",
        "name": "貿易統計 輸出 対米国 前年同月比",
-       "obs": "2026-10",
-       "value": "23.9",
+       "obs": "2026-11",
+       "value": "6.6",
        "unit": "%",
-       "change": "+1.000%pt",
-       "fresh": false,
+       "change": "-17.300%pt",
+       "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_TRADE_EX_CHINA_YOY",
        "name": "貿易統計 輸出 対中国 前年同月比",
-       "obs": "2026-10",
-       "value": "13.3",
+       "obs": "2026-11",
+       "value": "8.8",
        "unit": "%",
-       "change": "+4.800%pt",
-       "fresh": false,
-       "signals": []
+       "change": "-4.500%pt",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "トレンド転換",
+         "dir": "低下",
+         "detail": "3期移動平均が12期移動平均を下抜け"
+        }
+       ]
       }
      ],
      "analysis": null
@@ -10780,40 +11150,46 @@
       {
        "id": "ESTAT_JUCHU_CORE",
        "name": "機械受注 民需（船舶・電力を除く）季節調整値",
-       "obs": "2026-09",
-       "value": "10,662",
+       "obs": "2026-10",
+       "value": "10,717",
        "unit": "億円",
-       "change": "-0.34%",
+       "change": "+0.52%",
        "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_JUCHU_MFG",
        "name": "機械受注 製造業 季節調整値",
-       "obs": "2026-09",
-       "value": "5,476",
+       "obs": "2026-10",
+       "value": "5,353",
        "unit": "億円",
-       "change": "+3.91%",
+       "change": "-2.25%",
        "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_JUCHU_NONMFG",
        "name": "機械受注 非製造業（船舶・電力を除く）季節調整値",
-       "obs": "2026-09",
-       "value": "5,472",
+       "obs": "2026-10",
+       "value": "5,454",
        "unit": "億円",
-       "change": "+1.09%",
+       "change": "-0.33%",
        "fresh": true,
-       "signals": []
+       "signals": [
+        {
+         "type": "トレンド転換",
+         "dir": "上昇",
+         "detail": "3期移動平均が12期移動平均を上抜け"
+        }
+       ]
       },
       {
        "id": "ESTAT_JUCHU_FOREIGN",
        "name": "機械受注 外需 季節調整値",
-       "obs": "2026-09",
-       "value": "23,023",
+       "obs": "2026-10",
+       "value": "23,376",
        "unit": "億円",
-       "change": "+6.16%",
+       "change": "+1.53%",
        "fresh": true,
        "signals": []
       }
@@ -11679,52 +12055,64 @@
       {
        "id": "ESTAT_TRADE_EXPORTS_YOY",
        "name": "貿易統計 輸出額 前年同月比",
-       "obs": "2026-10",
-       "value": "20.5",
+       "obs": "2026-11",
+       "value": "11.5",
        "unit": "%",
-       "change": "+4.000%pt",
+       "change": "-9.000%pt",
        "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_TRADE_IMPORTS_YOY",
        "name": "貿易統計 輸入額 前年同月比",
-       "obs": "2026-10",
-       "value": "21.6",
+       "obs": "2026-11",
+       "value": "27.5",
        "unit": "%",
-       "change": "+3.100%pt",
+       "change": "+5.900%pt",
        "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_TRADE_BALANCE",
        "name": "貿易統計 差引（輸出−輸入）",
-       "obs": "2026-10",
-       "value": "-4,807",
+       "obs": "2026-11",
+       "value": "-12,166",
        "unit": "億円",
-       "change": "+834億円",
+       "change": "-7,359億円",
        "fresh": true,
-       "signals": []
+       "signals": [
+        {
+         "type": "1年安値更新",
+         "dir": "低下",
+         "detail": "-12,166億円"
+        }
+       ]
       },
       {
        "id": "ESTAT_TRADE_EX_USA_YOY",
        "name": "貿易統計 輸出 対米国 前年同月比",
-       "obs": "2026-10",
-       "value": "23.9",
+       "obs": "2026-11",
+       "value": "6.6",
        "unit": "%",
-       "change": "+1.000%pt",
+       "change": "-17.300%pt",
        "fresh": true,
        "signals": []
       },
       {
        "id": "ESTAT_TRADE_EX_CHINA_YOY",
        "name": "貿易統計 輸出 対中国 前年同月比",
-       "obs": "2026-10",
-       "value": "13.3",
+       "obs": "2026-11",
+       "value": "8.8",
        "unit": "%",
-       "change": "+4.800%pt",
+       "change": "-4.500%pt",
        "fresh": true,
-       "signals": []
+       "signals": [
+        {
+         "type": "トレンド転換",
+         "dir": "低下",
+         "detail": "3期移動平均が12期移動平均を下抜け"
+        }
+       ]
       }
      ],
      "analysis": null
@@ -16430,10 +16818,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-12-15",
-   "date": "2026-12-11",
+   "updated": "2026-12-16",
+   "date": "2026-12-14",
    "value": "1.227",
-   "change": "-0.001%pt",
+   "change": "+0.000%pt",
    "implication": "短期金利の上昇は利上げ・引締め方向のシグナル。一般に債券（特に短中期）価格には下押し、円には上昇（円高）圧力、銀行株には利ざや改善期待でプラス、REIT・不動産や高PERのグロース株には逆風とされる。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -16448,10 +16836,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-15",
-   "date": "2026-12-11",
-   "value": "33,344",
-   "change": "-6.86%",
+   "updated": "2026-12-16",
+   "date": "2026-12-14",
+   "value": "34,344",
+   "change": "+3.00%",
    "implication": "出来高の増加は短期金融市場の取引活発化（金利がつく環境への移行、市場機能の回復）を示すことが多い。直接の価格シグナルではなく、金利変化の裏付けとして見る。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -16466,10 +16854,10 @@
    "unit": "円/ドル",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-15",
-   "date": "2026-12-11",
-   "value": "161.24",
-   "change": "+0.11%",
+   "updated": "2026-12-16",
+   "date": "2026-12-14",
+   "value": "161.65",
+   "change": "+0.25%",
    "implication": "ドル円の上昇（円安）は一般に輸出関連株や外貨建て資産の円換算額にプラス、輸入物価経由で物価上昇圧力となり、日銀の引締め観測を強めることがある。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -16484,10 +16872,10 @@
    "unit": "ドル/ユーロ",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-15",
-   "date": "2026-12-11",
-   "value": "1.0762",
-   "change": "-1.18%",
+   "updated": "2026-12-16",
+   "date": "2026-12-14",
+   "value": "1.0785",
+   "change": "+0.21%",
    "implication": "ユーロドルの上昇はドル全面安を示す。ドル円と合わせて見ると、円安/円高がドル要因か円要因かの切り分けに使える。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -16502,8 +16890,8 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-12-15",
-   "date": "2026-12-13",
+   "updated": "2026-12-16",
+   "date": "2026-12-14",
    "value": "1.5",
    "change": "+0.000%pt",
    "implication": "基準貸付利率は政策金利の変更に連動しやすい。上昇なら利上げ局面入り/継続を示し、影響はコールレート上昇時と同方向でより強い。",
@@ -16682,10 +17070,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-15",
-   "date": "2026-12-14",
-   "value": "1.791",
-   "change": "-0.005%pt",
+   "updated": "2026-12-16",
+   "date": "2026-12-15",
+   "value": "1.817",
+   "change": "+0.026%pt",
    "implication": "2年債利回りは今後1〜2年の政策金利予想をよく映す。上昇は追加利上げ観測の強まりを示す。",
    "source": [
     "財務省 国債金利情報",
@@ -16700,10 +17088,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-15",
-   "date": "2026-12-14",
-   "value": "2.591",
-   "change": "+0.005%pt",
+   "updated": "2026-12-16",
+   "date": "2026-12-15",
+   "value": "2.621",
+   "change": "+0.030%pt",
    "implication": "10年債利回りの上昇は債券価格の下落を意味し、住宅ローン固定金利や企業の借入コストの上昇、REIT・高PER株には逆風、利ざや面で銀行・保険株には追い風とされる。日米金利差が縮めば円高要因にもなりうる。",
    "source": [
     "財務省 国債金利情報",
@@ -16718,10 +17106,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-15",
-   "date": "2026-12-14",
-   "value": "3.883",
-   "change": "-0.012%pt",
+   "updated": "2026-12-16",
+   "date": "2026-12-15",
+   "value": "3.879",
+   "change": "-0.004%pt",
    "implication": "超長期金利の上昇は財政や物価への懸念（タームプレミアム）の高まりを映すことが多く、生保・年金の需要動向にも左右される。",
    "source": [
     "財務省 国債金利情報",
@@ -17690,10 +18078,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "117,655",
-   "change": "+8,116億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "108,296",
+   "change": "-9,359億円",
    "implication": "通関ベースの輸出額。国際収支より約1か月半早く出る。海外景気と円安の影響を受け、製造業・輸出関連株の業績の先行指標。",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17710,10 +18098,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "122,462",
-   "change": "+7,283億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "120,462",
+   "change": "-2,000億円",
    "implication": "通関ベースの輸入額。原油・LNGなど資源価格と円安で膨らみやすい。",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17730,10 +18118,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "国際収支・貿易",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "-4,807",
-   "change": "+834億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "-12,166",
+   "change": "-7,359億円",
    "implication": "貿易収支（通関ベース、原数値）の赤字拡大は円売りの実需を示し、円安要因とされる。1月は赤字、3月は黒字に振れやすい季節性があるので前年同月と比べる。",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17750,10 +18138,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国際収支・貿易",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "20.5",
-   "change": "+4.000%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "11.5",
+   "change": "-9.000%pt",
    "implication": "輸出の伸び。数量の増減に加え円安による円建て金額の膨らみも含む点に注意。",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17770,10 +18158,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国際収支・貿易",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "21.6",
-   "change": "+3.100%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "27.5",
+   "change": "+5.900%pt",
    "implication": "輸入の伸び。資源価格・為替の動きを強く映す。",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17790,10 +18178,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "21,736",
-   "change": "+2,116億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "19,363",
+   "change": "-2,373億円",
    "implication": "米国向け輸出。自動車が中心で、米国の景気と関税の影響を受けやすい。",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17810,10 +18198,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "23.9",
-   "change": "+1.000%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "6.6",
+   "change": "-17.300%pt",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17830,10 +18218,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "14,838",
-   "change": "-870億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "15,146",
+   "change": "+308億円",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17850,10 +18238,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "19.8",
-   "change": "-24.200%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "39.8",
+   "change": "+20.000%pt",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17870,10 +18258,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "19,370",
-   "change": "+2,090億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "17,620",
+   "change": "-1,750億円",
    "implication": "中国向け輸出。半導体製造装置・電子部品・化学品が多く、中国の景気と輸出規制の影響を受ける。",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17890,10 +18278,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "13.3",
-   "change": "+4.800%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "8.8",
+   "change": "-4.500%pt",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17910,10 +18298,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "28,428",
-   "change": "+844億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "27,058",
+   "change": "-1,370億円",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17930,10 +18318,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "14.7",
-   "change": "-1.700%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "12.7",
+   "change": "-2.000%pt",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17950,10 +18338,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "11,075",
-   "change": "+1,232億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "9,808",
+   "change": "-1,267億円",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17970,10 +18358,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "22.1",
-   "change": "+11.700%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "8.9",
+   "change": "-13.200%pt",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -17990,10 +18378,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "12,216",
-   "change": "+951億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "11,719",
+   "change": "-497億円",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -18010,10 +18398,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "20.1",
-   "change": "+20.600%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "13.4",
+   "change": "-6.700%pt",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -18030,10 +18418,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "18,646",
-   "change": "+1,475億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "17,745",
+   "change": "-901億円",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -18050,10 +18438,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "34.7",
-   "change": "+9.700%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "26.2",
+   "change": "-8.500%pt",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -18070,10 +18458,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "19,484",
-   "change": "+1,035億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "19,106",
+   "change": "-378億円",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -18090,10 +18478,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "20.6",
-   "change": "+4.900%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "32",
+   "change": "+11.400%pt",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -18110,10 +18498,10 @@
    "unit": "億円",
    "kind": "flow",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "9,769",
-   "change": "+587億円",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "9,425",
+   "change": "-344億円",
    "implication": "台湾向け輸出。半導体の受託製造（TSMCなど）向けの装置・材料・部品が多く、AI・半導体の設備投資の目安。",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -18130,10 +18518,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "貿易（国別・品目別）",
-   "updated": "2026-11-18",
-   "date": "2026-10",
-   "value": "42.7",
-   "change": "+5.000%pt",
+   "updated": "2026-12-16",
+   "date": "2026-11",
+   "value": "33.3",
+   "change": "-9.400%pt",
    "implication": "",
    "source": [
     "財務省 貿易統計（税関の速報）",
@@ -18660,10 +19048,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "生産・受注・景気",
-   "updated": "2026-11-24",
-   "date": "2026-09",
-   "value": "10,662",
-   "change": "-0.34%",
+   "updated": "2026-12-16",
+   "date": "2026-10",
+   "value": "10,717",
+   "change": "+0.52%",
    "implication": "設備投資の先行指標。民需(船舶・電力を除く)の増加は数か月先の設備投資の強さを示し、景気の底堅さとして株式(特に機械・資本財)にプラス、日銀の利上げ判断を後押ししやすい。月々の振れが大きいので3か月移動平均で見る。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -18678,10 +19066,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "生産・受注・景気",
-   "updated": "2026-11-24",
-   "date": "2026-09",
-   "value": "5,476",
-   "change": "+3.91%",
+   "updated": "2026-12-16",
+   "date": "2026-10",
+   "value": "5,353",
+   "change": "-2.25%",
    "implication": "製造業からの機械受注。製造業の設備投資意欲を示し、輸出・生産の先行きとあわせて見る。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -18696,10 +19084,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "生産・受注・景気",
-   "updated": "2026-11-24",
-   "date": "2026-09",
-   "value": "5,472",
-   "change": "+1.09%",
+   "updated": "2026-12-16",
+   "date": "2026-10",
+   "value": "5,454",
+   "change": "-0.33%",
    "implication": "非製造業(船舶・電力を除く)からの機械受注。人手不足対応のソフトウェア・省力化投資などサービス業の設備投資を映す。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -18714,10 +19102,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "生産・受注・景気",
-   "updated": "2026-11-24",
-   "date": "2026-09",
-   "value": "23,023",
-   "change": "+6.16%",
+   "updated": "2026-12-16",
+   "date": "2026-10",
+   "value": "23,376",
+   "change": "+1.53%",
    "implication": "海外からの機械受注。海外の設備投資需要を示し、輸出や円相場の影響を受けやすい。",
    "source": [
     "政府統計の総合窓口 e-Stat",
@@ -18906,10 +19294,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-16T05:19+09:00",
+  "checked_at": "2026-12-16T13:32+09:00",
   "counts": {
-   "new": 0,
-   "unchanged": 134,
+   "new": 35,
+   "unchanged": 99,
    "error": 0,
    "stale": 0
   },
