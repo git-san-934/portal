@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:15+09:00",
+ "generated_at": "2026-12-17T17:49+09:00",
  "report_date": "2026-12-17",
  "days": [
   {
@@ -82,7 +82,25 @@
      "status": "新着",
      "info": "https://www.mlit.go.jp/k-toukei/senrou.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-17",
+      "toukei": "00600320",
+      "name": "船員労働統計調査",
+      "org": "国土交通省",
+      "period": "2026年",
+      "headline": "2026年の船員労働統計調査の結果が公表されました。",
+      "points": [
+       "PDFの文字が読み取れず、Excelも中身を確認できなかったため、ここでは公表の事実のみ載せています。"
+      ],
+      "tables": [
+       {
+        "title": "船員労働統計調査（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040551361&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-17",
+      "about": "船員の報酬や労働時間、年齢構成などを船の種類別に毎年まとめた統計です。"
+     }
     },
     {
      "kind": "estat",
@@ -93,7 +111,51 @@
      "status": "新着",
      "info": "https://www.mlit.go.jp/statistics/details/kkoji_list.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-17",
+      "toukei": "00600260",
+      "name": "建設総合統計",
+      "org": "国土交通省",
+      "period": "2026年10月",
+      "headline": "2026年10月の建設工事の出来高総計は5兆8,037億円で、前年同月比+5.6%でした。",
+      "points": [
+       "民間は3兆4,955億円（+6.3%）で、建築 2兆5,943億円（居住用 1兆5,336億円 +4.8%、非居住用 1兆607億円 +7.5%）、土木 9,011億円（+7.4%）です。",
+       "公共は2兆3,082億円（+4.7%）で、うち土木は1兆7,581億円（+4.6%）です。",
+       "一般に、建設投資の伸びは資材価格の上昇も含んだ名目値である点に注意が必要とされます。"
+      ],
+      "tables": [
+       {
+        "title": "建設総合統計（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040546238&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-17",
+      "about": "建築着工や受注の統計をもとに、工事の進み具合に合わせて月々の建設投資（出来高）を推計した統計です。",
+      "charts": [
+       {
+        "title": "2026年10月 建設出来高の内訳",
+        "type": "bar",
+        "unit": "億円",
+        "labels": [
+         "民間 居住用",
+         "民間 非居住用",
+         "民間 土木",
+         "公共"
+        ],
+        "series": [
+         {
+          "name": "出来高",
+          "values": [
+           15336,
+           10607,
+           9011,
+           23082
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "kind": "estat",
@@ -104,7 +166,25 @@
      "status": "新着",
      "info": "https://www.enecho.meti.go.jp/statistics/energy_consumption/ec003/",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-17",
+      "toukei": "00551180",
+      "name": "特定業種石油等消費統計",
+      "org": "経済産業省",
+      "period": "2026年10月",
+      "headline": "2026年10月分の特定業種石油等消費統計が公表されました。",
+      "points": [
+       "読み取れたのは注記のシートだけで、最新月の値までは届かなかったため、ここでは公表の事実のみ載せています。"
+      ],
+      "tables": [
+       {
+        "title": "特定業種石油等消費統計（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040546517&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-17",
+      "about": "製造業のうちエネルギーを多く使う業種の事業所について、石油・石炭・ガスなどの燃料消費量を毎月まとめた統計です。"
+     }
     },
     {
      "kind": "estat",
@@ -115,7 +195,49 @@
      "status": "新着",
      "info": "https://www.maff.go.jp/j/tokei/kouhyou/kokusai/index.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-17",
+      "toukei": "00500100",
+      "name": "農林水産物輸出入概況",
+      "org": "農林水産省",
+      "period": "2025年",
+      "headline": "2025年の農林水産物の輸出額は1兆5,972億円で、前年比+13.3%でした。",
+      "points": [
+       "輸出の内訳は、農産物 11,007億円、林産物 735億円、水産物 4,231億円（+17.2%）です。",
+       "輸入額は13兆8,214億円で、前年比+3.0%でした。",
+       "輸出から輸入を引いた収支は△12兆2,242億円です。"
+      ],
+      "tables": [
+       {
+        "title": "農林水産物輸出入概況（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040551088&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-17",
+      "about": "農産物・林産物・水産物の輸出入額を品目別・国別に毎年まとめた統計です。",
+      "charts": [
+       {
+        "title": "2025年 農林水産物の輸出額の内訳",
+        "type": "bar",
+        "unit": "億円",
+        "labels": [
+         "農産物",
+         "林産物",
+         "水産物"
+        ],
+        "series": [
+         {
+          "name": "輸出額",
+          "values": [
+           11007,
+           735,
+           4231
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "kind": "estat",
@@ -126,7 +248,26 @@
      "status": "新着",
      "info": "https://www.mhlw.go.jp/toukei/list/81-1.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-17",
+      "toukei": "00450011",
+      "name": "人口動態調査（世界各国の死亡率の表）",
+      "org": "厚生労働省",
+      "period": "令和7年",
+      "headline": "世界各国の死亡率の表は令和7年から掲載を終えたとのお知らせが公表されました。",
+      "points": [
+       "お知らせでは、各国の死亡率は今後WHOのデータベースで確認するよう案内されています。",
+       "数値の更新ではないため、ここでは公表の事実のみ載せています。"
+      ],
+      "tables": [
+       {
+        "title": "お知らせ（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040522607&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-17",
+      "about": "出生・死亡・婚姻・離婚などの人口動態を毎年まとめる統計で、参考表として各国との比較も載せてきました。"
+     }
     },
     {
      "kind": "estat",
@@ -167,7 +308,27 @@
      "status": "新着",
      "info": "https://www.koeki-info.go.jp/corporations/kmhiy0mbiw.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-17",
+      "toukei": "00100503",
+      "name": "公益法人の概況",
+      "org": "内閣府",
+      "period": "2026年3月31日時点",
+      "headline": "2026年3月31日時点の公益法人数は9,779法人でした。",
+      "points": [
+       "期中の新規認定は92件、解散は32件、認定取消しは24件、合併は7件でした。",
+       "公益目的事業費用額は5,671,415百万円で、前年から58,905百万円増えました。",
+       "寄附金額は634,886百万円で、前年から17,881百万円増え、10年前と比べると+186.8%です。"
+      ],
+      "tables": [
+       {
+        "title": "公益法人の概況（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545138&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-17",
+      "about": "公益認定を受けた公益社団法人・公益財団法人の数や事業の規模、寄附の受け入れ状況などを毎年まとめた統計です。"
+     }
     },
     {
      "kind": "estat",
@@ -20012,7 +20173,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-17T16:15+09:00",
+  "checked_at": "2026-12-17T17:49+09:00",
   "counts": {
    "new": 0,
    "unchanged": 134,
@@ -20021,7 +20182,9 @@
   },
   "total": 134,
   "problems": [],
-  "other_errors": []
+  "other_errors": [
+   "BOJNEWS: 日銀の新着情報 ParseError: not well-formed (invalid token): line 10, column 69"
+  ]
  },
  "trade_updated": "2026-11-27",
  "tankan_latest": "2026-12",
