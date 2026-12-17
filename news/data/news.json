@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-17T12:17+09:00",
+ "updated_at": "2026-12-17T19:35+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -1460,6 +1460,13 @@
     "https://www.mirait-one.com/info/"
    ],
    "items": [
+    {
+     "date": "2026-12-17",
+     "title": "人事・組織 2026年12月17日 株式会社ミライト・ワン 重要人事 #重要人事",
+     "url": "https://www.mirait-one.com/info/002057.html",
+     "source": "official",
+     "first_seen": "2026-12-17T19:35+09:00"
+    },
     {
      "date": "2026-12-11",
      "title": "IRサイト更新情報(月次受注状況のお知らせ(11月分))",
