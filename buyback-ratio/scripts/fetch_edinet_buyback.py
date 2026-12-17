@@ -283,6 +283,35 @@ def parse_report(text):
     return {"asof": asof, "res": res}
 
 
+def read_doc_text(key, doc_id):
+    r = get(f"{EDINET_API}/documents/{doc_id}", {"type": 1, "Subscription-Key": key}, want_zip=True)
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    names = sorted(n for n in z.namelist() if "PublicDoc" in n and re.search(r"\.x?html?$", n, re.I) and "header" not in n.lower())
+    parts = []
+    for n in names:
+        raw = z.read(n)
+        for enc in ("utf-8", "cp932"):
+            try:
+                parts.append(raw.decode(enc))
+                break
+            except UnicodeDecodeError:
+                continue
+    return html_to_text("\n".join(parts))
+
+
+def probe(key, docs, n):
+    items = [(c, d) for c, lst in docs.items() for d in lst if d["t"] == "220"]
+    items.sort(key=lambda x: x[1]["sub"], reverse=True)
+    # いろいろな会社を見たいので、間をあけて選ぶ
+    step = max(1, len(items) // n)
+    for c, d in items[::step][:n]:
+        log(f"===== {c} {d['name']} {d['id']} 提出 {d['sub']} 期間 {d['ps']}〜{d['pe']} xbrl={d['xbrl']}")
+        try:
+            log(read_doc_text(key, d["id"])[:6000])
+        except Exception as e:  # noqa: BLE001
+            log(f"読めませんでした: {e}")
+
+
 def month_end_before(day):
     d = date.fromisoformat(day).replace(day=1) - timedelta(days=1)
     return d.isoformat()
@@ -379,6 +408,8 @@ def main():
         probe(key, cache["docs"], int(os.environ["PROBE"]))
         return
     reports = read_reports(key, cache["docs"])
+    if cache["docs"] and not reports:
+        sys.exit("報告書を1件も読めませんでした。前回のまとめを残して終わります")
     summarize(cache["docs"], reports, year)
 
 
