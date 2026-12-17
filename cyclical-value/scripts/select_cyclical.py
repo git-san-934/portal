@@ -3,11 +3,10 @@
 GitHub Actions(.github/workflows/update-cyclical-value.yml)から平日の取引終了後に定期実行される。
 SBIスクリーナーの CSV を取り込んだ直後と、ページの「今すぐ更新」からも起動する。
 
-資産バリュー株選出(asset-value/)と同じ作り。ちがうのは、最後の3銘柄を機械で決めず、
-人(または Claude)が「黒字に戻る根拠」を調べて data/picks.json に書く点。
-本(PART4 シクリカルバリュー株投資)が「黒字に戻る理由を説明できるときだけ買う」としているため。
-このスクリプトは、その下調べになる「ふるい」と、選んだ銘柄のチャートを毎回最新のデータで作り直し、
-株価の日付ごとに data/history.json へ「その日の3銘柄と次点」を残す(資産バリュー株選出と同じ)。
+資産バリュー株選出(asset-value/)と同じ作り。毎日、ふるいの順位1〜3位をその日の3銘柄として自動で選び、4〜6位を次点として、
+株価の日付ごとに data/history.json へ残す。
+data/picks.json は、本(PART4)のチェックリストで「黒字に戻る根拠」を人(または Claude)が調べた銘柄のメモ。
+その銘柄が3銘柄に入ったときや履歴を開いたときに、理由として表示する。
 
 材料:
 - 株価・時価総額・配当利回り・信用残: sbi-screener/data/latest.json(SBI証券のスクリーナー)
@@ -82,7 +81,7 @@ TARGET_PER = 8  # 目標株価 = 10期の最高 EPS × この PER(好調なと�
 UPSIDE_OK = 2.0  # B: 目標株価が今の株価の何倍以上なら合格か
 SPIKE = 3  # 最高 EPS が2番目のこの倍より大きいときは、一回きりの利益とみて2番目を使う
 ER_OK = 0.40  # C: 自己資本比率がいくつ以上なら合格か
-NEXT_N = 3  # 履歴に残す「ふるいの上位(選んだ銘柄を除く)」の数
+TOP_N, NEXT_N = 3, 3  # 毎日選ぶ数(ふるいの1〜3位)と次点の数(4〜6位)
 COND = "昔からある景気に左右される業種・10期で赤字1回以上と黒字3回以上・直近のEPSが10期の最高の1/3以下"
 
 
@@ -233,6 +232,11 @@ def evaluate(sbi, scr, tse, sbi_date, sectors):
     return out
 
 
+def pick(x):
+    keys = ("c", "n", "sec", "price", "eps", "eps_max", "loss", "streak", "target", "up", "er", "pbr", "mc", "score", "chk", "rank")
+    return {k: x.get(k) for k in keys}
+
+
 def fetch_month_prices(codes):
     """銘柄コード → [(年-月, 月末終値)](株式分割調整済み・配当調整なし)。"""
     if os.environ.get("SKIP_PRICES") or not codes:
@@ -337,11 +341,25 @@ def main():
     price_date = dates[-1] if dates else sbi_date
     price_src = "終値(東証株価データベース)" if any(x["psrc"] == "終値" for x in cands) else "SBI現在値"
 
-    # 選んだ銘柄(picks.json の全期間)のチャートを、毎回最新のデータで作り直す
+    # 3銘柄は毎日、ふるいの順位1〜3位を自動で選ぶ(資産バリュー株選出と同じ)。4〜6位が次点。
+    # 履歴: 株価の日付ごとに1件。同じ日にやり直したら上書きする(数字は選んだ日の値のまま残す)
+    top_rows, next_rows = cands[:TOP_N], cands[TOP_N:TOP_N + NEXT_N]
+    top = [x["c"] for x in top_rows]
+    hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {"entries": []}
+    if top_rows:
+        entry = {"date": price_date, "run_at": NOW.strftime("%Y-%m-%d %H:%M"), "price_src": price_src,
+                 "n_pass": len(cands), "top": [pick(x) for x in top_rows], "next": [pick(x) for x in next_rows]}
+        hist["entries"] = [e for e in hist["entries"] if e["date"] != price_date] + [entry]
+        hist["entries"].sort(key=lambda e: e["date"], reverse=True)
+
+    # チャートは、今回の3銘柄・履歴に残る全銘柄・picks.json で調べた銘柄の分を、毎回最新のデータで作り直す
     entries = sorted(picks.get("entries", []), key=lambda e: e["date"], reverse=True)
-    top = [x["c"] for x in entries[0]["picks"]] if entries else []
     sales_of = {}
-    codes = []
+    codes = list(top)
+    for e in hist["entries"]:
+        for x in e["top"]:
+            if x["c"] not in codes:
+                codes.append(x["c"])
     for e in entries:
         for x in e["picks"]:
             if x["c"] not in codes:
@@ -379,34 +397,7 @@ def main():
                                 bps=b.get("bps") or ((r.get("dt") or {}).get("b") or [None])[-1])
         charts[c]["sec"] = sectors.get(c, "")
 
-    # 履歴: 株価の日付ごとに1件(資産バリュー株選出と同じ)。同じ日にやり直したら上書きする。
-    # その日に持っている3銘柄(picks.json のいちばん新しい項目)の、その日の株価・目標までの余地と、
-    # ふるいの上位(選んだ銘柄を除く)を次点として残す
-    by_c = {x["c"]: x for x in cands}
-    hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {"entries": []}
-    cur_entry = next((e for e in entries if e["date"] <= price_date), entries[-1] if entries else None)
-    held = []
-    for x in (cur_entry["picks"] if cur_entry else []):
-        ch, b = charts.get(x["c"]), sbi.get(x["c"])
-        if not ch or ch.get("stale"):
-            continue
-        price = ch["cur"]
-        held.append({
-            "c": x["c"], "n": x["n"], "price": price, "target": ch.get("target"),
-            "up": r2(ch["target"] / price) if ch.get("target") else None, "psr": ch.get("psr"),
-            "picked": cur_entry["date"], "picked_price": x["price"],
-            "score": by_c[x["c"]]["score"] if x["c"] in by_c else None,
-            "rank": by_c[x["c"]]["rank"] if x["c"] in by_c else None,
-        })
-    nxt = [{"c": x["c"], "n": x["n"], "price": x["price"], "target": x["target"], "up": x["up"],
-            "score": x["score"], "rank": x["rank"], "sec": x["sec"]}
-           for x in cands if x["c"] not in {h["c"] for h in held}][:NEXT_N]
-    if held:
-        entry = {"date": price_date, "run_at": NOW.strftime("%Y-%m-%d %H:%M"), "price_src": price_src,
-                 "n_pass": len(cands), "picked": cur_entry["date"], "top": held, "next": nxt}
-        hist["entries"] = [e for e in hist["entries"] if e["date"] != price_date] + [entry]
-        hist["entries"].sort(key=lambda e: e["date"], reverse=True)
-        HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+    HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
 
     doc = {
         "updated": NOW.strftime("%Y-%m-%d %H:%M"),
