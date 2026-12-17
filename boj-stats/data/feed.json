@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T09:00+09:00",
+ "generated_at": "2026-12-17T11:23+09:00",
  "report_date": "2026-12-17",
  "days": [
   {
@@ -68,6 +68,17 @@
     },
     {
      "kind": "estat",
+     "id": "estat:00450011",
+     "name": "人口動態調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450011",
+     "org": "厚生労働省",
+     "status": "新着",
+     "info": "https://www.mhlw.go.jp/toukei/list/81-1.html",
+     "stats": [],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
      "id": "estat:00350506",
      "name": "オフショア勘定残高",
      "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350506",
@@ -95,6 +106,17 @@
       "analyzed_on": "2026-12-17",
       "about": "国内の銀行が非居住者との取引のために設けるオフショア勘定（東京オフショア市場）の資産・負債の残高を、外貨建て・円建て別に毎月まとめた統計です。"
      }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00100503",
+     "name": "公益法人の概況及び公益認定等委員会の活動報告",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00100503",
+     "org": "内閣府",
+     "status": "新着",
+     "info": "https://www.koeki-info.go.jp/corporations/kmhiy0mbiw.html",
+     "stats": [],
+     "analysis": null
     },
     {
      "kind": "estat",
@@ -17715,10 +17737,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-16",
-   "date": "2026-12-15",
-   "value": "1.817",
-   "change": "+0.026%pt",
+   "updated": "2026-12-17",
+   "date": "2026-12-16",
+   "value": "1.822",
+   "change": "+0.005%pt",
    "implication": "2年債利回りは今後1〜2年の政策金利予想をよく映す。上昇は追加利上げ観測の強まりを示す。",
    "source": [
     "財務省 国債金利情報",
@@ -17733,10 +17755,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-16",
-   "date": "2026-12-15",
-   "value": "2.621",
-   "change": "+0.030%pt",
+   "updated": "2026-12-17",
+   "date": "2026-12-16",
+   "value": "2.614",
+   "change": "-0.007%pt",
    "implication": "10年債利回りの上昇は債券価格の下落を意味し、住宅ローン固定金利や企業の借入コストの上昇、REIT・高PER株には逆風、利ざや面で銀行・保険株には追い風とされる。日米金利差が縮めば円高要因にもなりうる。",
    "source": [
     "財務省 国債金利情報",
@@ -17751,10 +17773,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-16",
-   "date": "2026-12-15",
-   "value": "3.879",
-   "change": "-0.004%pt",
+   "updated": "2026-12-17",
+   "date": "2026-12-16",
+   "value": "3.867",
+   "change": "-0.012%pt",
    "implication": "超長期金利の上昇は財政や物価への懸念（タームプレミアム）の高まりを映すことが多く、生保・年金の需要動向にも左右される。",
    "source": [
     "財務省 国債金利情報",
@@ -19939,10 +19961,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-17T09:00+09:00",
+  "checked_at": "2026-12-17T11:23+09:00",
   "counts": {
-   "new": 8,
-   "unchanged": 126,
+   "new": 3,
+   "unchanged": 131,
    "error": 0,
    "stale": 0
   },
