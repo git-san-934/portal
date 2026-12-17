@@ -11,6 +11,7 @@
 GitHub Actions(.github/workflows/update-buyback-edinet.yml)から実行される。EDINET_API_KEY(環境変数)が必要。
 TIME_LIMIT(秒)で打ち切り、途中までの結果を保存して次回に続きを取る。
 PROBE=件数 を付けると、その件数だけ本文のテキストをログに出して終わる(読み方の確認用)。
+PROBE_IDS="書類ID ..." を付けると、その報告書の本文と読んだ結果をログに出して終わる。
 """
 
 import io
@@ -362,6 +363,13 @@ def main():
     key = os.environ.get("EDINET_API_KEY")
     if not key:
         sys.exit("EDINET_API_KEY がありません")
+    if os.environ.get("PROBE_IDS"):
+        for doc_id in os.environ["PROBE_IDS"].split():
+            text = read_doc_text(key, doc_id)
+            log(f"===== {doc_id}")
+            log(text[:5000])
+            log(json.dumps(parse_report(text), ensure_ascii=False))
+        return
     year = int(os.environ.get("YEAR") or datetime.now(JST).year)
     cache = scan_documents(key, year)
     if os.environ.get("PROBE"):
