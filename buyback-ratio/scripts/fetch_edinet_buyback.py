@@ -36,6 +36,7 @@ HEADERS = {"User-Agent": "portal-buyback-edinet"}
 DATA = Path(__file__).resolve().parent.parent / "data"
 DOCS_PATH = DATA / "edinet_docs.json"
 OUT_PATH = DATA / "edinet_buyback.json"
+REPORTS_PATH = DATA / "edinet_reports.json"  # 読んだ報告書ごとの結果(読み直さないための控え)
 VERSION = 1  # 読み方の版。上げると全部読み直す
 DOC_TYPES = ("220", "230")
 START = time.monotonic()
@@ -139,18 +140,119 @@ def scan_documents(key, year):
 
 # ---------- 2. 報告書の本文 ----------
 
+def cell_text(html):
+    t = unescape(re.sub(r"<[^>]+>", " ", html))
+    t = unicodedata.normalize("NFKC", t)
+    return re.sub(r"[\s\u3000\xa0]+", " ", t).strip()
+
+
 def html_to_text(html):
     """表は1行を「セル | セル」の1行にし、それ以外は段落ごとに改行したテキストにする"""
     html = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", html)
-    html = re.sub(r"(?i)</t[dh]\s*>", " | ", html)
+
+    def row(m):
+        cells = [cell_text(c) for c in re.findall(r"(?is)<t[dh][^>]*>(.*?)</t[dh]\s*>", m.group(0))]
+        return "\n" + " | ".join(cells) + "\n"
+
+    html = re.sub(r"(?is)<tr[^>]*>.*?</tr\s*>", row, html)
     html = re.sub(r"(?i)<br\s*/?>", " ", html)
-    html = re.sub(r"(?i)</(tr|p|div|h\d|li|table)\s*>", "\n", html)
+    html = re.sub(r"(?i)</(p|div|h\d|li|table)\s*>", "\n", html)
     text = unescape(re.sub(r"<[^>]+>", " ", html))
     text = unicodedata.normalize("NFKC", text)
     text = re.sub(r"[ \t\u3000\xa0]+", " ", text)
     text = re.sub(r"\s*\n\s*", "\n", text)
-    text = re.sub(r"( \| )+\n", "\n", text)
     return text.strip()
+
+
+# ---------- 3. 本文から数字を読む ----------
+
+DATE_RE = re.compile(r"(令和|平成)?\s*(\d{1,4}|元)\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日")
+NUM = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
+NUM_RE = re.compile(r"(?<![\d.,])(" + NUM + r"|[-‐―－−—])(?![\d年月日])")
+RESOLUTION_RE = re.compile(r"(取締役会|株主総会)\s*[(（]([^)）]*)[)）]\s*(?:で|に|において)?の?\s*決議状況")
+PERIOD_RE = re.compile(r"取得期間\s*[:：]?\s*([^)）]*?)\s*[)）]")
+
+
+def to_date(m):
+    era, y, mo, d = m.groups()
+    y = 1 if y == "元" else int(y)
+    if era == "令和":
+        y += 2018
+    elif era == "平成":
+        y += 1988
+    try:
+        return date(y, int(mo), int(d)).isoformat()
+    except ValueError:
+        return None
+
+
+def dates_in(s):
+    return [d for d in (to_date(m) for m in DATE_RE.finditer(s)) if d]
+
+
+def numbers(s, n):
+    """s の先頭から数字を n 個(「-」は0)。日付や注記番号はよける"""
+    s = DATE_RE.sub(" ", s)
+    s = re.sub(r"\d{1,2}月\d{1,2}日", " ", s)
+    s = re.sub(r"\(上限\)|\(注\d*\)|注\d+", " ", s)
+    out = []
+    for m in NUM_RE.finditer(s):
+        v = m.group(1)
+        out.append(0.0 if not v[0].isdigit() else float(v.replace(",", "")))
+        if len(out) == n:
+            break
+    return out
+
+
+def after(label_re, s, n, stop=None):
+    m = re.search(label_re, s)
+    if not m:
+        return None
+    rest = s[m.end():]
+    if stop:
+        k = re.search(stop, rest)
+        if k:
+            rest = rest[:k.start()]
+    v = numbers(rest, n)
+    return v if len(v) == n else None
+
+
+def parse_report(text):
+    """自己株券買付状況報告書の本文から、決議ごとの枠と累計を読む"""
+    flat = re.sub(r"\s*\n\s*", " ", text)
+    flat = re.sub(r"\s*\|\s*", " | ", flat)
+    asof = None
+    m = re.search(r"取締役会決議による取得の状況\W*(?:(令和|平成)\s*)?(\d{1,4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})", flat)
+    if m:
+        asof = to_date(m)
+    start = flat.find("取締役会決議による取得の状況")
+    end = flat.find("【処理状況】", start)
+    sec = flat[start:end if end > 0 else None] if start >= 0 else ""
+    ms = list(RESOLUTION_RE.finditer(sec))
+    res = []
+    for i, m in enumerate(ms):
+        chunk = sec[m.start():ms[i + 1].start() if i + 1 < len(ms) else None]
+        body = chunk[m.end() - m.start():]
+        rd = dates_in(m.group(2))
+        pm = PERIOD_RE.search(body[:200])
+        pd = dates_in(pm.group(1)) if pm else []
+        cap_part = body[pm.end():] if pm else body
+        cap = numbers(re.split(r"報告月における|報告月末現在", cap_part)[0], 2)
+        cum = after(r"報告月末現在の累計取得自己株式", chunk, 2, stop=r"進捗")
+        prog = after(r"進捗状況\s*\(%\)", chunk, 2, stop=r"\(注\)|【|取締役会\s*[(（]")
+        r = {
+            "kind": m.group(1), "rd": rd, "p0": pd[0] if pd else None, "p1": pd[1] if len(pd) > 1 else None,
+            "ms": cap[0] if len(cap) == 2 and cap[0] else None, "my": cap[1] if len(cap) == 2 and cap[1] else None,
+            "cs": cum[0] if cum else None, "cy": cum[1] if cum else None,
+            "ps": prog[0] if prog else None, "py": prog[1] if prog else None,
+        }
+        # 枠の欄が読めないときは、累計÷進捗率から戻す
+        if r["my"] is None and r["cy"] and r["py"]:
+            r["my"], r["est"] = round(r["cy"] / (r["py"] / 100)), True
+        if r["ms"] is None and r["cs"] and r["ps"]:
+            r["ms"] = round(r["cs"] / (r["ps"] / 100))
+        res.append(r)
+    return {"asof": asof, "res": res}
 
 
 def read_doc_text(key, doc_id):
@@ -182,6 +284,80 @@ def probe(key, docs, n):
             log(f"読めませんでした: {e}")
 
 
+def month_end_before(day):
+    d = date.fromisoformat(day).replace(day=1) - timedelta(days=1)
+    return d.isoformat()
+
+
+def read_reports(key, docs):
+    """まだ読んでいない報告書を読む。新しい提出から順に、時間切れまで"""
+    cache = load(REPORTS_PATH, {})
+    cache = {k: v for k, v in cache.items() if v.get("v") == VERSION}
+    todo = [d for lst in docs.values() for d in lst if d["id"] not in cache]
+    todo.sort(key=lambda d: d["sub"], reverse=True)
+    log(f"報告書: {len(todo)} 件をこれから読みます(読み済み {len(cache)} 件)")
+
+    def work(d):
+        if out_of_time():
+            return d, None
+        try:
+            return d, parse_report(read_doc_text(key, d["id"]))
+        except Exception as e:  # noqa: BLE001
+            return d, {"err": str(e)[:200]}
+
+    n = 0
+    with ThreadPoolExecutor(WORKERS) as ex:
+        for d, r in ex.map(work, todo):
+            if r is None:
+                continue
+            if "err" in r:
+                log(f"  {d['id']} {d['name']}: {r['err']}")
+                continue  # 次回また読む
+            r["v"] = VERSION
+            if not r["res"]:
+                log(f"  {d['id']} {d['name']}: 決議の欄が見つかりませんでした")
+            cache[d["id"]] = r
+            n += 1
+            if n % 300 == 0:
+                save(REPORTS_PATH, cache)
+                log(f"  {n} 件まで読みました")
+    if out_of_time():
+        log("時間切れのため、残りは次回読みます")
+    save(REPORTS_PATH, cache)
+    return cache
+
+
+def summarize(docs, reports, year):
+    """決議ごとに一番新しい報告書の数字を残す"""
+    out = {}
+    for code, lst in docs.items():
+        best = {}
+        for d in lst:
+            r = reports.get(d["id"])
+            if not r:
+                continue
+            asof = r.get("asof") or month_end_before(d["sub"])
+            for x in r["res"]:
+                if not x["rd"]:
+                    continue
+                k = (x["kind"], min(x["rd"]))
+                rank = (asof, d["sub"], d["id"])
+                if k not in best or rank > best[k][0]:
+                    best[k] = (rank, dict(x, asof=asof, id=d["id"], sub=d["sub"]))
+        res = [v[1] for v in best.values()]
+        res.sort(key=lambda x: min(x["rd"]))
+        if res:
+            out[code] = {"n": lst[-1]["name"], "res": res}
+    n_docs = sum(len(v) for v in docs.values())
+    n_read = sum(1 for lst in docs.values() for d in lst if d["id"] in reports)
+    this_year = sum(1 for v in out.values() for x in v["res"] if min(x["rd"]).startswith(str(year)))
+    save(OUT_PATH, {
+        "updated": datetime.now(JST).strftime("%Y-%m-%d %H:%M"), "year": year,
+        "docs": n_docs, "read": n_read, "companies": out,
+    })
+    log(f"まとめ: {len(out)}社、{year}年決議 {this_year}件 (報告書 {n_read}/{n_docs} 件読み済み)")
+
+
 def main():
     key = os.environ.get("EDINET_API_KEY")
     if not key:
@@ -191,6 +367,8 @@ def main():
     if os.environ.get("PROBE"):
         probe(key, cache["docs"], int(os.environ["PROBE"]))
         return
+    reports = read_reports(key, cache["docs"])
+    summarize(cache["docs"], reports, year)
 
 
 if __name__ == "__main__":

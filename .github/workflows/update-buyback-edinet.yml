@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write # データをコミットする
+  actions: write # 比率の作り直しを起動する
 
 concurrency:
   group: buyback-edinet-data
@@ -36,5 +37,26 @@ jobs:
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
           TIME_LIMIT: "2700"
-          PROBE: ${{ github.event_name == 'pull_request' && '12' || '' }}
         run: python buyback-ratio/scripts/fetch_edinet_buyback.py
+      # PR では PR のブランチに結果をコミットする(初回は読む報告書が多いので、何回かに分かれる)
+      - name: 結果をコミット
+        id: commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add buyback-ratio/data/edinet_docs.json buyback-ratio/data/edinet_reports.json buyback-ratio/data/edinet_buyback.json
+          if git diff --cached --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git commit -m "自社株買い枠(EDINET)更新 ($(TZ=Asia/Tokyo date +%F))"
+          BRANCH="${{ github.head_ref || github.ref_name }}"
+          bash .github/scripts/push-with-retry.sh "$BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # GITHUB_TOKEN での push ではほかのワークフローが動かないため、比率の作り直しを明示的に起動する
+      - name: 自社株買い比率を作り直す
+        if: steps.commit.outputs.changed == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/run-workflow-with-retry.sh update-buyback-ratio.yml main
