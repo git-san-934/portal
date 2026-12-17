@@ -37,7 +37,6 @@ jobs:
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
           TIME_LIMIT: "2700"
-          PROBE_IDS: "S100ZLVQ S100ZMJI S100ZLX3 S100ZNWB S100ZN8U S100ZLCX S100YPW2 S100Z704 S100Y31J S100XY3J S100ZN5H S100ZBUY S100XLO2 S100YWV5 S100Z293 S100Y3UL"
         run: python buyback-ratio/scripts/fetch_edinet_buyback.py
       # PR では PR のブランチに結果をコミットする(初回は読む報告書が多いので、何回かに分かれる)
       - name: 結果をコミット
