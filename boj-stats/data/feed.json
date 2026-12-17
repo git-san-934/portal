@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T17:49+09:00",
- "report_date": "2026-12-17",
+ "generated_at": "2026-12-18T00:59+09:00",
+ "report_date": "2026-12-18",
  "days": [
   {
    "date": "2026-12-17",
@@ -17640,39 +17640,6 @@
      "time": "08:50"
     }
    ]
-  },
-  {
-   "date": "2026-09-18",
-   "items": [
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/about/release/sousaidouga.htm",
-     "name": "総裁記者会見（9月18日）動画の配信開始",
-     "url": "https://www.boj.or.jp/about/release/sousaidouga.htm",
-     "time": "16:50"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr260918b.pdf",
-     "name": "「補完当座預金制度基本要領」の一部改正について",
-     "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr260918b.pdf",
-     "time": "12:30"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr260918a.pdf",
-     "name": "「気候変動対応を支援するための資金供給オペレーション基本要領」の一部改正等について",
-     "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr260918a.pdf",
-     "time": "12:15"
-    },
-    {
-     "kind": "news",
-     "id": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k260918b.pdf",
-     "name": "（参考）金融市場調節方針の変更（2026年9月金融政策決定会合）",
-     "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k260918b.pdf",
-     "time": "12:10"
-    }
-   ]
   }
  ],
  "categories": [
@@ -20173,7 +20140,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-17T17:49+09:00",
+  "checked_at": "2026-12-18T00:59+09:00",
   "counts": {
    "new": 0,
    "unchanged": 134,
@@ -20182,9 +20149,7 @@
   },
   "total": 134,
   "problems": [],
-  "other_errors": [
-   "BOJNEWS: 日銀の新着情報 ParseError: not well-formed (invalid token): line 10, column 69"
-  ]
+  "other_errors": []
  },
  "trade_updated": "2026-11-27",
  "tankan_latest": "2026-12",
