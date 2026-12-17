@@ -130,13 +130,14 @@
         <button type="button" class="reload-btn" id="reload">最新データを読み込む</button>
         <a class="refresh-btn" id="refresh" target="_blank" rel="noopener">今すぐ更新</a>
       </p>
-      <p class="note">「今すぐ更新」を押すと GitHub の画面が開くので「Create」を押してください。3〜5分で、いまの株価でふるいとチャートを作り直します（GitHub へのログインが必要です）。ふだんは平日の取引が終わったあと（16:35・20:35、翌朝11:05）と、SBIスクリーナーの CSV を入れたときに自動で作り直します。3銘柄そのものは、黒字に戻る根拠を調べたうえで選び、下の「これまでに選んだ銘柄」に日付ごとに残します。</p>
+      <p class="note">「今すぐ更新」を押すと GitHub の画面が開くので「Create」を押してください。3〜5分で、いまの株価でふるいとチャートを作り直します（GitHub へのログインが必要です）。ふだんは平日の取引が終わったあと（16:35・20:35、翌朝11:05）と、SBIスクリーナーの CSV を入れたときに自動で作り直します。その日のふるいの1〜3位を3銘柄として選び、下の「これまでに選んだ銘柄」に日付ごとに残します。</p>
       <details class="note" style="margin-top:0.6rem">
         <summary>どうやって選んでいるの？</summary>
         <ol class="steps">
           <li><b>ふるい（機械でできるところ）：</b>昔からある、景気で利益が上下する業種（鉄鋼・化学・繊維・紙・石油石炭・ゴム・ガラス土石・非鉄・金属製品・機械・輸送用機器・電気ガス・海運・建設・鉱業・卸売など）で、10年のうち赤字が1回以上・黒字が3回以上（赤字と黒字をくり返す）、いまの1株利益（EPS）が10年の最高の3分の1以下（景気の谷）の会社。</li>
           <li><b>3つのチェック：</b>A「いま赤字」、B「戻れば2倍以上（10年の最高EPS×PER8倍 が いまの株価の2倍以上）」、C「つぶれにくい（自己資本比率40%以上）」。合格数が多い順、同じなら2年連続赤字・値上がり余地の大きい順に並べます。</li>
-          <li><b>人が調べるところ：</b>ふるいの上のほうから、本のチェックリスト（業界ごと消えないか・同業も同じ時期に赤字か・売れる数や値段が戻りそうか・赤字の原因が消えそうか・PSR が安いか・売る条件）を1社ずつ確かめ、「こういう理由で黒字に戻る」と説明できる3社を選びます。</li>
+          <li><b>毎日の3銘柄：</b>ふるいの1〜3位を、その日の3銘柄として自動で選び、4〜6位を次点として日付ごとに残します。</li>
+          <li><b>人が調べるところ：</b>本のチェックリスト（業界ごと消えないか・同業も同じ時期に赤字か・売れる数や値段が戻りそうか・赤字の原因が消えそうか・PSR が安いか・売る条件）で1社ずつ確かめた銘柄は、「黒字に戻る根拠を調べた銘柄」に理由つきで載せます。</li>
         </ol>
         <p class="note">目標株価の目安は「10年の最高EPS × PER 8倍」です（好調なときは利益がふくらむので PER は低めに見ます。本の名村造船所の例は5倍）。1期だけとび抜けた利益（2番目の3倍超）は一回きりとみて2番目を使います。株価は SBIスクリーナー共通データ（取引終了後は東証株価データベースの終値）、EPS・配当・自己資本比率は有価証券報告書（銘柄スクリーニングのデータ）、業種は JPX の一覧です。勉強用の分析で、買うおすすめではありません。</p>
       </details>
@@ -149,6 +150,10 @@
     <p class="note">各銘柄の2つめのチャートは、<a href="../earnings-value/">収益バリュー株選出</a>と同じ形です。オレンジと緑の点線は「その年の利益（EPS）×過去10年でいちばん高い／低いPER」、紫の破線は1株あたり純資産、灰色の棒は自社株買い額（右軸、億円）です。赤字の年は利益がマイナスなので点線が途切れます。</p>
     <div id="top"><p class="note">読み込み中...</p></div>
 
+    <h2 class="sec">黒字に戻る根拠を調べた銘柄</h2>
+    <p class="note">本のチェックリストで1社ずつ確かめ、理由・気をつけること・売る条件を書いた銘柄です（今回の3銘柄に入っているものは上に表示）。</p>
+    <div id="research"><p class="note">読み込み中...</p></div>
+
     <h2 class="sec">ふるいに残った銘柄</h2>
     <p class="note" id="cands-note"></p>
     <div class="tools"><label><input type="checkbox" id="show-all" /> 全部表示（ふだんは上位50）</label></div>
@@ -158,7 +163,7 @@
     </tr></thead><tbody id="cands"></tbody></table></div>
 
     <h2 class="sec">これまでに選んだ銘柄</h2>
-    <p class="note">選んだ日ごとに、3銘柄と次点を残しています。表の株価は選んだ日の値、チャートは最新のデータです。</p>
+    <p class="note">株価の日付ごとに、その日に選ばれた3銘柄（ふるいの1〜3位）と次点（4〜6位）を残しています。同じ日に作り直したときは、新しい結果で上書きします。数字はその日の値です。</p>
     <div id="hist"><p class="note">読み込み中...</p></div>
   </div>
 <script src="../earnings-value/chart.js"></script>
@@ -175,7 +180,7 @@
   const X0 = Date.UTC(2016, 5, 1), X1 = Date.UTC(2027, 1, 1);
   const t = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
   const xs = (s) => L + (t(s) - X0) / (X1 - X0) * (W - L - R);
-  let D = null, P = null;
+  let D = null, P = null, H_ = null;
 
   function niceMax(v) {
     if (!(v > 0)) return 1;
@@ -256,7 +261,7 @@
   const list = (a) => `<ul>${(a || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
 
   // r = チャート用データ、x = picks.json の銘柄(選んだ日の数字と理由)、full = 理由やチェックリストも出すか
-  function card(r, x, label, pre, full) {
+  function card(r, x, label, pre, full, row, then) {
     const c = chart(r, pre);
     const up = r.target ? r.target / r.cur - 1 : null;
     const dev = up == null ? "" : `<span class="dev ${up > 0 ? "above" : "below"}">目標まで ${up >= 0 ? "+" : ""}${(up * 100).toFixed(0)}%</span>`;
@@ -268,7 +273,9 @@
     const meta = `株価 ${yen(r.cur)}円（${pd}）・時価総額 約${r.mc == null ? "—" : yen(r.mc)}億円` +
       (r.psr != null ? `・PSR ${fx(r.psr)}倍（今期売上予想 ${yen(r.sales)}億円）` : "") +
       `・10年の最高EPS ${r.eps_max == null ? "—" : r.eps_max}円` + (r.per_lo != null ? `・過去の黒字の年のPER ${r.per_lo}〜${r.per_hi}倍` : "");
-    const since = x ? `<p class="chk"><span>選んだ日の株価 ${yen(x.price)}円 → 今 ${yen(r.cur)}円（${chg(x.price, r.cur)}）</span>${x.sec ? `<span>${esc(x.sec)}</span>` : ""}</p>` : "";
+    const since = (then ? `<p class="chk"><span>選んだ日の株価 ${yen(then.price)}円 → 今 ${yen(r.cur)}円（${chg(then.price, r.cur)}）</span>${then.rank ? `<span>選んだ日：ふるい${then.rank}位・チェック ${then.score}/3</span>` : ""}</p>` : "") +
+      (row ? `<p class="chk"><span>${esc(row.sec || "")}</span><span>${mark(row.chk[0])} A いま赤字（直近EPS ${fx(row.eps, 1)}円${row.streak >= 2 ? `・${row.streak}期連続` : ""}）</span><span>${mark(row.chk[1])} B 戻れば${fx(row.up)}倍</span><span>${mark(row.chk[2])} C 自己資本比率 ${pct(row.er)}</span></p>` : "") +
+      (x && !full ? `<p class="chk"><span>${esc(x.catch || "")}（${esc(x.date || "")}に根拠を調べた銘柄）</span></p>` : "");
     let more = "";
     if (x && full) {
       more = `<p class="catch">${esc(x.catch)}</p><p class="story">${esc(x.story)}</p>
@@ -303,12 +310,28 @@
 
   const entries = () => ((P && P.entries) || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
 
+  // picks.json で黒字に戻る根拠を調べた銘柄(いちばん新しい調べ)。コード → 調べた内容
+  function research() {
+    const m = new Map();
+    entries().slice().reverse().forEach((e) => e.picks.forEach((x) => m.set(x.c, Object.assign({ date: e.date.replace(/-/g, "/") }, x))));
+    return m;
+  }
+
+  // 今回の3銘柄: ふるいの1〜3位(毎日自動)。根拠を調べてある銘柄は理由も出す
   function renderTop() {
+    const CH = D.chart_by_code || {}, RS = research();
+    const byC = new Map(D.rows.map((x) => [x.c, x]));
+    const cs = (D.top || []).filter((c) => CH[c]);
+    $("sum").innerHTML = `<p class="sum"><b>${D.price_date.replace(/-/g, "/")}の株価で、ふるいの1〜3位を自動で選びました。</b>本では最後に「黒字に戻る理由を説明できるか」を人が確かめます。下の「黒字に戻る根拠を調べた銘柄」もあわせて見てください。</p>`;
+    $("top").innerHTML = cs.length ? cs.map((c, i) => card(CH[c], RS.get(c) || null, `${i + 1}位`, "t", !!RS.get(c), byC.get(c), null)).join("")
+      : '<p class="note">ふるいに残った銘柄がありませんでした。</p>';
     const es = entries();
-    if (!es.length) { $("top").innerHTML = '<p class="note">まだ選んだ銘柄がありません。</p>'; return; }
-    const e = es[0], CH = D.chart_by_code || {};
-    $("sum").innerHTML = `<p class="sum"><b>${e.date.replace(/-/g, "/")}に選びました。</b>${esc(e.summary || "")}</p>`;
-    $("top").innerHTML = e.picks.filter((x) => CH[x.c]).map((x, i) => card(CH[x.c], x, `${i + 1}`, "t", true)).join("");
+    if (!es.length) { $("research").innerHTML = '<p class="note">まだありません。</p>'; return; }
+    const e = es[0], top = new Set(cs);
+    const rest = e.picks.filter((x) => CH[x.c] && !top.has(x.c));
+    $("research").innerHTML = `<p class="sum"><b>${e.date.replace(/-/g, "/")}に調べました。</b>${esc(e.summary || "")}</p>` +
+      (rest.length ? rest.map((x) => card(CH[x.c], RS.get(x.c), "調べた銘柄", "r", true, byC.get(x.c), x)).join("")
+        : '<p class="note">調べた銘柄は、すべて上の「今回の3銘柄」に入っています。</p>');
   }
 
   function renderCands() {
@@ -325,31 +348,33 @@
         <td>${mark(x.chk[0])}</td><td>${mark(x.chk[1])}</td><td>${mark(x.chk[2])}</td></tr>`).join("");
   }
 
+  // 履歴(history.json): 株価の日付ごとに、その日に持っている3銘柄と、ふるいの上位(次点)を残す
   function renderHist() {
-    const es = entries();
+    const es = (H_ && H_.entries) || [];
     if (!es.length) { $("hist").innerHTML = '<p class="note">まだ履歴がありません。</p>'; return; }
     const CH = D.chart_by_code || {};
     const byC = new Map(D.rows.map((x) => [x.c, x]));
+    const RS = research();
     const now = (c) => (CH[c] ? CH[c].cur : byC.has(c) ? byC.get(c).price : null);
-    const row = (x, label, why) => `<tr><td class="left">${label}</td>
+    const row = (x, label) => `<tr><td class="left">${label}</td>
       <td class="left"><a href="${QUOTE(x.c)}" target="_blank" rel="noopener">${x.c} ${esc(x.n)}</a></td>
-      <td>${yen(x.price)}</td><td>${x.target ? yen(x.target) : "—"}</td><td>${x.psr == null ? "—" : fx(x.psr) + "倍"}</td>
-      <td>${now(x.c) == null ? "—" : chg(x.price, now(x.c))}</td><td class="left" style="white-space:normal;min-width:16rem">${esc(why || x.catch || "")}</td></tr>`;
+      <td>${yen(x.price)}</td><td>${x.target ? yen(x.target) : "—"}</td><td>${x.up == null ? "—" : fx(x.up) + "倍"}</td>
+      <td>${pct(x.er)}</td><td>${x.rank == null ? "—" : x.rank + "位"}${x.score == null ? "" : `（${x.score}/3）`}</td>
+      <td>${now(x.c) == null ? "—" : chg(x.price, now(x.c))}</td></tr>`;
     $("hist").innerHTML = es.map((e, i) => `<details class="hist" data-i="${i}"${i === 0 ? " open" : ""}>
-      <summary><b>${e.date.replace(/-/g, "/")}</b>${e.picks.map((x) => esc(x.n)).join("・")}</summary>
-      <div class="scroll"><table><thead><tr><th class="left"></th><th class="left">銘柄</th><th>選んだ日の株価</th><th>目標の目安</th><th>PSR</th><th>今の株価まで</th><th class="left">ひとこと</th></tr></thead>
-      <tbody>${e.picks.map((x, j) => row(x, j + 1 + "")).join("")}${(e.next || []).map((x) => row(x, "次点", x.why)).join("")}</tbody></table>
-      <p class="note" style="padding:0 0.75rem 0.5rem">${esc(e.by || "")}・株価は${esc(e.price_src || "")}。表の数字は選んだ日の値、チャートは最新のデータです。</p></div>
+      <summary><b>${e.date.replace(/-/g, "/")}</b>${e.top.map((x) => esc(x.n)).join("・")}</summary>
+      <div class="scroll"><table><thead><tr><th class="left"></th><th class="left">銘柄</th><th>株価</th><th>目標の目安</th><th>目標÷株価</th><th>自己資本比率</th><th>ふるいの順位</th><th>今の株価まで</th></tr></thead>
+      <tbody>${e.top.map((x, j) => row(x, j + 1 + "")).join("")}${(e.next || []).map((x) => row(x, "次点")).join("")}</tbody></table>
+      <p class="note" style="padding:0 0.75rem 0.5rem">ふるいの1〜3位がその日の3銘柄、4〜6位が次点です。ふるいに残ったのは${e.n_pass}銘柄・${e.run_at}に作成（${esc(e.price_src)}）。表の数字はその日の値、チャートは最新のデータです。</p></div>
       <div class="hist-charts" style="padding:0 0.5rem"></div>
     </details>`).join("");
-    // チャートは開いたときに描く(履歴が増えても重くならないように)。収益バリュー株選出と同じく、
-    // いちばん新しい項目も含めて、選んだ日ごとに銘柄のチャートを残す
+    // チャートは開いたときに描く(履歴が増えても重くならないように)
     const draw = (d) => {
       const box = d.querySelector(".hist-charts");
       if (box.dataset.done) return;
       box.dataset.done = "1";
       const e = es[+d.dataset.i];
-      box.innerHTML = e.picks.filter((x) => CH[x.c]).map((x, j) => card(CH[x.c], x, `${e.date.slice(5).replace("-", "/")}の${j + 1}`, "h" + d.dataset.i + "_", false)).join("");
+      box.innerHTML = e.top.filter((x) => CH[x.c]).map((x, j) => card(CH[x.c], RS.get(x.c) || null, `${e.date.slice(5).replace("-", "/")}の${j + 1}位`, "h" + d.dataset.i + "_", false, byC.get(x.c) || null, x)).join("");
     };
     document.querySelectorAll("details.hist").forEach((d) => {
       if (d.open) draw(d);
@@ -362,8 +387,8 @@
     btn.disabled = true;
     $("status").textContent = "読み込み中...";
     const get = (f) => fetch(f + "?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json());
-    return Promise.all([get("data/latest.json"), get("data/picks.json")]).then(([d, p]) => {
-      D = d; P = p;
+    return Promise.all([get("data/latest.json"), get("data/picks.json"), get("data/history.json").catch(() => null)]).then(([d, p, h]) => {
+      D = d; P = p; H_ = h;
       $("status").textContent = `${d.updated} に作り直しました。株価は${d.price_date}（${d.price_src}）、会社の数字は${d.fy_range}の有価証券報告書です。`;
       renderTop(); renderCands(); renderHist();
     }).catch(() => { $("status").textContent = "データを読み込めませんでした。"; })

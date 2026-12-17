@@ -8,8 +8,9 @@
 (https://claude.ai/artifact/Ld2YjdtA3XDEwbNzj8m8JB)のチェックリストです。
 
 資産バリュー株選出(`asset-value/`)・収益バリュー株選出(`earnings-value/`)と同じ作り(ふるい・チャート・履歴・自動更新・「今すぐ更新」)です。
-ちがうのは **最後の3銘柄を機械で決めない** ところ。本が「黒字に戻る理由を人に説明できるときだけ買う」としているため、
-機械は下調べ(ふるいとチャート)だけを毎回やり直し、3銘柄は根拠を調べてから `data/picks.json` に理由つきで書きます。
+毎日、ふるいの順位1〜3位をその日の3銘柄として自動で選び、4〜6位を次点として `data/history.json` に日付ごとに残します。
+本は最後に「黒字に戻る理由を人に説明できるか」を確かめるとしているので、根拠を調べた銘柄は `data/picks.json` に理由つきで書き、
+ページの「黒字に戻る根拠を調べた銘柄」(3銘柄に入ったときはそのカード)に表示します。
 
 ## ふるい(`scripts/select_cyclical.py`)
 
@@ -28,9 +29,9 @@
 
 2026-12-14 の SBI データでは133銘柄がふるいに残り、ユニプレスが2位、SECカーボンが5位、日本コークス工業が15位(自己資本比率で C が×)でした。
 
-## 3銘柄の選び方(人または Claude が調べる)
+## 黒字に戻る根拠の調べ方(人または Claude)
 
-ふるいの上のほうから、解説ドキュメントの「銘柄選びチェックリスト」を1社ずつ確かめます。
+毎日の3銘柄は自動ですが、買う前にはふるいの上のほうから、解説ドキュメントの「銘柄選びチェックリスト」を1社ずつ確かめます。
 
 | まとまり | 確かめること |
 |---|---|
@@ -46,8 +47,9 @@
 
 | ファイル | 中身 | 誰が書くか |
 |---|---|---|
-| `data/picks.json` | 選んだ3銘柄と次点の記録。選んだ日ごとに1件。理由・気をつけること・売る条件・チェックリストの結果・調べた資料つき。数字は選んだ日の値のまま残す | 人 / Claude |
-| `data/latest.json` | 最新の結果。`rows` がふるいに残った全銘柄(チェック結果つき)、`chart_by_code` が `picks.json` に出てくる全銘柄のチャート(毎回最新のデータで作り直す)。各銘柄の `ev` は2つめのチャート(収益バリュー株選出と同じ形)のデータ | Actions |
+| `data/picks.json` | 黒字に戻る根拠を調べた銘柄の記録。調べた日ごとに1件。理由・気をつけること・売る条件・チェックリストの結果・調べた資料つき。数字は選んだ日の値のまま残す | 人 / Claude |
+| `data/latest.json` | 最新の結果。`rows` がふるいに残った全銘柄(チェック結果つき)、`top` が今回の3銘柄、`chart_by_code` が今回の3銘柄・履歴に残る全銘柄・`picks.json` に出てくる銘柄のチャート(毎回最新のデータで作り直す)。各銘柄の `ev` は2つめのチャート(収益バリュー株選出と同じ形)のデータ | Actions |
+| `data/history.json` | 株価の日付ごとに1件(同じ日に作り直したら上書き)。その日のふるいの1〜3位(3銘柄)と4〜6位(次点)の株価・目標までの余地・チェック結果。数字はその日の値のまま残す(資産バリュー株選出と同じ) | Actions |
 | `data/sectors.json` | 銘柄コード → 東証33業種。取れなかったときのための控え | Actions |
 
 材料は `sbi-screener/data/latest.json`(株価・時価総額・信用残)、tse-price-db の `data/latest.json`(SBI と同じ日以降の終値があれば差し替え)、
@@ -66,16 +68,19 @@
 ```sh
 pip install -r cyclical-value/scripts/requirements.txt
 python cyclical-value/scripts/select_cyclical.py
+# 過去の日の履歴を作り直すとき(その日の SBI データを使う)
+SBI_PATH=sbi-screener/data/history/2026-12-15.json SKIP_TSE=1 python cyclical-value/scripts/select_cyclical.py
 # 年末株価(Yahoo Finance)や業種一覧を取らずに試すとき
 SKIP_PRICES=1 SKIP_SECTORS=1 python cyclical-value/scripts/select_cyclical.py
 ```
 
-## 銘柄を追加・入れかえるとき(追加・変更のルール)
+## 調べた銘柄を追加するとき(追加・変更のルール)
 
-- 新しく選ぶときは `data/picks.json` の `entries` の **いちばん上に1件足す**。古い項目は消さない(過去に選んだ銘柄のチャートも作り続ける)
+- 3銘柄そのものは毎日自動で選ぶので、手で足さない。選ぶ数は `select_cyclical.py` の `TOP_N`(3銘柄)と `NEXT_N`(次点)
+- 根拠を調べた銘柄を足すときは `data/picks.json` の `entries` の **いちばん上に1件足す**。古い項目は消さない(過去に選んだ銘柄のチャートも作り続ける)
 - 1件の形:
   - `date`(選んだ日)・`by`(だれが選んだか)・`price_src`(株価の出どころ)・`summary`(3銘柄をまとめた説明)
-  - `picks`: 3銘柄。各銘柄に `c`(コード)・`n`(名前)・`sec`(業種と中身)・`price`・`mc`(時価総額 億円)・`sales`(今期の売上高予想 億円)・
+  - `picks`: 調べた銘柄。各銘柄に `c`(コード)・`n`(名前)・`sec`(業種と中身)・`price`・`mc`(時価総額 億円)・`sales`(今期の売上高予想 億円)・
     `psr`・`pbr`・`er`(自己資本比率)・`eps_max`・`target`(目安の目標株価)・`up`(目標÷株価)・`dy`(配当利回り%)・
     `catch`(ひとこと)・`story`(中学生にもわかる説明)・`reasons`(黒字に戻る根拠)・`risks`(気をつけること)・
     `sell`(売る条件)・`checks`(`[まとまり, 質問, "○"/"△"/"×", メモ]` の並び)・`sources`(`[資料名, URL]` の並び)
@@ -83,5 +88,6 @@ SKIP_PRICES=1 SKIP_SECTORS=1 python cyclical-value/scripts/select_cyclical.py
 - 同じ銘柄を持ち続けるときも、見直した日に新しい項目を足し、理由を書き直す
 - 売ったときやシナリオがくずれたときは、新しい項目の `summary` にそう書き、その銘柄を `picks` から外す
 - `picks.json` を main に入れると、ふるいとチャートが自動で作り直される
+- 履歴を直すときは `data/history.json` の該当する日の項目を消すか直す
 - ふるいの基準を変えるときは `select_cyclical.py` の上のほうの定数(`OLD_SECTORS`・`LOSS_MIN`・`PROFIT_MIN`・`TROUGH`・`TARGET_PER`・`UPSIDE_OK`・`ER_OK`・`SPIKE`)を変える。
   変えたら、ページの「どうやって選んでいるの？」とこの README の「ふるい」も同じに直す
