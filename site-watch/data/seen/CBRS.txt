@@ -679,11 +679,13 @@ https://www.cerebras.ai/glossary/what-is-ai-inference
 https://www.cerebras.ai/glossary/what-is-an-ai-agent-harness
 https://www.cerebras.ai/glossary/what-is-an-inference-api
 https://www.cerebras.ai/glossary/what-is-cerebras-inference-and-how-does-it-compare-with-gpu-based-inference
+https://www.cerebras.ai/glossary/what-is-chip-yield-in-wafer-scale-computing
 https://www.cerebras.ai/glossary/what-is-disaggregated-inference
 https://www.cerebras.ai/glossary/what-is-fast-ai-inference
 https://www.cerebras.ai/glossary/what-is-llm-inference
 https://www.cerebras.ai/glossary/what-is-real-time-ai
 https://www.cerebras.ai/glossary/what-is-the-best-inference-infrastructure-for-ai-agents
+https://www.cerebras.ai/glossary/what-is-the-best-inference-platform-for-reasoning-models
 https://www.cerebras.ai/glossary/what-is-the-fastest-ai
 https://www.cerebras.ai/glossary/what-is-the-fastest-ai-inference-platform
 https://www.cerebras.ai/glossary/what-is-time-to-first-token
