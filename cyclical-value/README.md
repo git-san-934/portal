@@ -48,6 +48,7 @@
 |---|---|---|
 | `data/picks.json` | 選んだ3銘柄と次点の記録。選んだ日ごとに1件。理由・気をつけること・売る条件・チェックリストの結果・調べた資料つき。数字は選んだ日の値のまま残す | 人 / Claude |
 | `data/latest.json` | 最新の結果。`rows` がふるいに残った全銘柄(チェック結果つき)、`chart_by_code` が `picks.json` に出てくる全銘柄のチャート(毎回最新のデータで作り直す)。各銘柄の `ev` は2つめのチャート(収益バリュー株選出と同じ形)のデータ | Actions |
+| `data/history.json` | 株価の日付ごとに1件(同じ日に作り直したら上書き)。その日に持っている3銘柄の株価・目標までの余地・ふるいの順位と、次点(ふるいの上位3つ、選んだ銘柄を除く)。数字はその日の値のまま残す(資産バリュー株選出と同じ) | Actions |
 | `data/sectors.json` | 銘柄コード → 東証33業種。取れなかったときのための控え | Actions |
 
 材料は `sbi-screener/data/latest.json`(株価・時価総額・信用残)、tse-price-db の `data/latest.json`(SBI と同じ日以降の終値があれば差し替え)、
@@ -66,6 +67,8 @@
 ```sh
 pip install -r cyclical-value/scripts/requirements.txt
 python cyclical-value/scripts/select_cyclical.py
+# 過去の日の履歴を作り直すとき(その日の SBI データを使う)
+SBI_PATH=sbi-screener/data/history/2026-12-15.json SKIP_TSE=1 python cyclical-value/scripts/select_cyclical.py
 # 年末株価(Yahoo Finance)や業種一覧を取らずに試すとき
 SKIP_PRICES=1 SKIP_SECTORS=1 python cyclical-value/scripts/select_cyclical.py
 ```
