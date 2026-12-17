@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-17T07:57+09:00",
+ "updated_at": "2026-12-17T10:36+09:00",
  "tdnet": "ok",
  "edinet": "ok",
  "sec": "取得できませんでした",
@@ -17,6 +17,14 @@
    ],
    "items": [
     {
+     "date": "2026-12-16",
+     "title": "Gimlet Labs serves up Nvidia GPUs on Cerebras' dinner-plate-sized chips for super-fast inference News",
+     "url": "https://www.theregister.com/systems/2026/12/16/gimlet-labs-serves-up-nvidia-gpus-on-cerebras-dinner-plate-sized-chips-for-super-fast-inference/5316845",
+     "source": "official",
+     "first_seen": "2026-12-17T10:36+09:00",
+     "title_ja": "Gimlet Labs は、Cerebras のディナープレートサイズのチップ上で Nvidia GPU を提供し、超高速推論を実現します ニュース"
+    },
+    {
      "date": "2026-11-12",
      "title": "Cerebras lifts annual sales forecast on strong AI-linked demand, shares surge News",
      "url": "https://www.reuters.com/business/cerebras-raises-annual-sales-forecast-strong-ai-linked-demand-2026-11-12/",
@@ -26,19 +34,19 @@
     },
     {
      "date": "2026-11-12",
-     "title": "Cerebras surges 17% after beating on quarterly revenue and announcing Microsoft deal News",
-     "url": "https://www.cnbc.com/2026/11/12/cerebras-systems-cbrs-q3-earnings-report-2026.html",
-     "source": "official",
-     "first_seen": "2026-11-13T10:27+09:00",
-     "title_ja": "Cerebras、四半期売上高を上回ったこととMicrosoftとの提携発表を受けて17%急騰 ニュース"
-    },
-    {
-     "date": "2026-11-12",
      "title": "AI Chipmaker Cerebras Tops Q3 Views, Adds Big Customers November 12, 2026 News",
      "url": "https://www.investors.com/news/technology/cerebras-stock-cbrs-q3-2026-earnings/",
      "source": "official",
      "first_seen": "2026-11-13T10:27+09:00",
      "title_ja": "AI チップメーカー Cerebras、第 3 四半期の閲覧数でトップ、大口顧客を追加 2026 年 11 月 12 日"
+    },
+    {
+     "date": "2026-11-12",
+     "title": "Cerebras surges 17% after beating on quarterly revenue and announcing Microsoft deal November 12, 2026 News",
+     "url": "https://www.cnbc.com/2026/11/12/cerebras-systems-cbrs-q3-earnings-report-2026.html",
+     "source": "official",
+     "first_seen": "2026-11-13T10:27+09:00",
+     "title_ja": "Cerebras、四半期売上高を上回ったこととMicrosoftとの提携発表を受けて17%急騰 2026年11月12日 ニュース"
     },
     {
      "date": "2026-09-28",
