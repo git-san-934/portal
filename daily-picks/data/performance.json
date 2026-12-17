@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T15:53+09:00",
+ "updated_at": "2026-12-17T22:50+09:00",
  "latest_price_date": "2026-12-17",
  "rules": {
   "stop_buffer": 0.99,
@@ -8,7 +8,7 @@
  "summary": {
   "picks": 91,
   "with_data": 91,
-  "avg_ret_pct": 1.79,
+  "avg_ret_pct": 1.76,
   "win_rate_pct": 62.6,
   "best": "能美防災",
   "worst": "フリービット",
@@ -3574,10 +3574,10 @@
    "target": 3818.3,
    "risk_pct": 1.7,
    "target_pct": 5.0,
-   "days_held": 31,
-   "last_date": "2026-12-15",
-   "last_close": 3810.0,
-   "ret_pct": 4.81,
+   "days_held": 33,
+   "last_date": "2026-12-17",
+   "last_close": 3715.0,
+   "ret_pct": 2.2,
    "max_up_pct": 11.14,
    "max_down_pct": 0.0,
    "horizon": {
