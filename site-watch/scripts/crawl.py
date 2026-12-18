@@ -423,6 +423,18 @@ def find_home(code, currency="JPY"):
     return urlunparse((p.scheme, p.netloc.lower(), p.path or "/", "", "", ""))
 
 
+# 機械翻訳が社名を普通の単語として訳してしまうもの(訳のあとで社名に戻す)
+FIX_JA = {"大脳": "Cerebras", "大脳システム": "Cerebras Systems"}
+# タイトルの末尾の「 | 社名」「 - 社名」は訳さずにそのまま残す
+SITE_SUFFIX = re.compile(r"\s+[|｜\-–—]\s+([^|｜\-–—]{2,40})$")
+
+
+def fix_ja(ja):
+    for k in sorted(FIX_JA, key=len, reverse=True):
+        ja = ja.replace(k, FIX_JA[k])
+    return ja
+
+
 def translate_titles(items):
     """英語のタイトルに日本語訳(title_ja)を付ける。訳し方はニュース・開示(news/scripts/fetch_news.py)と同じ。"""
     try:
@@ -432,8 +444,12 @@ def translate_titles(items):
         print(f"翻訳: 準備できませんでした({type(e).__name__})")
         return
     cache = load_json(TRANSLATE_CACHE_PATH, {})
-    used = [it for it in items if it.get("title") and fn.needs_translation(it["title"])]
-    todo = list(dict.fromkeys(it["title"] for it in used if it["title"] not in cache))[:300]
+    def split(title):
+        m = SITE_SUFFIX.search(title)
+        return (title[: m.start()], m.group(0)) if m and fn.needs_translation(title[: m.start()]) else (title, "")
+
+    used = [it for it in items if it.get("title") and fn.needs_translation(split(it["title"])[0])]
+    todo = list(dict.fromkeys(split(it["title"])[0] for it in used if split(it["title"])[0] not in cache))[:300]
     errors = {}
     key = os.environ.get("DEEPL_API_KEY", "").strip()
     if key and todo:
@@ -459,9 +475,10 @@ def translate_titles(items):
         print(f"翻訳: {name} のエラー: {err}")
     for it in items:
         it.pop("title_ja", None)
-        if it.get("title") in cache and it in used:
-            it["title_ja"] = cache[it["title"]]
-    keep = {it["title"] for it in used}
+        body, suffix = split(it.get("title") or "")
+        if body in cache and it in used:
+            it["title_ja"] = fix_ja(cache[body]) + suffix
+    keep = {split(it["title"])[0] for it in used}
     TRANSLATE_CACHE_PATH.write_text(json.dumps({k: v for k, v in cache.items() if k in keep}, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"翻訳: 訳あり {sum(1 for it in used if 'title_ja' in it)}/{len(used)} 件")
 
