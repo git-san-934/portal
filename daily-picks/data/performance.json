@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:52+09:00",
+ "updated_at": "2026-12-18T17:49+09:00",
  "latest_price_date": "2026-12-18",
  "rules": {
   "stop_buffer": 0.99,
@@ -8,7 +8,7 @@
  "summary": {
   "picks": 94,
   "with_data": 94,
-  "avg_ret_pct": 1.93,
+  "avg_ret_pct": 1.94,
   "win_rate_pct": 64.9,
   "best": "コナミグループ",
   "worst": "長谷工コーポレーション",
@@ -24,8 +24,8 @@
   "n_5d": 82,
   "avg_10d_pct": 0.94,
   "n_10d": 67,
-  "avg_20d_pct": 1.89,
-  "n_20d": 42
+  "avg_20d_pct": 2.0,
+  "n_20d": 43
  },
  "rows": [
   {
@@ -2046,17 +2046,18 @@
    "target": 1347.8,
    "risk_pct": 5.0,
    "target_pct": 15.0,
-   "days_held": 19,
-   "last_date": "2026-12-17",
-   "last_close": 1238.0,
-   "ret_pct": 5.63,
+   "days_held": 20,
+   "last_date": "2026-12-18",
+   "last_close": 1249.0,
+   "ret_pct": 6.57,
    "max_up_pct": 7.25,
    "max_down_pct": -2.73,
    "horizon": {
     "1": -1.11,
     "3": -0.17,
     "5": 1.54,
-    "10": 3.41
+    "10": 3.41,
+    "20": 6.57
    },
    "exit": {
     "date": "2026-11-24",
