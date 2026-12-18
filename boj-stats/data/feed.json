@@ -1,7 +1,156 @@
 {
- "generated_at": "2026-12-18T07:59+09:00",
+ "generated_at": "2026-12-18T10:32+09:00",
  "report_date": "2026-12-18",
  "days": [
+  {
+   "date": "2026-12-18",
+   "items": [
+    {
+     "kind": "release",
+     "id": "CPI_CPI_ALL_YOY",
+     "name": "消費者物価（全国・総合）前年比",
+     "obs": "2026-11",
+     "value": "2.5",
+     "unit": "%",
+     "change": "+0.200%pt"
+    },
+    {
+     "kind": "release",
+     "id": "CPI_CPI_CORE_YOY",
+     "name": "消費者物価（全国・生鮮食品を除く総合）前年比",
+     "obs": "2026-11",
+     "value": "2.6",
+     "unit": "%",
+     "change": "+0.400%pt"
+    },
+    {
+     "kind": "release",
+     "id": "CPI_CPI_CORECORE_YOY",
+     "name": "消費者物価（全国・生鮮食品及びエネルギーを除く総合）前年比",
+     "obs": "2026-11",
+     "value": "2.2",
+     "unit": "%",
+     "change": "+0.000%pt"
+    },
+    {
+     "kind": "signal",
+     "id": "CPI_CPI_CORECORE_YOY",
+     "name": "消費者物価（全国・生鮮食品及びエネルギーを除く総合）前年比",
+     "obs": "2026-11",
+     "type": "トレンド転換",
+     "dir": "上昇",
+     "detail": "3期移動平均が12期移動平均を上抜け"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/about/release/sousailive.htm",
+     "name": "総裁記者会見ライブ配信（12月18日15時30分予定）",
+     "url": "https://www.boj.or.jp/about/release/sousailive.htm",
+     "time": "09:30"
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00552020",
+     "name": "特許行政年次報告書（統計情報）",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00552020",
+     "org": "特許庁",
+     "status": "新着",
+     "info": "https://www.jpo.go.jp/resources/statistics/nenji/index.html",
+     "stats": [],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00200573",
+     "name": "消費者物価指数",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200573",
+     "org": "総務省",
+     "status": "新着",
+     "info": "https://www.stat.go.jp/data/cpi/index.htm",
+     "stats": [
+      {
+       "id": "CPI_CPI_ALL_YOY",
+       "name": "消費者物価（全国・総合）前年比",
+       "obs": "2026-11",
+       "value": "2.5",
+       "unit": "%",
+       "change": "+0.200%pt",
+       "fresh": true,
+       "signals": []
+      },
+      {
+       "id": "CPI_CPI_CORE_YOY",
+       "name": "消費者物価（全国・生鮮食品を除く総合）前年比",
+       "obs": "2026-11",
+       "value": "2.6",
+       "unit": "%",
+       "change": "+0.400%pt",
+       "fresh": true,
+       "signals": []
+      },
+      {
+       "id": "CPI_CPI_CORECORE_YOY",
+       "name": "消費者物価（全国・生鮮食品及びエネルギーを除く総合）前年比",
+       "obs": "2026-11",
+       "value": "2.2",
+       "unit": "%",
+       "change": "+0.000%pt",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "トレンド転換",
+         "dir": "上昇",
+         "detail": "3期移動平均が12期移動平均を上抜け"
+        }
+       ]
+      }
+     ],
+     "analysis": null
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00200571",
+     "name": "小売物価統計調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00200571",
+     "org": "総務省",
+     "status": "新着",
+     "info": "https://www.stat.go.jp/data/kouri/index.htm",
+     "stats": [
+      {
+       "id": "ESTAT_KOURI_TKY_RICE",
+       "name": "東京都区部 小売価格 うるち米コシヒカリ 5kg",
+       "obs": "2026-11",
+       "value": "3,544",
+       "unit": "円",
+       "change": "-4.16%",
+       "fresh": false,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_KOURI_TKY_EGG",
+       "name": "東京都区部 小売価格 鶏卵 1パック",
+       "obs": "2026-11",
+       "value": "324",
+       "unit": "円",
+       "change": "+0.00%",
+       "fresh": false,
+       "signals": []
+      },
+      {
+       "id": "ESTAT_KOURI_TKY_GASOLINE",
+       "name": "東京都区部 小売価格 ガソリン 1L",
+       "obs": "2026-11",
+       "value": "172",
+       "unit": "円",
+       "change": "+0.00%",
+       "fresh": false,
+       "signals": []
+      }
+     ],
+     "analysis": null
+    }
+   ]
+  },
   {
    "date": "2026-12-17",
    "items": [
@@ -6830,9 +6979,9 @@
      "id": "STAT_CPI_TKY_CORE_YOY",
      "name": "消費者物価（東京都区部・生鮮食品を除く総合）前年比",
      "obs": "2026-11",
-     "value": "2.9",
+     "value": "2.8",
      "unit": "%",
-     "change": "+0.300%pt"
+     "change": "+0.200%pt"
     },
     {
      "kind": "release",
@@ -7997,6 +8146,42 @@
      "info": "https://www.stat.go.jp/data/cpi/index.htm",
      "stats": [
       {
+       "id": "CPI_CPI_ALL_YOY",
+       "name": "消費者物価（全国・総合）前年比",
+       "obs": "2026-11",
+       "value": "2.5",
+       "unit": "%",
+       "change": "+0.200%pt",
+       "fresh": true,
+       "signals": []
+      },
+      {
+       "id": "CPI_CPI_CORE_YOY",
+       "name": "消費者物価（全国・生鮮食品を除く総合）前年比",
+       "obs": "2026-11",
+       "value": "2.6",
+       "unit": "%",
+       "change": "+0.400%pt",
+       "fresh": true,
+       "signals": []
+      },
+      {
+       "id": "CPI_CPI_CORECORE_YOY",
+       "name": "消費者物価（全国・生鮮食品及びエネルギーを除く総合）前年比",
+       "obs": "2026-11",
+       "value": "2.2",
+       "unit": "%",
+       "change": "+0.000%pt",
+       "fresh": true,
+       "signals": [
+        {
+         "type": "トレンド転換",
+         "dir": "上昇",
+         "detail": "3期移動平均が12期移動平均を上抜け"
+        }
+       ]
+      },
+      {
        "id": "STAT_CPI_TKY_ALL_YOY",
        "name": "消費者物価（東京都区部・総合）前年比",
        "obs": "2026-11",
@@ -8016,9 +8201,9 @@
        "id": "STAT_CPI_TKY_CORE_YOY",
        "name": "消費者物価（東京都区部・生鮮食品を除く総合）前年比",
        "obs": "2026-11",
-       "value": "2.9",
+       "value": "2.8",
        "unit": "%",
-       "change": "+0.300%pt",
+       "change": "+0.200%pt",
        "fresh": true,
        "signals": []
       },
@@ -11826,8 +12011,8 @@
       {
        "id": "CPI_CPI_ALL_YOY",
        "name": "消費者物価（全国・総合）前年比",
-       "obs": "2026-10",
-       "value": "2.3",
+       "obs": "2026-11",
+       "value": "2.5",
        "unit": "%",
        "change": "+0.200%pt",
        "fresh": true,
@@ -11836,10 +12021,10 @@
       {
        "id": "CPI_CPI_CORE_YOY",
        "name": "消費者物価（全国・生鮮食品を除く総合）前年比",
-       "obs": "2026-10",
-       "value": "2.2",
+       "obs": "2026-11",
+       "value": "2.6",
        "unit": "%",
-       "change": "+0.100%pt",
+       "change": "+0.400%pt",
        "fresh": true,
        "signals": [
         {
@@ -11852,12 +12037,18 @@
       {
        "id": "CPI_CPI_CORECORE_YOY",
        "name": "消費者物価（全国・生鮮食品及びエネルギーを除く総合）前年比",
-       "obs": "2026-10",
+       "obs": "2026-11",
        "value": "2.2",
        "unit": "%",
-       "change": "-0.200%pt",
+       "change": "+0.000%pt",
        "fresh": true,
-       "signals": []
+       "signals": [
+        {
+         "type": "トレンド転換",
+         "dir": "上昇",
+         "detail": "3期移動平均が12期移動平均を上抜け"
+        }
+       ]
       },
       {
        "id": "STAT_CPI_TKY_ALL_YOY",
@@ -11879,9 +12070,9 @@
        "id": "STAT_CPI_TKY_CORE_YOY",
        "name": "消費者物価（東京都区部・生鮮食品を除く総合）前年比",
        "obs": "2026-11",
-       "value": "2.9",
+       "value": "2.8",
        "unit": "%",
-       "change": "+0.300%pt",
+       "change": "+0.200%pt",
        "fresh": true,
        "signals": []
       },
@@ -17664,10 +17855,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-12-17",
-   "date": "2026-12-15",
+   "updated": "2026-12-18",
+   "date": "2026-12-16",
    "value": "1.228",
-   "change": "+0.001%pt",
+   "change": "+0.000%pt",
    "implication": "短期金利の上昇は利上げ・引締め方向のシグナル。一般に債券（特に短中期）価格には下押し、円には上昇（円高）圧力、銀行株には利ざや改善期待でプラス、REIT・不動産や高PERのグロース株には逆風とされる。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -17682,10 +17873,10 @@
    "unit": "億円",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-17",
-   "date": "2026-12-15",
-   "value": "34,488",
-   "change": "+0.42%",
+   "updated": "2026-12-18",
+   "date": "2026-12-16",
+   "value": "33,529",
+   "change": "-2.78%",
    "implication": "出来高の増加は短期金融市場の取引活発化（金利がつく環境への移行、市場機能の回復）を示すことが多い。直接の価格シグナルではなく、金利変化の裏付けとして見る。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -17700,10 +17891,10 @@
    "unit": "円/ドル",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-17",
-   "date": "2026-12-15",
-   "value": "161.86",
-   "change": "+0.13%",
+   "updated": "2026-12-18",
+   "date": "2026-12-16",
+   "value": "162.1",
+   "change": "+0.15%",
    "implication": "ドル円の上昇（円安）は一般に輸出関連株や外貨建て資産の円換算額にプラス、輸入物価経由で物価上昇圧力となり、日銀の引締め観測を強めることがある。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -17718,10 +17909,10 @@
    "unit": "ドル/ユーロ",
    "kind": "level",
    "category": "短期金利・為替",
-   "updated": "2026-12-17",
-   "date": "2026-12-15",
-   "value": "1.0743",
-   "change": "-0.39%",
+   "updated": "2026-12-18",
+   "date": "2026-12-16",
+   "value": "1.0759",
+   "change": "+0.15%",
    "implication": "ユーロドルの上昇はドル全面安を示す。ドル円と合わせて見ると、円安/円高がドル要因か円要因かの切り分けに使える。",
    "source": [
     "日本銀行 時系列統計データ検索サイト",
@@ -17736,8 +17927,8 @@
    "unit": "%",
    "kind": "rate",
    "category": "短期金利・為替",
-   "updated": "2026-12-17",
-   "date": "2026-12-15",
+   "updated": "2026-12-18",
+   "date": "2026-12-16",
    "value": "1.5",
    "change": "+0.000%pt",
    "implication": "基準貸付利率は政策金利の変更に連動しやすい。上昇なら利上げ局面入り/継続を示し、影響はコールレート上昇時と同方向でより強い。",
@@ -17916,10 +18107,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-17",
-   "date": "2026-12-16",
-   "value": "1.822",
-   "change": "+0.005%pt",
+   "updated": "2026-12-18",
+   "date": "2026-12-17",
+   "value": "1.865",
+   "change": "+0.043%pt",
    "implication": "2年債利回りは今後1〜2年の政策金利予想をよく映す。上昇は追加利上げ観測の強まりを示す。",
    "source": [
     "財務省 国債金利情報",
@@ -17934,10 +18125,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-17",
-   "date": "2026-12-16",
-   "value": "2.614",
-   "change": "-0.007%pt",
+   "updated": "2026-12-18",
+   "date": "2026-12-17",
+   "value": "2.701",
+   "change": "+0.087%pt",
    "implication": "10年債利回りの上昇は債券価格の下落を意味し、住宅ローン固定金利や企業の借入コストの上昇、REIT・高PER株には逆風、利ざや面で銀行・保険株には追い風とされる。日米金利差が縮めば円高要因にもなりうる。",
    "source": [
     "財務省 国債金利情報",
@@ -17952,10 +18143,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "国債利回り",
-   "updated": "2026-12-17",
-   "date": "2026-12-16",
-   "value": "3.867",
-   "change": "-0.012%pt",
+   "updated": "2026-12-18",
+   "date": "2026-12-17",
+   "value": "3.939",
+   "change": "+0.072%pt",
    "implication": "超長期金利の上昇は財政や物価への懸念（タームプレミアム）の高まりを映すことが多く、生保・年金の需要動向にも左右される。",
    "source": [
     "財務省 国債金利情報",
@@ -18492,9 +18683,9 @@
    "unit": "%",
    "kind": "rate",
    "category": "物価",
-   "updated": "2026-11-20",
-   "date": "2026-10",
-   "value": "2.3",
+   "updated": "2026-12-18",
+   "date": "2026-11",
+   "value": "2.5",
    "change": "+0.200%pt",
    "implication": "消費者物価の上昇率。2%を上回る状態が続くと日銀の利上げ継続の根拠になりやすく、債券には逆風、実質金利の低下を通じて円安要因にもなりうる。",
    "source": [
@@ -18510,10 +18701,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "物価",
-   "updated": "2026-11-20",
-   "date": "2026-10",
-   "value": "2.2",
-   "change": "+0.100%pt",
+   "updated": "2026-12-18",
+   "date": "2026-11",
+   "value": "2.6",
+   "change": "+0.400%pt",
    "implication": "日銀が物価目標で重視する「生鮮食品を除く総合（コアCPI）」。2%目標との距離が利上げ判断の中心になる。",
    "source": [
     "総務省統計局 消費者物価指数",
@@ -18528,10 +18719,10 @@
    "unit": "%",
    "kind": "rate",
    "category": "物価",
-   "updated": "2026-11-20",
-   "date": "2026-10",
+   "updated": "2026-12-18",
+   "date": "2026-11",
    "value": "2.2",
-   "change": "-0.200%pt",
+   "change": "+0.000%pt",
    "implication": "エネルギーも除いた「コアコアCPI」は物価の基調（賃金・サービス価格の転嫁）を映す。これが2%を超えて続くかが利上げ継続の鍵とされる。",
    "source": [
     "総務省統計局 消費者物価指数",
@@ -18566,8 +18757,8 @@
    "category": "物価",
    "updated": "2026-11-27",
    "date": "2026-11",
-   "value": "2.9",
-   "change": "+0.300%pt",
+   "value": "2.8",
+   "change": "+0.200%pt",
    "implication": "東京都区部のコアCPIは全国より約1か月早く公表され、全国の先行指標として市場が注目する。",
    "source": [
     "総務省統計局",
@@ -20140,10 +20331,10 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-18T07:59+09:00",
+  "checked_at": "2026-12-18T10:32+09:00",
   "counts": {
-   "new": 0,
-   "unchanged": 134,
+   "new": 11,
+   "unchanged": 123,
    "error": 0,
    "stale": 0
   },
