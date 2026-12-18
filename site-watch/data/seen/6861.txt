@@ -12532,6 +12532,7 @@ https://www.keyence.co.jp/products/mobile-computers/handheld-computers/dx/pr/157
 https://www.keyence.co.jp/products/mobile-computers/handheld-computers/dx/specs/
 https://www.keyence.co.jp/products/newproducts/
 https://www.keyence.co.jp/products/pneumatics/
+https://www.keyence.co.jp/products/pneumatics/blog/auto-switch-malfunction.jsp
 https://www.keyence.co.jp/products/pneumatics/cylinder-sensor/
 https://www.keyence.co.jp/products/pneumatics/cylinder-sensor/cs-l/
 https://www.keyence.co.jp/products/pneumatics/cylinder-sensor/cs-l/get-pricing/
