@@ -44,6 +44,9 @@ jobs:
       - run: pip install -r site-watch/scripts/requirements.txt
       - name: サイトを巡回する
         run: python site-watch/scripts/crawl.py
+        env:
+          # 英語のタイトルの翻訳に使う(無ければ無料の窓口で訳す)。ニュース・開示と共通
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
       - name: 結果をコミット
         id: commit
         run: |

@@ -56,7 +56,14 @@
     if (KIND[it.kind]) meta.append(el("span", "badge kind", KIND[it.kind]));
     if (it.lastmod) meta.append(el("span", "date", `更新日 ${it.lastmod.replaceAll("-", "/")}`));
     if (isFresh(it)) meta.append(el("span", "badge new", "NEW"));
-    li.append(meta, link(it.url, it.title, "title"), el("span", "url", shortUrl(it.url)));
+    // 英語のタイトルは日本語訳を見せ、原文は下に小さく(マウスを載せても出る)
+    const a = link(it.url, it.title_ja || it.title, "title");
+    li.append(meta, a);
+    if (it.title_ja) {
+      a.title = it.title;
+      li.append(el("span", "orig", it.title));
+    }
+    li.append(el("span", "url", shortUrl(it.url)));
     return li;
   }
 
