@@ -27,6 +27,7 @@ GitHub Actions(.github/workflows/update-site-watch.yml)から毎日実行する�
 
 import gzip
 import json
+import os
 import re
 import sys
 import time
@@ -46,6 +47,7 @@ DATA_DIR = ROOT / "data"
 SEEN_DIR = DATA_DIR / "seen"
 OUT_PATH = DATA_DIR / "new_pages.json"
 SITES_PATH = DATA_DIR / "sites.json"
+TRANSLATE_CACHE_PATH = DATA_DIR / "translate_cache.json"  # 英語のタイトルの訳(同じタイトルは訳し直さない)
 AUTO_PATH = DATA_DIR / "auto_sites.json"  # 自動で見つけた公式サイト(Yahoo Finance の会社情報から)
 HOLDINGS_PATH = ROOT.parent / "holdings" / "data" / "holdings.json"
 SOURCES_PATH = ROOT.parent / "news" / "data" / "sources.json"
@@ -421,6 +423,66 @@ def find_home(code, currency="JPY"):
     return urlunparse((p.scheme, p.netloc.lower(), p.path or "/", "", "", ""))
 
 
+# 機械翻訳が社名を普通の単語として訳してしまうもの(訳のあとで社名に戻す)
+FIX_JA = {"大脳": "Cerebras", "大脳システム": "Cerebras Systems"}
+# タイトルの末尾の「 | 社名」「 - 社名」は訳さずにそのまま残す
+SITE_SUFFIX = re.compile(r"\s+[|｜\-–—]\s+([^|｜\-–—]{2,40})$")
+
+
+def fix_ja(ja):
+    for k in sorted(FIX_JA, key=len, reverse=True):
+        ja = ja.replace(k, FIX_JA[k])
+    return ja
+
+
+def translate_titles(items):
+    """英語のタイトルに日本語訳(title_ja)を付ける。訳し方はニュース・開示(news/scripts/fetch_news.py)と同じ。"""
+    try:
+        sys.path.insert(0, str(ROOT.parent / "news" / "scripts"))
+        import fetch_news as fn  # noqa: PLC0415
+    except Exception as e:  # noqa: BLE001  訳せなくても巡回の結果は出す
+        print(f"翻訳: 準備できませんでした({type(e).__name__})")
+        return
+    cache = load_json(TRANSLATE_CACHE_PATH, {})
+    def split(title):
+        m = SITE_SUFFIX.search(title)
+        return (title[: m.start()], m.group(0)) if m and fn.needs_translation(title[: m.start()]) else (title, "")
+
+    used = [it for it in items if it.get("title") and fn.needs_translation(split(it["title"])[0])]
+    todo = list(dict.fromkeys(split(it["title"])[0] for it in used if split(it["title"])[0] not in cache))[:300]
+    errors = {}
+    key = os.environ.get("DEEPL_API_KEY", "").strip()
+    if key and todo:
+        try:
+            for i in range(0, len(todo), 50):
+                for src, ja in zip(todo[i:i + 50], fn.translate_deepl(todo[i:i + 50], key)):
+                    cache[src] = ja
+        except Exception as e:  # noqa: BLE001
+            errors["DeepL"] = str(e)[:120]
+    fails = 0
+    for src in [s for s in todo if s not in cache]:
+        ja, _ = fn.translate_free(src, errors)
+        if ja:
+            cache[src] = ja
+            fails = 0
+        else:
+            fails += 1
+            if fails >= 5:
+                print("翻訳: 失敗が続くので、残りは次回にします")
+                break
+        time.sleep(0.3)
+    for name, err in errors.items():
+        print(f"翻訳: {name} のエラー: {err}")
+    for it in items:
+        it.pop("title_ja", None)
+        body, suffix = split(it.get("title") or "")
+        if body in cache and it in used:
+            it["title_ja"] = fix_ja(cache[body]) + suffix
+    keep = {split(it["title"])[0] for it in used}
+    TRANSLATE_CACHE_PATH.write_text(json.dumps({k: v for k, v in cache.items() if k in keep}, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"翻訳: 訳あり {sum(1 for it in used if 'title_ja' in it)}/{len(used)} 件")
+
+
 def main():
     holdings = load_json(HOLDINGS_PATH, {}).get("stocks", [])
     sources = load_json(SOURCES_PATH, {})
@@ -477,7 +539,9 @@ def main():
     items += [it for it in old.get("items", []) if it["found_at"] >= cutoff and it["code"] in known_codes and (it["code"], it["url"]) not in have]
     items.sort(key=lambda it: (it["found_at"], it.get("lastmod") or ""), reverse=True)
 
-    out = {"updated_at": NOW.isoformat(timespec="seconds"), "keep_days": KEEP_DAYS, "sites": statuses, "items": items[:MAX_ITEMS]}
+    items = items[:MAX_ITEMS]
+    translate_titles(items)
+    out = {"updated_at": NOW.isoformat(timespec="seconds"), "keep_days": KEEP_DAYS, "sites": statuses, "items": items}
     OUT_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     # 使われなくなった銘柄の記録は消す(銘柄リストから外したとき)
