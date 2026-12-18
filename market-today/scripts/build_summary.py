@@ -137,11 +137,12 @@ def per_lines(nk):
     PER がまだ出ていない日(Yahoo で先に取れた今日の分など)は、いちばん新しい EPS を使う。
     """
     per = read_json(PER_DAILY) or {}
-    eps = {}
+    eps, pers = {}, {}
     for r in per.get("rows", []):
         p = r.get("weighted") or r.get("index_based")
         if r.get("close") and p:
             eps[r["date"]] = float(r["close"]) / float(p)
+            pers[r["date"]] = float(p)
     if not eps:
         return {}
     first = eps[min(eps)]
@@ -149,7 +150,14 @@ def per_lines(nk):
     for d, _ in nk:
         last = eps.get(d, last)
         series.append(last if last is not None else first)
-    return {f"per{n}": [round(e * n) for e in series] for n in PER_LINES}
+    out = {f"per{n}": [round(e * n) for e in series] for n in PER_LINES}
+    # 過去1年(いちばん新しい PER の日から365日)の PER の平均。その倍率なら日経平均はいくら、の線
+    newest = date.fromisoformat(max(pers))
+    year = [p for d, p in pers.items() if date.fromisoformat(d) > newest - timedelta(days=365)]
+    avg = round(sum(year) / len(year), 1)
+    out["per_avg"] = [round(e * avg) for e in series]
+    out["per_avg_x"] = avg
+    return out
 
 
 # ---------------------------------------------------------------- 言葉づくり
@@ -434,6 +442,7 @@ def build():
         "sources": [
             "日経平均: 日経平均PER アプリ(日経平均プロフィル)・Yahoo Finance",
             "PER20倍・14倍の線: 日経平均プロフィルの PER(加重平均)から 1株あたり利益 = 終値 ÷ PER を出し、×20・×14 した値",
+            "PER1年平均の線: 過去1年の PER(加重平均)を平均した倍率 × 1株あたり利益",
             f"ドル円: {fx_src}",
             "長期金利: 財務省 国債金利情報(日銀統計の新着)",
             "原油(WTI): Yahoo Finance",

@@ -29,7 +29,7 @@
   }
 
   // 1本の折れ線グラフ(上=高い、右=新しい)。指で触ると、その日の値が出る
-  // extras: 点線で重ねる線 [{values, label, cls}](日経平均の PER20倍・14倍など)
+  // extras: 点線で重ねる線 [{values, label, cls, below}](below: 名前を線の下に置く)(日経平均の PER20倍・14倍など)
   function lineChart(el, chart, fmt, unitWord, extras) {
     var dates = chart.dates, vals = chart.values, n = vals.length;
     if (n < 2) { el.innerHTML = ""; return; }
@@ -67,7 +67,7 @@
     extras.forEach(function (e) {
       var ep = e.values.map(function (v, i) { return x(i).toFixed(1) + "," + y(v).toFixed(1); });
       s += '<path class="extra ' + e.cls + '" d="M' + ep.join(" L") + '"/>';
-      s += '<text class="mark extra-label ' + e.cls + '" x="' + (L + 2) + '" y="' + (y(e.values[0]) - 5) + '">' + esc(e.label) + "</text>";
+      s += '<text class="mark extra-label ' + e.cls + '" x="' + (L + 2) + '" y="' + (y(e.values[0]) + (e.below ? 12 : -5)) + '">' + esc(e.label) + "</text>";
     });
     s += '<path class="area" d="M' + x(0) + "," + y(y0) + " L" + pts.join(" L") + " L" + x(n - 1) + "," + y(y0) + ' Z"/>';
     s += '<path class="line" d="M' + pts.join(" L") + '"/>';
@@ -146,11 +146,12 @@
   function perExtras(c) {
     var out = [];
     if (c.per20) out.push({ values: c.per20, label: "PER20倍", cls: "per20" });
+    if (c.per_avg) out.push({ values: c.per_avg, label: "PER1年平均(" + c.per_avg_x + "倍)", cls: "peravg", below: true });
     if (c.per14) out.push({ values: c.per14, label: "PER14倍", cls: "per14" });
     return out;
   }
   function perLegend(c) {
-    if (!c.per20 && !c.per14) return "";
+    if (!c.per20 && !c.per14 && !c.per_avg) return "";
     function item(key, cls, name, word) {
       var v = c[key];
       if (!v) return "";
@@ -159,6 +160,7 @@
     }
     return '<ul class="mt-legend">' +
       item("per20", "per20", "PER20倍", "これより上は割高の目安") +
+      item("per_avg", "peravg", "PER1年平均(" + c.per_avg_x + "倍)", "この1年のふつう") +
       item("per14", "per14", "PER14倍", "これより下は割安の目安") +
       "</ul>";
   }
