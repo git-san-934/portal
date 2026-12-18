@@ -34,7 +34,8 @@ FX_CSV = ROOT / "boj-stats" / "pipeline" / "data" / "FM08_FXERD04.csv"
 JGB_CSV = ROOT / "boj-stats" / "pipeline" / "data" / "MOF_JGB10Y.csv"
 
 JST = timezone(timedelta(hours=9))
-CHART_DAYS = 250  # グラフに出す日数(およそ1年)
+CHART_DAYS = 250  # グラフに出す日数(およそ1年。3ヶ月の表示もここから切り出す)
+LONG_YEARS = 10  # 長い期間のグラフ(10年)。点が多すぎないよう週ごと(その週の最後の日)にする
 WEEKDAYS = "月火水木金土日"
 
 
@@ -160,6 +161,41 @@ def per_lines(nk):
     return out
 
 
+def weekly_floor(rows, years=LONG_YEARS):
+    """最後の years 年より前を捨てる(日足のまま)"""
+    if not rows:
+        return rows
+    last = date.fromisoformat(rows[-1][0])
+    start = (last - timedelta(days=round(365.25 * years))).isoformat()
+    return [r for r in rows if r[0] >= start]
+
+
+def weekly(rows, years=LONG_YEARS):
+    """[(日付, 値)] の最後の years 年ぶんを、週ごと(その週の最後の日)にする"""
+    if not rows:
+        return []
+    last = date.fromisoformat(rows[-1][0])
+    start = (last - timedelta(days=round(365.25 * years))).isoformat()
+    out, prev = [], None
+    for d, v in rows:
+        if d < start:
+            continue
+        wk = date.fromisoformat(d).isocalendar()[:2]
+        if out and wk == prev:
+            out[-1] = (d, v)
+        else:
+            out.append((d, v))
+        prev = wk
+    return out
+
+
+def chart(rows, with_per=False):
+    c = {"dates": [d for d, _ in rows], "values": [v for _, v in rows]}
+    if with_per:
+        c.update(per_lines(rows))
+    return c
+
+
 # ---------------------------------------------------------------- 言葉づくり
 
 
@@ -209,7 +245,7 @@ def pair(rows):
 
 
 def nikkei_series():
-    """日経平均の終値 [(日付, 終値)] と、最新日の (高値, 安値)"""
+    """日経平均の終値 [(日付, 終値)](10年ぶん)と、最新日の (高値, 安値)"""
     per = read_json(PER_DAILY) or {}
     rows = [(r["date"], float(r["close"])) for r in per.get("rows", []) if r.get("close")]
     ohlc = yahoo("^N225")
@@ -221,7 +257,7 @@ def nikkei_series():
         for d, _o, _h, _l, c in ohlc:
             if d > last:
                 rows.append((d, round(c, 2)))
-    rows = rows[-CHART_DAYS:]
+    rows = weekly_floor(rows)
     high_low = hl.get(rows[-1][0]) if rows else None
     # 何時の数字か: 取引時間中(15:30 まで)に作ったときは Yahoo の最新の値と時刻、引けたあとは終値(15:30)
     when = "15:30"
@@ -236,11 +272,11 @@ def nikkei_series():
 
 def usdjpy_series():
     """→ (rows, 出どころ, 日本時間の日付, 時刻)"""
-    rows = [(d, round(c, 2)) for d, _o, _h, _l, c in yahoo("USDJPY=X")]
+    rows = [(d, round(c, 2)) for d, _o, _h, _l, c in yahoo("USDJPY=X", period=f"{LONG_YEARS}y")]
     if len(rows) >= 20:
-        rows, d, t = with_latest(rows[-CHART_DAYS:], yahoo_latest("USDJPY=X"))
+        rows, d, t = with_latest(rows, yahoo_latest("USDJPY=X"))
         return rows, "Yahoo Finance(持ち株チェックと同じ)", d, t
-    rows = read_csv(FX_CSV)[-CHART_DAYS:]
+    rows = weekly_floor(read_csv(FX_CSV))
     return rows, "日本銀行 ドル円スポット17時(日銀統計の新着)", (rows[-1][0] if rows else None), "17:00"
 
 
@@ -266,8 +302,9 @@ def sentiment_rows(sent, key, pick=None):
 
 
 def build():
-    nk, nk_hl, nk_time = nikkei_series()
-    fx, fx_src, fx_date, fx_time = usdjpy_series()
+    nk_all, nk_hl, nk_time = nikkei_series()
+    fx_all, fx_src, fx_date, fx_time = usdjpy_series()
+    nk, fx = nk_all[-CHART_DAYS:], fx_all[-CHART_DAYS:]  # コメントとふだんのグラフは1年ぶん
     jgb = read_csv(JGB_CSV)
     wti, wti_date, wti_time = wti_series()
     sent = read_json(SENTIMENT)
@@ -426,9 +463,6 @@ def build():
             "easy": "先物と株の値段の差を使う取引で買われている株の量。多いほど、あとで売りが出やすい",
         })
 
-    nk_chart = {"dates": [d for d, _ in nk], "values": [v for _, v in nk]}
-    nk_chart.update(per_lines(nk))
-    fx_chart = {"dates": [d for d, _ in fx], "values": [v for _, v in fx]}
 
     return {
         "generated_at": datetime.now(JST).strftime("%Y-%m-%dT%H:%M+09:00"),
@@ -438,7 +472,13 @@ def build():
         "headline": headline,
         "comments": comments,
         "indicators": indicators,
-        "charts": {"nikkei": nk_chart, "usdjpy": fx_chart},
+        # nikkei/usdjpy は日ごとの1年ぶん(3ヶ月の表示もここから)、*_10y は週ごとの10年ぶん
+        "charts": {
+            "nikkei": chart(nk, with_per=True),
+            "usdjpy": chart(fx),
+            "nikkei_10y": chart(weekly(nk_all), with_per=True),
+            "usdjpy_10y": chart(weekly(fx_all)),
+        },
         "sources": [
             "日経平均: 日経平均PER アプリ(日経平均プロフィル)・Yahoo Finance",
             "PER20倍・14倍の線: 日経平均プロフィルの PER(加重平均)から 1株あたり利益 = 終値 ÷ PER を出し、×20・×14 した値",

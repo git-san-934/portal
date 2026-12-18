@@ -64,6 +64,19 @@
 
 /* グラフ */
 .mt-chart { position: relative; margin-top: 0.5rem; }
+/* グラフの期間(3ヶ月・1年・10年) */
+.mt-span { display: inline-flex; margin-top: 0.4rem; border: 1px solid var(--accent); border-radius: 999px; overflow: hidden; }
+.mt-span button {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0.2rem 0.85rem;
+}
+.mt-span button + button { border-left: 1px solid var(--accent); }
+.mt-span button[aria-pressed="true"] { background: var(--accent); color: var(--card-bg); }
+.mt-span button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 .mt-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .mt-chart .grid { stroke: var(--mt-grid); stroke-width: 1; }
 .mt-chart .axis { fill: var(--text-sub); font-size: 11px; }
