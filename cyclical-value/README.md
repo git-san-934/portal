@@ -74,6 +74,14 @@ SBI_PATH=sbi-screener/data/history/2026-12-15.json SKIP_TSE=1 python cyclical-va
 SKIP_PRICES=1 SKIP_SECTORS=1 python cyclical-value/scripts/select_cyclical.py
 ```
 
+## 毎日の自動分析(Claude の定期タスク)
+
+Claude の定期タスクが平日 21:47(JST、夜の更新 20:35 のあと)に動き、`data/latest.json` の `top`(その日の1〜3位)のうち、
+`data/picks.json` にまだ分析がない銘柄(または最後の分析から90日以上たった銘柄)を、上のチェックリストで調べます。
+ユニプレスと同じ形(`catch`・`story`・`reasons`・`risks`・`sell`・`checks`・`sources`)で `picks.json` の `entries` のいちばん上に
+その日の項目として足し、main に直接コミットします(『シクリカルバリュー株 分析追加 (YYYY-MM-DD 銘柄名)』)。
+新しい銘柄が無い日は何もしません。コミットすると `update-cyclical-value.yml` が動いてページに反映されます。
+
 ## 調べた銘柄を追加するとき(追加・変更のルール)
 
 - 3銘柄そのものは毎日自動で選ぶので、手で足さない。選ぶ数は `select_cyclical.py` の `TOP_N`(3銘柄)と `NEXT_N`(次点)

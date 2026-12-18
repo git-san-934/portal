@@ -328,9 +328,10 @@
     const es = entries();
     if (!es.length) { $("research").innerHTML = '<p class="note">まだありません。</p>'; return; }
     const e = es[0], top = new Set(cs);
-    const rest = e.picks.filter((x) => CH[x.c] && !top.has(x.c));
+    const rest = [...RS.values()].filter((x) => CH[x.c] && !top.has(x.c));
     $("research").innerHTML = `<p class="sum"><b>${e.date.replace(/-/g, "/")}に調べました。</b>${esc(e.summary || "")}</p>` +
-      (rest.length ? rest.map((x) => card(CH[x.c], RS.get(x.c), "調べた銘柄", "r", true, byC.get(x.c), x)).join("")
+      (rest.length ? `<p class="note">今回の3銘柄に入っていない、これまでに調べた銘柄です（新しく調べた順）。</p>` +
+        rest.sort((a, b) => (a.date < b.date ? 1 : -1)).map((x) => card(CH[x.c], x, `${x.date}に調べた銘柄`, "r", true, byC.get(x.c), x)).join("")
         : '<p class="note">調べた銘柄は、すべて上の「今回の3銘柄」に入っています。</p>');
   }
 
