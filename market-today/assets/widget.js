@@ -21,6 +21,10 @@
     var wd = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay(); // 見る人の時間帯に左右されないように
     return p[0] + "年" + p[1] + "月" + p[2] + "日(" + WD[wd] + ")";
   }
+  function ymd(iso) {
+    var p = iso.split("-");
+    return p[0] + "/" + +p[1] + "/" + +p[2];
+  }
   function niceStep(range, n) {
     var raw = range / n;
     var mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -30,7 +34,10 @@
 
   // 1本の折れ線グラフ(上=高い、右=新しい)。指で触ると、その日の値が出る
   // extras: 点線で重ねる線 [{values, label, cls, below}](below: 名前を線の下に置く)(日経平均の PER20倍・14倍など)
-  function lineChart(el, chart, fmt, unitWord, extras) {
+  // span: "3m" | "1y" | "10y"(目盛りの間かくと「○○でいちばん高い」の言葉が変わる)
+  function lineChart(el, chart, fmt, unitWord, extras, span) {
+    span = span || "1y";
+    var spanWord = SPANS[span].word;
     var dates = chart.dates, vals = chart.values, n = vals.length;
     if (n < 2) { el.innerHTML = ""; return; }
     extras = (extras || []).filter(function (e) { return e.values && e.values.length === n; });
@@ -49,15 +56,16 @@
       s += '<text class="axis" x="' + (W - R + 6) + '" y="' + (y(g) + 4) + '">' +
         Number(g).toLocaleString("ja-JP", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + "</text>";
     }
-    // 月の目盛り(3か月ごと)
+    // 下の目盛り: 3ヶ月=毎月、1年=3か月ごと、10年=2年ごと(1月)
     var lastM = dates[0].slice(0, 7);
     for (var i = 1; i < n; i++) {
       var m = dates[i].slice(0, 7);
       if (m !== lastM) {
         lastM = m;
-        var mm = +m.slice(5);
-        if ((mm - 1) % 3 === 0 && x(i) > L + 14 && x(i) < W - R - 14) {
-          var lab = mm === 1 ? m.slice(0, 4) + "年1月" : mm + "月";
+        var mm = +m.slice(5), yy = +m.slice(0, 4), lab = null;
+        if (span === "10y") { if (mm === 1 && yy % 2 === 0) lab = yy + "年"; }
+        else if (span === "3m" || (mm - 1) % 3 === 0) lab = mm === 1 ? yy + "年1月" : mm + "月";
+        if (lab && x(i) > L + 14 && x(i) < W - R - 14) {
           s += '<text class="axis" text-anchor="middle" x="' + x(i) + '" y="' + (H - 4) + '">' + lab + "</text>";
         }
       }
@@ -67,6 +75,7 @@
     extras.forEach(function (e) {
       var ep = e.values.map(function (v, i) { return x(i).toFixed(1) + "," + y(v).toFixed(1); });
       s += '<path class="extra ' + e.cls + '" d="M' + ep.join(" L") + '"/>';
+      if (span === "10y") return; // 10年は線の名前が左はしで重なるので、名前は下の説明だけにする
       s += '<text class="mark extra-label ' + e.cls + '" x="' + (L + 2) + '" y="' + (y(e.values[0]) + (e.below ? 12 : -5)) + '">' + esc(e.label) + "</text>";
     });
     s += '<path class="area" d="M' + x(0) + "," + y(y0) + " L" + pts.join(" L") + " L" + x(n - 1) + "," + y(y0) + ' Z"/>';
@@ -75,7 +84,7 @@
     var hi = vals.indexOf(max);
     s += '<circle class="dot" r="4" cx="' + x(hi) + '" cy="' + y(max) + '"/>';
     var anchor = x(hi) > W * 0.7 ? "end" : x(hi) < W * 0.2 ? "start" : "middle";
-    s += '<text class="mark" text-anchor="' + anchor + '" x="' + x(hi) + '" y="' + (y(max) - 8) + '">1年でいちばん高い ' + fmt(max) + "</text>";
+    s += '<text class="mark" text-anchor="' + anchor + '" x="' + x(hi) + '" y="' + (y(max) - 8) + '">' + spanWord + "でいちばん高い " + fmt(max) + "</text>";
     s += '<circle class="dot" r="5" cx="' + x(n - 1) + '" cy="' + y(vals[n - 1]) + '"/>';
     var ty = y(vals[n - 1]) + (y(vals[n - 1]) > H - B - 24 ? -10 : 18);
     s += '<text class="mark" text-anchor="end" x="' + (x(n - 1) - 4) + '" y="' + ty + '">今日 ' + fmt(vals[n - 1]) + "</text>";
@@ -84,7 +93,7 @@
     s += '<rect x="' + L + '" y="0" width="' + (W - L - R) + '" height="' + H + '" fill="transparent"/>';
 
     el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(unitWord) +
-      'の過去1年の動き。いちばん高い ' + esc(fmt(max)) + "、今日 " + esc(fmt(vals[n - 1])) + '">' + s +
+      'の過去' + spanWord + "の動き。いちばん高い " + esc(fmt(max)) + "、今日 " + esc(fmt(vals[n - 1])) + '">' + s +
       '</svg><div class="mt-tip" hidden></div>';
     var svg = el.querySelector("svg"), tip = el.querySelector(".mt-tip");
     var hair = svg.querySelector(".hair"), hdot = svg.querySelector(".hdot");
@@ -97,7 +106,7 @@
       hdot.setAttribute("cx", x(i)); hdot.setAttribute("cy", y(vals[i]));
       tip.hidden = false;
       hair.setAttribute("visibility", "visible"); hdot.setAttribute("visibility", "visible");
-      tip.textContent = md(dates[i]) + "  " + fmt(vals[i]) + extras.map(function (e) {
+      tip.textContent = (span === "10y" ? ymd(dates[i]) + "の週" : md(dates[i])) + "  " + fmt(vals[i]) + extras.map(function (e) {
         return "\n" + e.label + " " + fmt(e.values[i]);
       }).join("");
       var left = x(i) * r.width / W;
@@ -142,6 +151,36 @@
     return '<ul class="mt-summary">' + items.map(function (c) { return "<li>" + esc(c.text) + "</li>"; }).join("") + "</ul>";
   }
 
+  // グラフの期間。3ヶ月と1年は日ごとの1年ぶん(charts.nikkei)から、10年は週ごと(charts.nikkei_10y)から
+  var SPANS = {
+    "3m": { label: "3ヶ月", word: "3ヶ月" },
+    "1y": { label: "1年", word: "1年" },
+    "10y": { label: "10年", word: "10年" },
+  };
+  var spanOf = { nk: "1y", fx: "1y" }; // 選んでいる期間(「最新データを読み込む」のあとも同じにする)
+
+  function pickSpan(charts, key, span) {
+    if (span === "10y") return charts[key + "_10y"] || null;
+    var c = charts[key];
+    if (span !== "3m" || !c) return c;
+    var last = c.dates[c.dates.length - 1].split("-").map(Number);
+    var from = new Date(Date.UTC(last[0], last[1] - 4, last[2])).toISOString().slice(0, 10);
+    var i0 = 0;
+    while (i0 < c.dates.length - 2 && c.dates[i0] <= from) i0++;
+    var out = {};
+    Object.keys(c).forEach(function (k) { out[k] = Array.isArray(c[k]) ? c[k].slice(i0) : c[k]; });
+    return out;
+  }
+
+  function spanButtons(id, charts, key) {
+    return '<div class="mt-span" role="group" aria-label="グラフの期間" data-chart="' + id + '">' +
+      Object.keys(SPANS).map(function (k) {
+        if (k === "10y" && !charts[key + "_10y"]) return ""; // まだ10年ぶんのデータが無いとき
+        return '<button type="button" data-span="' + k + '" aria-pressed="' + (spanOf[id] === k) + '">' +
+          SPANS[k].label + "</button>";
+      }).join("") + "</div>";
+  }
+
   // 日経平均に重ねる「PER20倍・14倍なら日経平均はいくら」の点線
   function perExtras(c) {
     var out = [];
@@ -166,6 +205,7 @@
   }
 
   function render(d) {
+    var sub = { "3m": "3ヶ月", "1y": "1年", "10y": "10年(1週ごと)" };
     var stock = d.comments.filter(function (c) { return c.topic !== "usdjpy"; });
     var fx = d.comments.filter(function (c) { return c.topic === "usdjpy"; });
     var upd = d.generated_at.replace("T", " ").slice(0, 16);
@@ -176,14 +216,14 @@
       '<p class="mt-headline">' + esc(d.headline) + "</p></div>" +
 
       '<section class="mt-sec"><h3>今日の株式市場</h3>' +
-      '<p class="mt-sub">日経平均株価の1年の動き(右はしが今日)</p>' +
+      '<p class="mt-sub" id="mt-nk-sub"></p>' + spanButtons("nk", d.charts, "nikkei") +
       '<div class="mt-chart" id="mt-nk"></div>' +
       perLegend(d.charts.nikkei) +
       table(d.indicators) +
       "<h4 style=\"margin-top:.9rem;font-size:1rem\">まとめ</h4>" + list(stock) + "</section>" +
 
       '<section class="mt-sec"><h3>今日の為替(ドル円)</h3>' +
-      '<p class="mt-sub">1ドル=何円かの1年の動き(右はしが今日)</p>' +
+      '<p class="mt-sub" id="mt-fx-sub"></p>' + spanButtons("fx", d.charts, "usdjpy") +
       '<div class="mt-chart" id="mt-fx"></div>' +
       '<p class="mt-how">線が上にいくほど「円安」(1ドルを買うのに円がたくさんいる)、下にいくほど「円高」。</p>' +
       "<h4 style=\"margin-top:.9rem;font-size:1rem\">まとめ</h4>" + list(fx) + "</section>" +
@@ -191,10 +231,30 @@
       '<div class="mt-foot">' + esc(upd) + " に更新(平日 15:30 の取引終了のあとに自動で更新。上の「今すぐ更新」でも更新できます)。" + esc(d.note) +
       "<details><summary>データの出どころ</summary>" + d.sources.map(esc).join("<br>") + "</details></div>";
 
-    lineChart(document.getElementById("mt-nk"), d.charts.nikkei,
-      function (v) { return Math.round(v).toLocaleString("ja-JP") + "円"; }, "日経平均株価", perExtras(d.charts.nikkei));
-    lineChart(document.getElementById("mt-fx"), d.charts.usdjpy,
-      function (v) { return v.toFixed(2) + "円"; }, "ドル円");
+    var charts = {
+      nk: { key: "nikkei", what: "日経平均株価", per: true, fmt: function (v) { return Math.round(v).toLocaleString("ja-JP") + "円"; } },
+      fx: { key: "usdjpy", what: "1ドル=何円か", per: false, fmt: function (v) { return v.toFixed(2) + "円"; } },
+    };
+    function draw(id) {
+      var o = charts[id], span = spanOf[id];
+      var c = pickSpan(d.charts, o.key, span);
+      if (!c) { span = spanOf[id] = "1y"; c = d.charts[o.key]; }
+      document.getElementById("mt-" + id + "-sub").textContent = o.what + "の" + sub[span] + "の動き(右はしが今日)";
+      lineChart(document.getElementById("mt-" + id), c, o.fmt, o.what, o.per ? perExtras(c) : [], span);
+      root.querySelectorAll('.mt-span[data-chart="' + id + '"] button').forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-span") === span));
+      });
+    }
+    root.querySelectorAll(".mt-span").forEach(function (g) {
+      g.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button[data-span]");
+        if (!b) return;
+        spanOf[g.getAttribute("data-chart")] = b.getAttribute("data-span");
+        draw(g.getAttribute("data-chart"));
+      });
+    });
+    draw("nk");
+    draw("fx");
   }
 
   var current = null; // いま表示している summary.json の generated_at
