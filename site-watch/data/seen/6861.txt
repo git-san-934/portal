@@ -30080,6 +30080,7 @@ https://www.keyence.co.jp/support/repair/
 https://www.keyence.co.jp/support/software-activation/kv-intelligence/cancellation/
 https://www.keyence.co.jp/support/software-activation/kv-intelligence/terms-conditions/
 https://www.keyence.co.jp/support/startup-guide/fr/
+https://www.keyence.co.jp/support/startup-guide/sp-c/
 https://www.keyence.co.jp/support/strength/
 https://www.keyence.co.jp/support/tellus/
 https://www.keyence.co.jp/support/user
