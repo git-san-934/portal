@@ -133,15 +133,24 @@
     ];
     tabs = [
       { id: "cap", name: "今期枠÷時価総額", data: D.cap, sort: "r",
-        desc: "2026年に発表された自社株買いの取得枠（または実施額）を時価総額で割った比率です。把握できた" + D.cap.length + "社だけで、2026年の発表をすべて網羅してはいません。出典はTDnet（11月5〜27日の開示）、株探の週次まとめ、KabuBase、IRBANKです。" +
+        flag: { label: "EDINETの報告書で確かめた会社だけ", test: (r) => r.src === "EDINET" },
+        desc: (D.ret_years ? D.ret_years[0] : "今") + "年に決議された自社株買いの取得枠（上限総額。同じ年に複数あれば合計）を時価総額で割った比率です（" + D.cap.length + "社）。" +
+          "出典がEDINETの" + D.cap.filter((r) => r.src === "EDINET").length + "社は、会社が毎月出す「自己株券買付状況報告書」の数字で、報告月末までの取得済み額と進捗も載せています。" +
+          "報告書は翌月15日ごろまでに出るため、決議から1か月ほどの会社はTDnet・株探・KabuBaseの値（取得済み額なし）です。" +
           (D.cap_mc_date ? "株価と時価総額はSBI証券のスクリーナー（" + D.cap_mc_date + "）の値で、比率もこの時価総額で計算しています。" : ""),
         cols: base.concat([
-          { key: "cap", label: "自社株買い額(億円)", get: (r) => r.cap, fmt: oku },
+          { key: "cap", label: "取得枠(億円)", get: (r) => r.cap, fmt: oku },
           { key: "p", label: "株価(円)", get: (r) => r.p, fmt: (v) => v == null ? "" : v.toLocaleString("ja-JP") },
           { key: "mc", label: "時価総額(億円)", get: (r) => r.mc, fmt: oku },
-          { key: "r", label: "比率", get: (r) => r.r, fmt: (v) => pct(v) },
-          { key: "dt", label: "日付", get: (r) => r.dt },
-          { key: "src", label: "出典", left: true, get: (r) => r.src },
+          { key: "r", label: "枠÷時価総額", get: (r) => r.r, fmt: (v) => pct(v) },
+          { key: "done", label: "取得済み(億円)", get: (r) => r.done, fmt: oku },
+          { key: "dr", label: "取得済み÷時価総額", get: (r) => r.dr, fmt: (v) => pct(v) },
+          { key: "prog", label: "進捗", get: (r) => r.prog, fmt: (v) => pct(v, 0) },
+          { key: "p1", label: "期間の終わり", get: (r) => r.p1 },
+          { key: "asof", label: "報告月末", get: (r) => r.asof },
+          { key: "dt", label: "決議・発表日", get: (r) => r.dt },
+          { key: "src", label: "出典", left: true, get: (r) => r.src,
+            fmt: (v, r) => r.doc ? `<a href="https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?${r.doc}" target="_blank" rel="noopener">EDINET</a>` + (r.est ? "（枠は進捗率から逆算）" : "") : v },
         ]) },
       { id: "streak", name: "10期連続", data: streak, sort: "tr",
         flag: { label: "毎期1億円以上だけ", test: (r) => r.k.every((v) => v >= 1) },

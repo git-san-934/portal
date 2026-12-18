@@ -7,8 +7,11 @@ GitHub Actions(.github/workflows/update-buyback-ratio.yml)から平日に定期�
 - 10期の自社株買い額と時価総額: float-screen/data/screen.json(同じリポジトリ、単位は百万円)
 - 「今期枠÷時価総額」の株価・時価総額: sbi-screener/data/latest.json(SBI証券のスクリーナー)。
   SBI に時価総額が無い銘柄だけ screen.json の時価総額を使う。
-- 今期の取得枠: data/caps_seed.json(2026-11-30に集めた株探・KabuBase・TDnetの値)に、
-  IR Watch の自社株買い集計(TDnet、直近の開示)を実行のたびに足していく。同じ会社は大きい方の金額。
+- 今期の取得枠: まず data/edinet_buyback.json(EDINET の自己株券買付状況報告書を
+  fetch_edinet_buyback.py が読んだもの)。今年の決議の上限総額を足し、報告月末までの累計取得額も出す。
+  EDINET にまだ報告書が無い会社(決議から最初の報告書までの1か月ほど)だけ、
+  data/caps_seed.json(2026-11-30に集めた株探・KabuBase・TDnetの値)と
+  IR Watch の自社株買い集計(TDnet、直近の開示)を使う。同じ会社は大きい方の金額。
   年が変わったら、その年の発表だけを使う。
 - 年初に買った場合の騰落率: yfinance(Yahoo Finance)の日次終値。株式分割だけ調整し、配当は含めない。
   取れなかった銘柄は前回の値を残す。
@@ -29,6 +32,7 @@ DATA = APP / "data"
 OUT_JSON = DATA / "buyback.json"
 OUT_XLSX = DATA / "buyback_ratio.xlsx"
 SEED = DATA / "caps_seed.json"
+EDINET = DATA / "edinet_buyback.json"
 SCREEN = ROOT / "float-screen" / "data" / "screen.json"
 SBI = ROOT / "sbi-screener" / "data" / "latest.json"
 IRWATCH_URL = os.environ.get(
@@ -88,7 +92,31 @@ def collect_caps(prev):
         cur = caps.get(it["c"])
         if cur is None or it["yen"] > cur["yen"]:
             caps[it["c"]] = it
+    edinet = edinet_caps()
+    print(f"EDINET の報告書から: {len(edinet)}社 / それ以外の出典だけ: {len(set(caps) - set(edinet))}社")
+    caps.update(edinet)
     return caps
+
+
+def edinet_caps():
+    """自己株券買付状況報告書から、今年決議した枠(上限総額の合計)と累計取得額を会社ごとに"""
+    doc = json.loads(EDINET.read_text(encoding="utf-8")) if EDINET.exists() else {}
+    if doc.get("year") != YEAR:
+        return {}
+    out = {}
+    for c, v in doc.get("companies", {}).items():
+        res = [x for x in v["res"] if min(x["rd"]).startswith(str(YEAR)) and x.get("my")]
+        if not res:
+            continue
+        yen = sum(x["my"] for x in res)
+        done = sum(x.get("cy") or 0 for x in res)
+        last = max(res, key=lambda x: min(x["rd"]))
+        out[c] = {
+            "c": c, "yen": yen, "done": done, "dt": max(max(x["rd"]) for x in res), "src": "EDINET",
+            "n_res": len(res), "p1": last.get("p1"), "asof": max(x["asof"] for x in res),
+            "doc": last["id"], "est": any(x.get("est") for x in res),
+        }
+    return out
 
 
 def fetch_returns(codes, prev_ret):
@@ -149,6 +177,15 @@ def main():
             "p": s.get("price"), "mc": round(mc_oku, 1), "mcd": mcd,
             "r": round(cap_oku / mc_oku, 5), "dt": it["dt"], "src": it["src"],
         })
+        if it["src"] == "EDINET":
+            done_oku = it["done"] / 1e8
+            cap_rows[-1].update({
+                "done": round(done_oku, 2), "dr": round(done_oku / mc_oku, 5),
+                "prog": round(it["done"] / it["yen"], 4), "p1": it["p1"], "asof": it["asof"],
+                "nres": it["n_res"], "doc": it["doc"],
+            })
+            if it["est"]:
+                cap_rows[-1]["est"] = True
     if n_fallback:
         print(f"SBIに時価総額が無く float-screen の値を使った銘柄: {n_fallback}社")
     cap_rows.sort(key=lambda x: -x["r"])
@@ -226,7 +263,9 @@ def write_xlsx(d, steady):
 
     ws = sheet("説明", ["自社株買い比率(東証上場)  更新 " + d["updated"]], [140], first=True)
     for line in [
-        "今期枠÷時価総額: 今年発表された自社株買いの取得枠(または実施額)÷時価総額。把握できた会社だけ。",
+        "今期枠÷時価総額: 今年決議された自社株買いの取得枠(上限総額、同じ年に複数あれば合計)÷時価総額。"
+        "出典が EDINET の会社は自己株券買付状況報告書の値で、報告月末までの取得済み額と進捗も載せる。"
+        "EDINET にまだ報告書が無い会社だけ、TDnet・株探・KabuBase の値。",
         "全社: 有報のキャッシュ・フロー計算書「自己株式の取得による支出」の直近10期と時価総額の比率(億円)。",
         "10期連続: 直近10期すべてで自社株買いがある会社。",
         "毎期一定額以上: 10期連続のうち、どの年も時価総額の0.1%以上を買っている会社。",
@@ -237,12 +276,13 @@ def write_xlsx(d, steady):
     ]:
         ws.append([line])
 
-    ws = sheet("今期枠÷時価総額", ["順位", "コード", "企業名", "市場", "自社株買い額(億円)", "株価(円)", "時価総額(億円)", "時価総額の日付",
-                "比率", "日付", "出典"],
-               [6, 8, 34, 12, 16, 10, 14, 13, 9, 12, 16])
+    ws = sheet("今期枠÷時価総額", ["順位", "コード", "企業名", "市場", "取得枠(億円)", "株価(円)", "時価総額(億円)", "時価総額の日付",
+                "枠÷時価総額", "取得済み(億円)", "取得済み÷時価総額", "進捗", "取得期間の終わり", "報告月末", "決議・発表日", "出典"],
+               [6, 8, 34, 12, 12, 10, 14, 13, 11, 13, 13, 9, 14, 12, 12, 16])
     for i, x in enumerate(d["cap"], 1):
-        ws.append([i, x["c"], x["n"], x["m"], x["cap"], x.get("p"), x["mc"], x.get("mcd"), x["r"], x["dt"], x["src"]])
-    finish(ws, [9])
+        ws.append([i, x["c"], x["n"], x["m"], x["cap"], x.get("p"), x["mc"], x.get("mcd"), x["r"], x.get("done"), x.get("dr"),
+                   x.get("prog"), x.get("p1"), x.get("asof"), x["dt"], x["src"]])
+    finish(ws, [9, 11, 12])
 
     ws = sheet("全社_直近期実績と10年", ["順位", "コード", "企業名", "市場", "時価総額(億円)", "直近期", "直近期(億円)", "直近期÷時価総額",
                "10期合計(億円)", "10期合計÷時価総額", "今期枠÷時価総額"] + kh, [6, 8, 34, 12, 12, 9, 12, 11, 12, 11, 12] + [9] * 10)

@@ -1,0 +1,62 @@
+name: 自社株買い枠の集計(EDINET 自己株券買付状況報告書)
+
+# 今年決議された自社株買いの枠と取得の進み具合を、EDINET の自己株券買付状況報告書から集めて
+# buyback-ratio/data/edinet_buyback.json にコミットする。自社株買い比率の今期枠タブはこれを使う。
+# 報告書は毎月15日ごろまでに出るので、平日に1日1回で足りる。
+on:
+  schedule:
+    # 平日 17:00 JST(自社株買い比率データ更新 17:30 の前)
+    - cron: "0 8 * * 1-5"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - buyback-ratio/scripts/fetch_edinet_buyback.py
+      - .github/workflows/update-buyback-edinet.yml
+
+permissions:
+  contents: write # データをコミットする
+  actions: write # 比率の作り直しを起動する
+
+concurrency:
+  group: buyback-edinet-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 自己株券買付状況報告書を集める
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+          TIME_LIMIT: "2700"
+        run: python buyback-ratio/scripts/fetch_edinet_buyback.py
+      # PR では PR のブランチに結果をコミットする(初回は読む報告書が多いので、何回かに分かれる)
+      - name: 結果をコミット
+        id: commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add buyback-ratio/data/edinet_docs.json buyback-ratio/data/edinet_reports.json buyback-ratio/data/edinet_buyback.json
+          if git diff --cached --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git commit -m "自社株買い枠(EDINET)更新 ($(TZ=Asia/Tokyo date +%F))"
+          BRANCH="${{ github.head_ref || github.ref_name }}"
+          bash .github/scripts/push-with-retry.sh "$BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # GITHUB_TOKEN での push ではほかのワークフローが動かないため、比率の作り直しを明示的に起動する
+      - name: 自社株買い比率を作り直す
+        if: steps.commit.outputs.changed == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/run-workflow-with-retry.sh update-buyback-ratio.yml main
