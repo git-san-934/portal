@@ -6,6 +6,7 @@
   --mt-grid: #e5e0d6;
   --mt-per20: #8a4fbf;
   --mt-per14: #23875a;
+  --mt-peravg: #2a7bbf;
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 1rem;
@@ -21,6 +22,7 @@
     --mt-grid: #38342e;
     --mt-per20: #c29bf0;
     --mt-per14: #5cc98a;
+    --mt-peravg: #6fb3f0;
   }
 }
 
@@ -87,12 +89,15 @@
 .mt-chart .extra { fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; }
 .mt-chart .extra.per20 { stroke: var(--mt-per20); }
 .mt-chart .extra.per14 { stroke: var(--mt-per14); }
+.mt-chart .extra.peravg { stroke: var(--mt-peravg); }
 .mt-chart .extra-label.per20 { fill: var(--mt-per20); }
 .mt-chart .extra-label.per14 { fill: var(--mt-per14); }
+.mt-chart .extra-label.peravg { fill: var(--mt-peravg); }
 .mt-legend { list-style: none; margin: 0.3rem 0 0; padding: 0; font-size: 0.8rem; line-height: 1.5; }
 .mt-legend .sw { display: inline-block; width: 1.4em; height: 0; margin-right: 0.35em; vertical-align: middle; border-top: 2px dashed; }
 .mt-legend .sw.per20 { border-color: var(--mt-per20); }
 .mt-legend .sw.per14 { border-color: var(--mt-per14); }
+.mt-legend .sw.peravg { border-color: var(--mt-peravg); }
 .mt-how { font-size: 0.78rem; color: var(--text-sub); margin-top: 0.1rem; }
 
 /* 数字の表 */
