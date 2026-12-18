@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T15:34+09:00",
+ "generated_at": "2026-12-18T17:49+09:00",
  "report_date": "2026-12-18",
  "days": [
   {
@@ -40,6 +40,13 @@
      "type": "トレンド転換",
      "dir": "上昇",
      "detail": "3期移動平均が12期移動平均を上抜け"
+    },
+    {
+     "kind": "news",
+     "id": "https://www.boj.or.jp/about/release/sousaidouga.htm",
+     "name": "総裁記者会見（12月18日）動画の配信開始",
+     "url": "https://www.boj.or.jp/about/release/sousaidouga.htm",
+     "time": "16:50"
     },
     {
      "kind": "news",
@@ -85,7 +92,31 @@
      "status": "新着",
      "info": "https://www.mlit.go.jp/k-toukei/tetudouyusou.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00600350",
+      "name": "鉄道輸送統計調査",
+      "org": "国土交通省",
+      "period": "2026年8月",
+      "headline": "2026年8月の鉄道の旅客数量は20億4,388万人で、前年同月比1.9％増えました。",
+      "points": [
+       "旅客数量の指数は138.8（2020年度月平均=100）です。",
+       "旅客人キロは363億人キロ（指数165.4）で、前年同月比1.1％増です。",
+       "一般に、鉄道の旅客数は人の移動や観光の動きを映し、鉄道株や消費関連の業績を見る材料の一つとされます。"
+      ],
+      "tables": [
+       {
+        "title": "鉄道輸送統計月報（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040550096&fileKind=2"
+       },
+       {
+        "title": "旅客輸送総括表（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040550097&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "JRや民鉄などの鉄道・軌道事業者から旅客と貨物の輸送量を毎月集める統計です。"
+     }
     },
     {
      "kind": "estat",
@@ -96,7 +127,57 @@
      "status": "新着",
      "info": "https://www.jpo.go.jp/resources/statistics/nenji/index.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00552020",
+      "name": "特許行政年次報告書（統計）",
+      "org": "特許庁",
+      "period": "2025年",
+      "headline": "2025年の特許出願件数は358,317件で、2024年の306,855件から増えました。",
+      "points": [
+       "審査請求件数は223,235件（2024年 228,456件）、特許査定件数は169,027件（同 183,949件）、登録件数は184,807件（同 200,284件）です。",
+       "国際調査報告の作成件数は46,320件（同 47,122件）です。",
+       "実用新案の出願件数は4,768件（同 4,655件）です。"
+      ],
+      "tables": [
+       {
+        "title": "総括統計 特許（CSV）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040484032&fileKind=1"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "特許・実用新案・意匠・商標の出願や審査、登録の件数などを毎年まとめた特許庁の統計です。",
+      "charts": [
+       {
+        "title": "特許出願件数",
+        "type": "line",
+        "unit": "件",
+        "labels": [
+         "2019",
+         "2020",
+         "2021",
+         "2022",
+         "2023",
+         "2024",
+         "2025"
+        ],
+        "series": [
+         {
+          "name": "出願件数",
+          "values": [
+           307969,
+           288472,
+           289200,
+           289530,
+           300133,
+           306855,
+           358317
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "kind": "estat",
@@ -107,7 +188,57 @@
      "status": "新着",
      "info": "https://www.maff.go.jp/j/tokei/kouhyou/jibie/index.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00500248",
+      "name": "野生鳥獣資源利用実態調査",
+      "org": "農林水産省",
+      "period": "2025年度",
+      "headline": "2025年度のジビエ利用量は3,155トンで、前年度比17.8％増えました。",
+      "points": [
+       "食肉として販売された量は2,166トン（+25.6％）で、シカが1,662トン（+37.2％）、イノシシが459トン（-5.4％）です。",
+       "解体頭・羽数は203,574で、シカが148,048頭（+16.1％）、イノシシが36,809頭（-8.5％）、クマが1,172頭（+158.7％）です。",
+       "処理して得た金額は64億3,700万円（+18.8％）、うち食肉の販売金額は54億2,200万円（+19.0％）です。"
+      ],
+      "tables": [
+       {
+        "title": "調査結果の概要（食肉処理業者）（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040549149&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "食肉処理施設で処理されたシカやイノシシなど野生鳥獣の頭数、ジビエとしての利用量や販売金額を毎年度まとめた統計です。",
+      "charts": [
+       {
+        "title": "ジビエの食肉販売量（全国）",
+        "type": "bar",
+        "unit": "t",
+        "labels": [
+         "イノシシ",
+         "シカ",
+         "その他鳥獣"
+        ],
+        "series": [
+         {
+          "name": "2024年度",
+          "values": [
+           485,
+           1211,
+           28
+          ]
+         },
+         {
+          "name": "2025年度",
+          "values": [
+           459,
+           1662,
+           45
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "kind": "estat",
@@ -118,7 +249,31 @@
      "status": "新着",
      "info": "https://www.maff.go.jp/j/tokei/kouhyou/tikusan_ryutu/index.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00500227",
+      "name": "畜産物流通調査（と畜場 日別速報）",
+      "org": "農林水産省",
+      "period": "2026年11月30日～12月2日ほか",
+      "headline": "と畜場の日別速報で、全国の豚のと畜頭数（推計値）は1日あたり66,600～68,500頭でした（11月30日～12月2日）。",
+      "points": [
+       "豚（推計値）は11月30日 68,500頭、12月1日 66,600頭、12月2日 67,300頭です。",
+       "成牛（推計値）は11月30日 5,520頭、12月1日 5,670頭、12月2日 5,760頭です。",
+       "一般に、と畜頭数の増減は食肉の卸売価格に影響し、食料品の物価の動きを見る材料の一つとされます。"
+      ],
+      "tables": [
+       {
+        "title": "日別 11月30日 全国（CSV）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545342&fileKind=1"
+       },
+       {
+        "title": "日別 12月2日 全国（CSV）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040550077&fileKind=1"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "全国のと畜場で処理された豚や牛の頭数を日ごとに速報する統計で、食肉の供給の動きを早めにつかめます。"
+     }
     },
     {
      "kind": "estat",
@@ -129,7 +284,54 @@
      "status": "新着",
      "info": "https://www.maff.go.jp/j/tokei/kouhyou/sakumotu/index.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00500215",
+      "name": "作物統計調査（花き 長期累年）",
+      "org": "農林水産省",
+      "period": "2025年",
+      "headline": "花き（切り花類）の品目別作付面積と出荷量の長期累年統計が2025年分まで更新されました。",
+      "points": [
+       "読み取れた範囲は1990年代までの古い行だけで、最新年の値までは届かなかったため、ここでは公表の事実のみ載せています。"
+      ],
+      "tables": [
+       {
+        "title": "切り花類 全国（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545718&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "農作物の作付面積や収穫量・出荷量を調べる作物統計のうち、切り花などの花きについて昭和51年からの推移をまとめた表です。"
+     }
+    },
+    {
+     "kind": "estat",
+     "id": "estat:00450411",
+     "name": "年金制度基礎調査",
+     "url": "https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00450411",
+     "org": "厚生労働省",
+     "status": "更新",
+     "info": "https://www.mhlw.go.jp/toukei/list/95-1.html",
+     "stats": [],
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00450411",
+      "name": "年金制度基礎調査",
+      "org": "厚生労働省",
+      "period": "2020年ほか（過去分の更新）",
+      "headline": "年金制度基礎調査の過去分（遺族年金受給者実態調査 令和2年など）の掲載が更新されました。",
+      "points": [
+       "概要のPDFは保護付きで読み取れず、表にもファイルが無かったため、ここでは更新の事実のみ載せています。"
+      ],
+      "tables": [
+       {
+        "title": "集計結果の概要（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032159219&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "公的年金の受給者の生活や収入の実態を、障害年金・遺族年金など対象を替えながら調べる統計です。"
+     }
     },
     {
      "kind": "estat",
@@ -140,7 +342,26 @@
      "status": "新着",
      "info": "https://www.mhlw.go.jp/toukei/list/11-23.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00450099",
+      "name": "就労条件総合調査",
+      "org": "厚生労働省",
+      "period": "2026年1月1日現在",
+      "headline": "令和8（2026）年就労条件総合調査の概況が公表されました。",
+      "points": [
+       "読み取れたのは目次と調査の概要までで、結果の数値までは届かなかったため、ここでは公表の事実のみ載せています。",
+       "調査客体数は6,436社、有効回答数は3,327社（有効回答率51.7％）です。"
+      ],
+      "tables": [
+       {
+        "title": "調査結果の概況（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040549818&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "常用労働者30人以上の民間企業について、労働時間制度、賃金制度、労働費用などを毎年調べる統計です。"
+     }
     },
     {
      "kind": "estat",
@@ -151,7 +372,25 @@
      "status": "新着",
      "info": "https://www.mhlw.go.jp/toukei/list/38-1.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00450046",
+      "name": "福祉行政報告例（お知らせ）",
+      "org": "厚生労働省",
+      "period": "令和3年度以前",
+      "headline": "令和3年度以前の福祉行政報告例（児童福祉関係の一部）の訂正後の表を、2026年12月25日に公表する予定とのお知らせが出ました。",
+      "points": [
+       "数値の更新ではないため、ここでは公表予定のお知らせのみ載せています。"
+      ],
+      "tables": [
+       {
+        "title": "お知らせ（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040549056&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "福祉行政報告例は、生活保護や児童福祉などの行政の実績を都道府県などからの報告で集計する統計です。"
+     }
     },
     {
      "kind": "estat",
@@ -162,7 +401,64 @@
      "status": "新着",
      "info": "https://www.soumu.go.jp/kouchoi/knowledge/report/main.html",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00201001",
+      "name": "公害苦情調査",
+      "org": "公害等調整委員会",
+      "period": "2025年度",
+      "headline": "2025年度に全国の自治体が受け付けた公害苦情は68,559件で、2024年度の66,931件から増えました。",
+      "points": [
+       "主な発生原因では、工事・建設作業が14,321件（2024年度 13,134件）で最も多く、焼却（野焼き）が9,293件（同 9,567件）です。",
+       "発生源別では、会社・事業所が32,383件（同 30,921件）、そのうち建設業が14,650件（同 13,860件）です。"
+      ],
+      "tables": [
+       {
+        "title": "公害の種類別（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040546297&fileKind=0"
+       },
+       {
+        "title": "公害の主な発生原因別（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040546298&fileKind=0"
+       },
+       {
+        "title": "公害の発生源別（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040546299&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "全国の地方公共団体の公害苦情相談窓口が受け付けた苦情の件数を、公害の種類・発生原因・発生源別に毎年度まとめた統計です。",
+      "charts": [
+       {
+        "title": "公害苦情の受付件数",
+        "type": "line",
+        "unit": "件",
+        "labels": [
+         "2019",
+         "2020",
+         "2021",
+         "2022",
+         "2023",
+         "2024",
+         "2025"
+        ],
+        "series": [
+         {
+          "name": "合計",
+          "values": [
+           70458,
+           81557,
+           73739,
+           71590,
+           69153,
+           66931,
+           68559
+          ]
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "kind": "estat",
@@ -173,7 +469,26 @@
      "status": "更新",
      "info": "https://www.soumu.go.jp/toukei_toukatsu/index/seido/shoukoku.htm",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00200606",
+      "name": "統計法施行状況報告",
+      "org": "総務省",
+      "period": "2025年度",
+      "headline": "令和7年度（2025年度）の統計法施行状況報告が公表されました。",
+      "points": [
+       "報告は、統計行政の主な動き、基本計画の推進状況、統計の作成や利用の各種状況の3部構成です。",
+       "数値の表ではないため、ここでは公表の事実のみ載せています。"
+      ],
+      "tables": [
+       {
+        "title": "統計法施行状況報告（PDF）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040478416&fileKind=2"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "統計法に基づき、各府省の報告をもとに公的統計の整備状況や調査票情報の利用状況などを毎年度まとめ、統計委員会に報告するものです。"
+     }
     },
     {
      "kind": "estat",
@@ -274,7 +589,51 @@
      "status": "新着",
      "info": "https://www.stat.go.jp",
      "stats": [],
-     "analysis": null
+     "analysis": {
+      "date": "2026-12-18",
+      "toukei": "00200521",
+      "name": "国勢調査（移動人口）",
+      "org": "総務省",
+      "period": "2025年10月（令和7年国勢調査）",
+      "headline": "令和7年国勢調査の移動人口の集計で、5年前と住む場所が変わった人は全国で22,390,300人でした。",
+      "points": [
+       "常住者（現住地による人口）は122,972,528人で、このうち5年前と同じ住所の人は85,482,403人です。",
+       "移動ありのうち、国内からは21,266,103人（自市町村内から10,567,497人、県内他市町村から4,789,885人、他県から5,908,721人）、国外からは1,124,197人です。",
+       "年齢別では、25～29歳の移動ありが2,908,383人、30～34歳が2,786,581人と多くなっています。"
+      ],
+      "tables": [
+       {
+        "title": "移動人口の男女・年齢 第1表（Excel）",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040539655&fileKind=0"
+       }
+      ],
+      "analyzed_on": "2026-12-18",
+      "about": "5年ごとに全人口を調べる国勢調査のうち、5年前にどこに住んでいたかを集計し、人口の転出入の状況をまとめた結果です。",
+      "charts": [
+       {
+        "title": "5年前の常住地別 移動人口（全国）",
+        "type": "bar",
+        "unit": "人",
+        "labels": [
+         "自市町村内から",
+         "県内他市町村から",
+         "他県から",
+         "国外から"
+        ],
+        "series": [
+         {
+          "name": "人数",
+          "values": [
+           10567497,
+           4789885,
+           5908721,
+           1124197
+          ]
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   },
@@ -20458,7 +20817,7 @@
   }
  },
  "fetch_status": {
-  "checked_at": "2026-12-18T15:34+09:00",
+  "checked_at": "2026-12-18T17:49+09:00",
   "counts": {
    "new": 0,
    "unchanged": 134,
