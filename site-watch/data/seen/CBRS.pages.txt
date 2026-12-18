@@ -52,6 +52,7 @@ https://investors.cerebras.ai/news-releases/news-release-details/cerebras-and-nv
 https://investors.cerebras.ai/news-releases/news-release-details/cerebras-and-oracle-team-bring-cerebras-ai-inference-oracle
 https://investors.cerebras.ai/news-releases/news-release-details/cerebras-powers-ultrafast-mode-openais-gpt-56-sol
 https://investors.cerebras.ai/news-releases/news-release-details/cerebras-systems-delivers-record-revenue-third-quarter-2026
+https://investors.cerebras.ai/news-releases/news-release-details/cerebras-unveils-cs-4-30-times-faster-gpu-based-solutions
 https://investors.cerebras.ai/shareholder-services/contact-us
 https://investors.cerebras.ai/shareholder-services/email-alerts
 https://investors.cerebras.ai/shareholder-services/investor-faqs
@@ -163,6 +164,7 @@ https://www.cerebras.ai/company/press-release
 https://www.cerebras.ai/contact
 https://www.cerebras.ai/cookie-policy
 https://www.cerebras.ai/cs-4-signup
+https://www.cerebras.ai/cs3
 https://www.cerebras.ai/cs4
 https://www.cerebras.ai/customer-spotlights
 https://www.cerebras.ai/customer-spotlights/aleph-alpha
@@ -170,6 +172,7 @@ https://www.cerebras.ai/customer-spotlights/alphasense
 https://www.cerebras.ai/customer-spotlights/argonne-national-laboratory
 https://www.cerebras.ai/customer-spotlights/astrazeneca
 https://www.cerebras.ai/customer-spotlights/crowdstrike
+https://www.cerebras.ai/customer-spotlights/flex
 https://www.cerebras.ai/customer-spotlights/glaxosmithkline
 https://www.cerebras.ai/customer-spotlights/lawrence-livermore-national-laboratory
 https://www.cerebras.ai/customer-spotlights/leibniz-supercomputing-centre

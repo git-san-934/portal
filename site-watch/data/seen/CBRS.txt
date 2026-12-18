@@ -232,6 +232,7 @@ https://investors.cerebras.ai/node/7861/html
 https://investors.cerebras.ai/node/7866/html
 https://investors.cerebras.ai/node/7876/html
 https://investors.cerebras.ai/node/7881/html
+https://investors.cerebras.ai/node/7886/html
 https://investors.cerebras.ai/sec-filings/sec-filing/144/0001628280-26-074920
 https://investors.cerebras.ai/sec-filings/sec-filing/144/0001628280-26-076068
 https://investors.cerebras.ai/sec-filings/sec-filing/144/0001628280-26-076550
@@ -239,6 +240,7 @@ https://investors.cerebras.ai/sec-filings/sec-filing/144/0001628280-26-078943
 https://investors.cerebras.ai/sec-filings/sec-filing/144/0001950047-26-011695
 https://investors.cerebras.ai/sec-filings/sec-filing/4/0001193125-26-484029
 https://investors.cerebras.ai/sec-filings/sec-filing/4/0001193125-26-486987
+https://investors.cerebras.ai/sec-filings/sec-filing/4/0001193125-26-499480
 https://investors.cerebras.ai/sec-filings/sec-filing/4/0001628280-26-075342
 https://investors.cerebras.ai/sec-filings/sec-filing/4/0001628280-26-075343
 https://investors.cerebras.ai/sec-filings/sec-filing/4/0001628280-26-075344
@@ -270,6 +272,7 @@ https://investors.cerebras.ai/static-files/7760883b-ca83-4e0e-9975-f1ed004c59df
 https://investors.cerebras.ai/static-files/77c4b799-285d-4ee1-b749-130e66699e3b
 https://investors.cerebras.ai/static-files/7e6aaf73-42e9-4bba-95be-4cc2768059bc
 https://investors.cerebras.ai/static-files/926fc4d4-ff85-4653-9a8a-bcbc128f394d
+https://investors.cerebras.ai/static-files/990e93cb-5772-4bce-843a-a7fd9e4081ca
 https://investors.cerebras.ai/static-files/a0c08c6a-ed36-4010-8554-22abba9b67d9
 https://investors.cerebras.ai/static-files/a46cf21a-d57c-42ba-95e3-142428ed2afa
 https://investors.cerebras.ai/static-files/a8dbd5eb-5457-4fac-a071-201ef7130de5
@@ -279,11 +282,13 @@ https://investors.cerebras.ai/static-files/af945c92-a8c4-402b-8435-64aa7a31f151
 https://investors.cerebras.ai/static-files/afb9502c-6cc9-4cde-8259-272f004f7d2c
 https://investors.cerebras.ai/static-files/b452a26b-bc18-4698-9a1f-8ff5662c75b6
 https://investors.cerebras.ai/static-files/ba51dca6-79f3-430c-a3de-a2508a311b02
+https://investors.cerebras.ai/static-files/bda592c8-44c1-4af3-b0ce-b38a625909d5
 https://investors.cerebras.ai/static-files/bfe8239f-539e-47ab-b338-50a81a6ae1ab
 https://investors.cerebras.ai/static-files/d03ad415-42a3-486c-baa2-a476f150c529
 https://investors.cerebras.ai/static-files/d2407de5-e2e7-4de4-9626-b685fcbb6912
 https://investors.cerebras.ai/static-files/d60bd86b-f783-49c0-890e-789b0ad25b0b
 https://investors.cerebras.ai/static-files/d62625f9-1d25-47af-b7fe-f72431c6d7a5
+https://investors.cerebras.ai/static-files/dae02860-248a-4ebb-82c9-ee9ed642754a
 https://investors.cerebras.ai/static-files/db0c4770-dae9-40bb-9ef4-501f0a96093e
 https://investors.cerebras.ai/static-files/dfc6dc0c-d32a-439a-a687-929f84493637
 https://investors.cerebras.ai/static-files/e9f05c35-5a60-4864-aab2-93054d66d267
@@ -638,6 +643,7 @@ https://www.cerebras.ai/customer-spotlights/cognition
 https://www.cerebras.ai/customer-spotlights/crowdstrike
 https://www.cerebras.ai/customer-spotlights/delphi
 https://www.cerebras.ai/customer-spotlights/epcc
+https://www.cerebras.ai/customer-spotlights/flex
 https://www.cerebras.ai/customer-spotlights/glaxosmithkline
 https://www.cerebras.ai/customer-spotlights/lawrence-livermore-national-laboratory
 https://www.cerebras.ai/customer-spotlights/leibniz-supercomputing-centre
@@ -871,6 +877,7 @@ https://www.cerebras.ai/tech-talks
 https://www.cerebras.ai/terms-of-service
 https://www.cerebras.ai/video-humanity
 https://www.cerebras.ai/video-sizzle-reel
+https://www.cerebras.ai/videos
 https://www.cerebras.ai/whitepapers
 https://www.cerebras.ai/whitepapers/argonne-national-laboratory
 https://www.cerebras.ai/whitepapers/cerebras-inference-build-products-that-others-can-t-with-the-fastest-ai-infrastructure
