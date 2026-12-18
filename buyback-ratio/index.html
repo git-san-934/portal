@@ -137,11 +137,13 @@
         desc: (D.ret_years ? D.ret_years[0] : "今") + "年に決議された自社株買いの取得枠（上限総額。同じ年に複数あれば合計）を時価総額で割った比率です（" + D.cap.length + "社）。" +
           "出典がEDINETの" + D.cap.filter((r) => r.src === "EDINET").length + "社は、会社が毎月出す「自己株券買付状況報告書」の数字で、報告月末までの取得済み額と進捗も載せています。" +
           "報告書は翌月15日ごろまでに出るため、決議から1か月ほどの会社はTDnet・株探・KabuBaseの値（取得済み額なし）です。" +
-          (D.cap_mc_date ? "株価と時価総額はSBI証券のスクリーナー（" + D.cap_mc_date + "）の値で、比率もこの時価総額で計算しています。" : ""),
+          (D.cap_mc_date ? "株価と時価総額はSBI証券のスクリーナー（" + D.cap_mc_date + "）の値で、比率もこの時価総額で計算しています。" +
+            "SBIに値が無い会社だけ" + D.price_mc_date + "の株価の時価総額で、「時価総額の日付」の列でわかります。" : ""),
         cols: base.concat([
           { key: "cap", label: "取得枠(億円)", get: (r) => r.cap, fmt: oku },
           { key: "p", label: "株価(円)", get: (r) => r.p, fmt: (v) => v == null ? "" : v.toLocaleString("ja-JP") },
           { key: "mc", label: "時価総額(億円)", get: (r) => r.mc, fmt: oku },
+          { key: "mcd", label: "時価総額の日付", get: (r) => r.mcd },
           { key: "r", label: "枠÷時価総額", get: (r) => r.r, fmt: (v) => pct(v) },
           { key: "done", label: "取得済み(億円)", get: (r) => r.done, fmt: oku },
           { key: "dr", label: "取得済み÷時価総額", get: (r) => r.dr, fmt: (v) => pct(v) },
@@ -211,6 +213,7 @@
     document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.id === id));
     $("title").textContent = cur.name;
     $("desc").textContent = cur.desc;
+    $("status").textContent = statusText(id);
     $("growth-link").hidden = id !== "cap";
     try { history.replaceState(null, "", "?tab=" + id); } catch (e) {}
     render();
@@ -234,14 +237,25 @@
     $("count").textContent = rows.length + "社" + (rows.length > MAX_ROWS ? "（上位" + MAX_ROWS + "社を表示）" : "");
   }
 
+  // 今期枠タブは SBI証券スクリーナーの時価総額、ほかのタブは float-screen の時価総額を使う
+  function statusText(id) {
+    let t = "更新 " + D.updated + "・";
+    if (id === "cap" && D.cap_mc_date) {
+      const old = D.cap.filter((r) => r.mcd && r.mcd !== D.cap_mc_date);
+      t += "時価総額はSBI証券スクリーナーの" + D.cap_mc_date + "の値" +
+        (old.length ? "（SBIに値が無い" + old.length + "社だけ" + D.price_mc_date + "の株価で計算）" : "");
+    } else {
+      t += "時価総額は" + D.price_mc_date + "の株価で計算";
+    }
+    return t;
+  }
+
   function load() {
     const btn = $("reload");
     btn.disabled = true;
     $("status").textContent = "読み込み中...";
     return fetch("data/buyback.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
       D = d;
-      $("status").textContent = "更新 " + d.updated + "・時価総額は" + d.price_mc_date + "の株価で計算" +
-        (d.cap_mc_date ? "（今期枠÷時価総額はSBI証券スクリーナーの" + d.cap_mc_date + "の値）" : "");
       build();
       const want = cur ? cur.id : new URLSearchParams(location.search).get("tab");
       select(tabs.some((t) => t.id === want) ? want : "cap");
