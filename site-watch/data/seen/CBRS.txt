@@ -368,6 +368,7 @@ https://www.cerebras.ai/author/bhargav-kanakiya
 https://www.cerebras.ai/author/cerebras-team
 https://www.cerebras.ai/author/daniel-kim
 https://www.cerebras.ai/author/dariasoboleva
+https://www.cerebras.ai/author/devin-valenciano
 https://www.cerebras.ai/author/emily-chen
 https://www.cerebras.ai/author/eric-gardner
 https://www.cerebras.ai/author/etienne-goffinet
